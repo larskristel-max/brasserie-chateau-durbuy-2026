@@ -3,6 +3,14 @@ const GITHUB_RAW_BASE =
 const CANONICAL_HOST = 'brasseriechateaudurbuy.be';
 const ORIGIN_HEADER = 'github-raw-main';
 const LEGACY_REDIRECTS = {
+  '/journal/chateau-beers-launched-2026-07-30/':
+    '/en/journal/chateau-beers-launched-2026-07-30/',
+  '/journal/marckloff-and-us-2026-05-19/':
+    '/en/journal/marckloff-and-us-2026-05-19/',
+  '/journal/hops-and-us-2026-06-03/':
+    '/en/journal/hops-and-us-2026-06-03/',
+  '/journal/a-beer-from-here-2026-05-17/':
+    '/en/journal/a-beer-from-here-2026-05-17/',
   '/nl/journal/lancement-gamme-chateau-durbuy-2026-07-30/':
     '/nl/journal/lancering-bieren-chateau-durbuy-2026-07-30/',
   '/en/journal/lancement-gamme-chateau-durbuy-2026-07-30/':
