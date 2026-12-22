@@ -1,9 +1,7 @@
+# Retired. Keep both deployment URLs disabled and this Worker unbound.
 name = "brasserie-admin-api"
 main = "workers/admin-api.js"
 compatibility_date = "2026-05-19"
-account_id = "1101e83741ff11d0ad635d83f9822805"
-workers_dev = true
-
-[vars]
-ADMIN_EMAIL = "brasseurduchateau@gmail.com"
-ALLOWED_ORIGINS = "http://127.0.0.1:4188,http://localhost:4188,https://larskristel-max.github.io,https://brasseriechateaudurbuy.be,https://www.brasseriechateaudurbuy.be"
+workers_dev = false
+preview_urls = false
+routes = []
