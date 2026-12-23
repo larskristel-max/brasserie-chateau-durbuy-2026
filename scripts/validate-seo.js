@@ -222,9 +222,12 @@ function validateProductFeed() {
     reportError(ficheFile, 'does not link to the public beer data feed');
   }
 
-  const workflowFile = path.join(root, '.github', 'workflows', 'deploy.yml');
-  if (!fs.existsSync(workflowFile) || !/cp -R data dist\//.test(fs.readFileSync(workflowFile, 'utf8'))) {
-    reportError(workflowFile, 'does not copy the beer data feed into the deployed site');
+  // The job runs this validator against the staged files, including the feed
+  // checked above. Workflow source is deliberately outside that public tree.
+  const workflowFile = path.resolve(__dirname, '../.github/workflows/validate.yml');
+  const workflow = fs.readFileSync(workflowFile, 'utf8');
+  if (!/^ +node scripts\/build-public\.mjs --verify-origin\s*\n +node scripts\/validate-seo\.js --root dist *$/m.test(workflow)) {
+    reportError(workflowFile, 'expected SEO validation on the generated public artifact');
   }
 }
 
@@ -235,6 +238,7 @@ if (!fs.existsSync(sitemapFile)) {
   const sitemap = fs.readFileSync(sitemapFile, 'utf8');
   const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
   const sitemapUrls = new Set(urls);
+  if (!urls.length) reportError(sitemapFile, 'empty sitemap');
   if (urls.length !== sitemapUrls.size) {
     reportError(sitemapFile, 'contains duplicate URLs');
   }

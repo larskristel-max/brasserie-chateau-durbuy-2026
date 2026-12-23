@@ -537,48 +537,6 @@
       }
     },
     {
-      "id": "le-premier-brassin-de-mai-2026-05-11",
-      "title": "Le premier brassin de mai",
-      "date": "2026-05-11",
-      "language": "fr",
-      "status": "draft",
-      "author": "Lars Kristel",
-      "lede": "Trois jours après la mise en cuve. La fermentation se calme.",
-      "body": [
-        "Trois jours après la mise en cuve. La fermentation se calme; le krausen retombe lentement, formant cette couche brune et stable qui annonce une bière en train de se rassembler.",
-        "Ce matin la lumière entrait par l'oculus à l'est. J'étais venu mesurer la densité — 1.014, comme prévu — et je suis resté un moment dans le silence de la salle, à regarder l'écume s'épaissir au bord de la cuve. La pierre du sol était fraîche. L'odeur, ronde, fruitée, presque chaude.",
-        "Il y a quelque chose de profondément rassurant dans le retour de ce rythme. Le brassin commence à être ce qu'il doit être. Il sera prêt début juin, peut-être un peu plus tôt."
-      ],
-      "heroImage": null,
-      "tags": [
-        "fermentation",
-        "brassin"
-      ],
-      "createdAt": "2026-05-11T10:00:00.000Z",
-      "updatedAt": "2026-05-11T10:00:00.000Z"
-    },
-    {
-      "id": "larrivee-des-houblons-2025-09-22",
-      "title": "L'arrivée des houblons",
-      "date": "2025-09-22",
-      "language": "fr",
-      "status": "draft",
-      "author": "Lars Kristel",
-      "lede": "Une livraison annuelle qui dit quelque chose de la saison.",
-      "body": [
-        "La livraison de cette année est arrivée hier. Les houblons, conditionnés sous vide. J'ai ouvert un sac dans l'arrière-salle — j'attends toujours ce moment.",
-        "L'odeur de citron vert frais, de feuille de noyer, presque iodée. Chaque année, légèrement différente: 2025 me semble plus végétal, moins agrume, comme si la saison de récolte avait été plus humide. Ce n'est pas désagréable; c'est simplement différent.",
-        "Une partie partira dans un prochain brassin. Une tension fraîche, herbacée. Le reste, je garderai pour un brassin spécial à l'automne — peut-être une saison houblonnée, on verra."
-      ],
-      "heroImage": null,
-      "tags": [
-        "houblon",
-        "houblon"
-      ],
-      "createdAt": "2025-09-22T09:00:00.000Z",
-      "updatedAt": "2025-09-22T09:00:00.000Z"
-    },
-    {
       "id": "une-biere-dici-2026-05-17",
       "title": "Une bière d'ici",
       "date": "2026-05-17",

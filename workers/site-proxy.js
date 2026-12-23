@@ -1,8 +1,29 @@
+import pagePaths from './public-paths.json' with { type: 'json' };
+
 const GITHUB_RAW_BASE =
-  'https://raw.githubusercontent.com/larskristel-max/brasserie-chateau-durbuy-2026/main';
+  'https://raw.githubusercontent.com/larskristel-max/brasserie-chateau-durbuy-2026';
 const CANONICAL_HOST = 'brasseriechateaudurbuy.be';
-const ORIGIN_HEADER = 'github-raw-main';
-const LEGACY_REDIRECTS = {
+// This fixed bookmark is separate from the public artifact. Never forward a
+// query, fragment, referrer, cookie or the retired admin page to the editor.
+const BOOKMARKS = new Set(['/admin', '/admin/', '/admin/index.html']);
+const BOOKMARK_SCRIPT = `try { localStorage.removeItem("brewery-journal-session"); } catch {}
+location.replace("https://editor.brasseriechateaudurbuy.be/");`;
+const BOOKMARK_HASH = "'sha256-LHqeZP95hWs+tqQ759PAgPcYTveuZz5mGVzBOdO/3ew='";
+function editorBookmark() {
+  return new Response(`<!doctype html><html lang="fr"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carnet du brasseur</title><script>${BOOKMARK_SCRIPT}</script>
+<a href="https://editor.brasseriechateaudurbuy.be/" rel="noreferrer">Ouvrir le carnet privé du brasseur</a></html>`, {
+    headers: {
+      'Content-Type': 'text/html; charset=utf-8',
+      'Cache-Control': 'private, no-store',
+      'X-Robots-Tag': 'noindex, nofollow, noarchive',
+      'Content-Security-Policy': `default-src 'none'; script-src ${BOOKMARK_HASH}; frame-ancestors 'none'; base-uri 'none'; form-action 'none'`,
+      'Referrer-Policy': 'no-referrer',
+    },
+  });
+}
+export const LEGACY_REDIRECTS = {
   '/journal/chateau-beers-launched-2026-07-30/':
     '/en/journal/chateau-beers-launched-2026-07-30/',
   '/journal/marckloff-and-us-2026-05-19/':
@@ -61,119 +82,161 @@ const LEGACY_REDIRECTS = {
   '/de/journal/marckloff-et-nous-2026-05-19/': '/de/journal/marckloff-und-wir-2026-05-19/',
 };
 
-export default {
-  async fetch(request) {
-    const url = new URL(request.url);
+// Keep the allowlist aligned with the reviewed public artifact. Never fall
+// through to the raw tree for guessed files, editor data or new page families.
+const PUBLIC_PAGES = new Set(pagePaths);
+const PUBLIC_FILES = new Set([
+  '/robots.txt', '/llms.txt', '/sitemap.xml', '/data/beers.json',
+  ...['', '/nl', '/en', '/de'].map(prefix => `${prefix}/journal/published-articles-2026-05-27.json`),
+  '/src/assets/favicon.ico', '/src/assets/favicon-16.png', '/src/assets/favicon-32.png',
+  '/src/assets/apple-touch-icon.png', '/src/assets/logo-crest.png',
+  ...['amber', 'blonde', 'bohemian', 'ipa'].map(beer => `/src/assets/beer-label-${beer}.png`),
+  '/src/assets/fonts/cormorant-garamond-latin-normal.woff2',
+  '/src/assets/fonts/cormorant-garamond-latin-italic.woff2',
+  '/src/assets/fonts/inter-latin-normal.woff2',
+  '/src/assets/journal-rain-blonde-moody-720w.webp',
+  '/src/assets/journal-rain-blonde-moody-1280w.webp',
+]);
+for (const [image, widths] of Object.entries({
+  'hero-chateau': [720, 1280, 2560],
+  'lieu-domaine': [720, 1024],
+  'brasserie-production': [720, 1920],
+  'bieres-bouteilles': [720, 1280],
+  'visite-gate': [720, 1024],
+  'jardins-visites': [720, 1024],
+})) {
+  for (const width of widths) {
+    PUBLIC_FILES.add(`/src/assets/${image}-${width}w.webp`);
+    PUBLIC_FILES.add(`/src/assets/${image}-${width}w.jpg`);
+  }
+}
 
-    if (url.protocol !== 'https:' || url.hostname === `www.${CANONICAL_HOST}`) {
-      url.protocol = 'https:';
-      url.hostname = CANONICAL_HOST;
-      return Response.redirect(url.toString(), 301);
-    }
+const CONTENT_TYPES = {
+  html: 'text/html; charset=utf-8',
+  ico: 'image/x-icon',
+  jpg: 'image/jpeg',
+  json: 'application/json; charset=utf-8',
+  png: 'image/png',
+  txt: 'text/plain; charset=utf-8',
+  webp: 'image/webp',
+  woff2: 'font/woff2',
+  xml: 'application/xml; charset=utf-8',
+};
 
-    if (!['GET', 'HEAD'].includes(request.method)) {
-      return new Response('Method not allowed', {
-        status: 405,
-        headers: {
-          allow: 'GET, HEAD',
-        },
-      });
-    }
+// Pages needs static redirect stubs. The Worker issues those redirects itself.
+export function publicReleasePaths({ includeRedirects = false } = {}) {
+  const pages = [...PUBLIC_PAGES];
+  if (includeRedirects) pages.push(...Object.keys(LEGACY_REDIRECTS));
+  return [...PUBLIC_FILES, ...pages.map(path => `${path}index.html`)].map(path => path.slice(1));
+}
 
-    const legacyTarget = legacyRedirectTarget(url.pathname);
-    if (legacyTarget) {
-      url.pathname = legacyTarget;
-      return Response.redirect(url.toString(), 301);
-    }
+function errorResponse(status, message, headers = {}) {
+  return new Response(message, { status, headers: { ...headers, 'Cache-Control': 'no-store' } });
+}
 
-    if (shouldRedirectToDirectory(url.pathname)) {
-      url.pathname = `${url.pathname}/`;
-      return Response.redirect(url.toString(), 301);
-    }
+async function serve(request, url, env) {
+  if (!['GET', 'HEAD'].includes(request.method)) {
+    return errorResponse(405, 'Method not allowed', { Allow: 'GET, HEAD' });
+  }
 
-    const assetPath = assetPathFromUrl(url);
-    if (!assetPath) return new Response('Not found', { status: 404 });
+  const path = url.pathname;
+  if (BOOKMARKS.has(path)) {
+    if (![CANONICAL_HOST, 'www.' + CANONICAL_HOST].includes(url.host)) return errorResponse(404, 'Not found');
+    if (url.protocol !== 'https:') return Response.redirect('https://' + CANONICAL_HOST + '/admin/', 302);
+    return editorBookmark();
+  }
+  let asset = path;
+  let canonicalPath = path;
+  if (!PUBLIC_FILES.has(path)) {
+    const page = path.endsWith('/index.html') ? path.slice(0, -'index.html'.length) : path;
+    const directory = page.endsWith('/') ? page : `${page}/`;
+    const target = LEGACY_REDIRECTS[directory] || directory;
+    if (!PUBLIC_PAGES.has(target)) return errorResponse(404, 'Not found');
+    asset = `${target}index.html`;
+    if (path !== asset) canonicalPath = target;
+  }
+  if (url.protocol !== 'https:' || url.host !== CANONICAL_HOST || canonicalPath !== path) {
+    return Response.redirect(`https://${CANONICAL_HOST}${canonicalPath}${url.search}`, 301);
+  }
 
-    const upstreamUrl = `${GITHUB_RAW_BASE}/${assetPath}?source=main`;
-    const upstream = await fetch(upstreamUrl, {
-      headers: {
-        'User-Agent': 'brasserie-chateau-durbuy-site-proxy',
-      },
-      cf: {
-        cacheEverything: true,
-        cacheTtl: 300,
-      },
+  // Set only to a reviewed, public, static release commit. No branch fallback.
+  const sha = env?.PUBLIC_RELEASE_SHA;
+  if (typeof sha !== 'string' || !/^[0-9a-f]{40}$/.test(sha) || /^0+$/.test(sha)) {
+    return errorResponse(503, 'Site unavailable');
+  }
+
+  let upstream;
+  try {
+    upstream = await fetch(`${GITHUB_RAW_BASE}/${sha}${asset}`, {
+      method: request.method,
+      redirect: 'manual',
+      headers: { 'User-Agent': 'brasserie-chateau-durbuy-site-proxy' },
+      cf: { cacheEverything: true, cacheTtlByStatus: { '200': 300, '300-599': -1 } },
     });
+  } catch {
+    return errorResponse(502, 'Site unavailable');
+  }
+  if (upstream.status === 404) return errorResponse(404, 'Not found');
+  if (upstream.status !== 200) return errorResponse(502, 'Site unavailable');
 
-    const headers = new Headers();
-    headers.set('cache-control', 'public, max-age=120, s-maxage=300');
-    headers.set('x-brasserie-origin', ORIGIN_HEADER);
-    headers.set('access-control-allow-origin', '*');
-    headers.set('x-content-type-options', 'nosniff');
-    headers.set('content-type', contentTypeForPath(assetPath));
-    if (assetPath === 'admin/index.html' || assetPath.startsWith('admin/')) {
-      headers.set('cache-control', 'no-store');
-      headers.set('x-robots-tag', 'noindex, nofollow, noarchive');
+  return new Response(upstream.body, {
+    headers: {
+      'Cache-Control': 'public, max-age=120, s-maxage=300',
+      'Content-Type': CONTENT_TYPES[asset.split('.').pop()],
+    },
+  });
+}
+
+// Fixed against the reviewed static templates, never derived from a response.
+// For a template change, review the new inline code and repeat the offline
+// enforced-policy browser exercise before updating these hashes.
+function inlinePolicy(path) {
+  const page = path.replace(/index\.html$/, '');
+  const route = page.replace(/^\/(nl|en|de)\//, '/');
+  let script, style;
+  if (PUBLIC_PAGES.has(page)) {
+    if (route === '/') {
+      script = 'W010rlCOrXTJTxRUv/2A27kESNLmnlCSazcc733sTus=';
+      style = page === '/' ? 'rRJjLsKGwECT09rf0Rq+wDGv5UPr9GyfI6zYScX0vjo='
+        : '3Ud3N2TO7MlVwSbsD6SFouzrf0g23+uyzxrnxPDeKvk=';
+    } else if (route === '/journal/') {
+      script = 'CR6hiJk85X2UiSmnjxvwDNR5E/hYDjXR4XIovMLeVQY=';
+      style = 'NOT/wfd5RmcJQ+FRKhtv7B9C5yuJ20yKgctV15e6rYA=';
+    } else if (route.startsWith('/journal/')) {
+      style = 'HGUOtiyo9aqhpHDJd837c90RDLJbaMHNHfdMC8EwqDA=';
+    } else if (route === '/fiche-officielle/') {
+      style = 'niLP5QMi1xHCFeX06Xv0wJqL3RDNGvP68TQtsCzilrY=';
     }
+  }
+  const allow = digest => digest ? "'sha256-" + digest + "'" : "'none'";
+  return ['script-src ' + allow(script), 'style-src ' + allow(style)];
+}
 
-    const body = request.method === 'HEAD' ? null : upstream.body;
-
-    return new Response(body, {
-      status: upstream.status,
-      statusText: upstream.statusText,
-      headers,
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    const secure = url.protocol === 'https:';
+    const response = await serve(request, url, env);
+    // Redirect headers can be immutable. Apply the same policy to every status.
+    const headers = new Headers(response.headers);
+    const bookmark = BOOKMARKS.has(url.pathname) && response.status === 200;
+    if (!bookmark) headers.set('Content-Security-Policy', "frame-ancestors 'none'; base-uri 'self'; object-src 'none'");
+    // Existing pages still use inline code. Exercise stricter controls in
+    // browser QA before enforcing them. No visitor diagnostics are sent.
+    if (!bookmark) headers.set('Content-Security-Policy-Report-Only', [
+      "default-src 'self'", ...inlinePolicy(url.pathname),
+      "img-src 'self' data:", "font-src 'self' data:",
+      "connect-src 'self' https://brasserie-reservations.brasseurduchateau.workers.dev",
+      "frame-src 'none'", "frame-ancestors 'none'", "object-src 'none'",
+      "base-uri 'none'", "form-action 'self'",
+    ].join('; '));
+    headers.set('X-Frame-Options', 'DENY');
+    headers.set('X-Content-Type-Options', 'nosniff');
+    if (!bookmark) headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
+    headers.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=(), usb=()');
+    if (secure) headers.set('Strict-Transport-Security', 'max-age=300');
+    return new Response(request.method === 'HEAD' ? null : response.body, {
+      status: response.status, headers,
     });
   },
 };
-
-function legacyRedirectTarget(pathname) {
-  const normalized = pathname.endsWith('/') ? pathname : `${pathname}/`;
-  return LEGACY_REDIRECTS[normalized] || null;
-}
-
-function shouldRedirectToDirectory(pathname) {
-  if (pathname === '/' || pathname.endsWith('/')) return false;
-  const lastSegment = pathname.split('/').pop() || '';
-  return !lastSegment.includes('.');
-}
-
-function assetPathFromUrl(url) {
-  let pathname;
-  try {
-    pathname = decodeURIComponent(url.pathname);
-  } catch {
-    return null;
-  }
-
-  if (pathname.includes('\0')) return null;
-
-  let cleaned = pathname.replace(/^\/+/, '');
-  if (!cleaned || cleaned.endsWith('/')) cleaned += 'index.html';
-
-  const segments = cleaned.split('/');
-  if (segments.some((segment) => segment === '..')) return null;
-
-  return segments.map(encodeURIComponent).join('/');
-}
-
-function contentTypeForPath(path) {
-  const extension = path.split('.').pop()?.toLowerCase();
-  const types = {
-    css: 'text/css; charset=utf-8',
-    gif: 'image/gif',
-    html: 'text/html; charset=utf-8',
-    ico: 'image/x-icon',
-    jpeg: 'image/jpeg',
-    jpg: 'image/jpeg',
-    js: 'text/javascript; charset=utf-8',
-    json: 'application/json; charset=utf-8',
-    map: 'application/json; charset=utf-8',
-    png: 'image/png',
-    svg: 'image/svg+xml',
-    txt: 'text/plain; charset=utf-8',
-    webp: 'image/webp',
-    xml: 'application/xml; charset=utf-8',
-  };
-
-  return types[extension] || 'application/octet-stream';
-}
