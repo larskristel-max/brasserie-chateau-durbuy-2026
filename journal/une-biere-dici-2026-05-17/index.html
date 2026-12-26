@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Une bière d&#39;ici — Carnet du brasseur — Brasserie du Château de Durbuy</title>
   <meta name="description" content="À Durbuy, le mot local doit rester simple." />
   <link rel="canonical" href="https://brasseriechateaudurbuy.be/journal/une-biere-dici-2026-05-17/" />
@@ -202,8 +202,7 @@
       grid-template-columns: 1fr 1fr;
       gap: 1.2rem;
     }
-    .article-pager a,
-    .article-pager span {
+    .article-pager a {
       display: grid;
       gap: 0.45rem;
       min-height: 4.6rem;
@@ -223,8 +222,8 @@
       line-height: 1.08;
       font-weight: 300;
     }
-    .article-pager .is-empty {
-      opacity: 0.28;
+    .article-pager a:only-child {
+      grid-column: 1 / -1;
     }
     .article-related {
       margin-top: clamp(3rem, 6vw, 5rem);
@@ -289,9 +288,8 @@
     </article>
     <nav class="article-pager" aria-label="Navigation entre les articles">
       <a href="../les-anciennes-ecuries-2026-05-18/"><small>Note précédente</small><strong>Les anciennes écuries</strong></a>
-      <span class="is-empty"><small>Note suivante</small><strong>—</strong></span>
     </nav>
-    <nav class="article-related" aria-label="Articles liés">
+    <nav class="article-related" aria-label="À lire aussi">
       <p>Dans le carnet</p>
       <a href="../il-pleut-de-nouveau-2026-08-18/">Il Pleut De Nouveau</a>
       <a href="../lancement-gamme-chateau-durbuy-2026-07-30/">Quatre étiquettes, une nouvelle bière</a>

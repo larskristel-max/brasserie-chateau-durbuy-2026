@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Marckloff and Us — The Estate Journal — Brasserie du Château de Durbuy</title>
   <meta name="description" content="What an old name can still hand down, without saying everything." />
   <link rel="canonical" href="https://brasseriechateaudurbuy.be/en/journal/marckloff-and-us-2026-05-19/" />
@@ -202,8 +202,7 @@
       grid-template-columns: 1fr 1fr;
       gap: 1.2rem;
     }
-    .article-pager a,
-    .article-pager span {
+    .article-pager a {
       display: grid;
       gap: 0.45rem;
       min-height: 4.6rem;
@@ -223,8 +222,8 @@
       line-height: 1.08;
       font-weight: 300;
     }
-    .article-pager .is-empty {
-      opacity: 0.28;
+    .article-pager a:only-child {
+      grid-column: 1 / -1;
     }
     .article-related {
       margin-top: clamp(3rem, 6vw, 5rem);
@@ -267,7 +266,7 @@
 <body>
   <!-- generated-journal-article -->
   <main class="article-page">
-    <nav class="article-nav" aria-label="Navigation du carnet">
+    <nav class="article-nav" aria-label="Journal navigation">
       <a href="../">Back to the journal</a>
       <a href="../../">Home</a>
     </nav>
@@ -286,11 +285,11 @@
       <p class="article-tags"><span>Brewing history in Durbuy</span><span>Brewery in Durbuy</span><span>Philippe Marckloff</span></p>
       <p class="article-sign">Lars — Brasserie du Château de Durbuy</p>
     </article>
-    <nav class="article-pager" aria-label="In the journal">
+    <nav class="article-pager" aria-label="Previous and next articles">
       <a href="../before-the-label-is-final-2026-05-20/"><small>Previous note</small><strong>Before the Label Is Final</strong></a>
       <a href="../the-former-stables-2026-05-18/"><small>Next note</small><strong>The Former Stables</strong></a>
     </nav>
-    <nav class="article-related" aria-label="In the journal">
+    <nav class="article-related" aria-label="Related articles">
       <p>In the journal</p>
       <a href="../its-raining-again-2026-08-18/">It’s Raining Again</a>
       <a href="../chateau-beers-launched-2026-07-30/">Four labels, one new beer</a>

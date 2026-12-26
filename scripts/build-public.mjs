@@ -7,6 +7,8 @@ const root = resolve(import.meta.dirname, '..');
 const source = 'content/journal/articles.json';
 const generators = ['scripts/generate-journal-pages.js', 'scripts/generate-language-pages.js'];
 const routes = new Set(publicReleasePaths());
+const visitPages = ['visiter-la-brasserie', 'nl/brouwerij-bezoeken', 'en/visit-the-brewery', 'de/brauerei-besuchen']
+  .map(dir => dir + '/index.html');
 const languages = new Set(['fr', 'nl', 'en', 'de']);
 // Generators copy article objects into the public JSON feeds. Never carry
 // private editor metadata or unreviewed translation fields through by default.
@@ -81,7 +83,7 @@ function assertPublicPath(name) {
     /^(?:(?:de|en|nl)\/)?journal\/published-articles-2026-05-27\.json$/,
     /^src\/assets\/(?:fonts\/[a-z0-9-]+\.woff2|(?:journal\/)?[a-z0-9-]+\.(?:ico|png|jpg|webp))$/,
   ];
-  if (!allowed.some(pattern => pattern.test(name))) throw new Error('Unapproved release path');
+  if (!visitPages.includes(name) && name !== 'src/assets/visit.css' && !allowed.some(pattern => pattern.test(name))) throw new Error('Unapproved release path');
 }
 
 function checkSitemap(work) {
@@ -117,7 +119,7 @@ function build() {
   const out = join(scratch, 'out');
   try {
     // Rebuild without pre-existing localized pages, stale feeds or old redirects.
-    for (const name of [source, ...generators, 'index.html', 'journal/index.html',
+    for (const name of [source, ...generators, ...visitPages, 'index.html', 'journal/index.html',
       'fiche-officielle/index.html', 'data/beers.json', 'llms.txt', 'robots.txt']) {
       copyFile(root, work, name);
     }
@@ -138,9 +140,17 @@ function build() {
     // SEO validation checks attributes, but cannot ensure every local image
     // or font is actually included in the release and the proxy allowlist.
     for (const name of routes) {
-      if (name.startsWith('src/assets/')) continue;
+      if (name.startsWith('src/assets/') && name !== 'src/assets/visit.css') continue;
       const text = readFileSync(join(out, name), 'utf8');
-      for (const [asset] of text.matchAll(/\bsrc\/assets\/[\w./-]+\.(?:webp|png|jpe?g|ico|woff2?|svg|avif|gif)\b/gi)) {
+      if (name.endsWith('.css')) {
+        for (const [, asset] of text.matchAll(/url\(\s*['"]?([^'"\s)]+)/gi)) {
+          const file = new URL(asset, 'https://brasseriechateaudurbuy.be/' + name);
+          if (file.origin !== 'https://brasseriechateaudurbuy.be' || !routes.has(file.pathname.slice(1))) {
+            throw new Error('Unlisted asset referenced by ' + name);
+          }
+        }
+      }
+      for (const [asset] of text.matchAll(/\bsrc\/assets\/[\w./-]+\.(?:webp|png|jpe?g|ico|woff2?|svg|avif|gif|css)\b/gi)) {
         if (!routes.has(asset)) throw new Error('Unlisted asset referenced by ' + name);
       }
     }

@@ -1,11 +1,16 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { runInNewContext } from 'node:vm';
 import proxy, { publicReleasePaths } from '../workers/site-proxy.js';
 import pages from '../workers/public-paths.json' with { type: 'json' };
 
 const host = 'brasseriechateaudurbuy.be';
+const visits = ['/visiter-la-brasserie/', '/nl/brouwerij-bezoeken/', '/en/visit-the-brewery/', '/de/brauerei-besuchen/'];
+const locked = "default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'";
+const beacon = 'https://static.cloudflareinsights.com/beacon.min.js';
+const enquiry = 'https://brasserie-reservations.brasseurduchateau.workers.dev/api/order-request';
 const sha = 'a1'.repeat(20);
 const env = { PUBLIC_RELEASE_SHA: sha };
 const origin = `https://raw.githubusercontent.com/larskristel-max/brasserie-chateau-durbuy-2026/${sha}/`;
@@ -23,17 +28,21 @@ async function request(path, status, { method = 'GET', config = env, scheme = 'h
   }), config);
   assert.equal(response.status, status, url);
   const h = response.headers;
-  assert.match(h.get('content-security-policy'), /frame-ancestors 'none'/);
-  assert.doesNotMatch(h.get('content-security-policy'), /default-src|script-src|style-src/);
-  const report = h.get('content-security-policy-report-only');
-  assert.match(report, /script-src '(?:none|sha256-[A-Za-z0-9+/]{43}=)';/);
-  assert.match(report, /style-src '(?:none|sha256-[A-Za-z0-9+/]{43}=)';/);
-  assert.doesNotMatch(report, /report-uri|report-to|unsafe-inline|unsafe-eval/);
+  const policy = h.get('content-security-policy');
+  const page = new URL(url).pathname.replace(/index\.html$/, '');
+  if (status === 200 && pages.includes(page)) {
+    assert.ok(policy.startsWith(locked + '; '));
+    assert.match(policy, /script-src-attr 'none'; style-src-attr 'none'/);
+  } else {
+    assert.equal(policy, locked);
+  }
+  assert.equal(h.get('content-security-policy-report-only'), null);
+  assert.doesNotMatch(policy, /report-uri|report-to|unsafe-inline|unsafe-eval/);
   assert.equal(h.get('x-frame-options'), 'DENY');
   assert.equal(h.get('x-content-type-options'), 'nosniff');
   assert.equal(h.get('referrer-policy'), 'strict-origin-when-cross-origin');
   assert.match(h.get('permissions-policy'), /camera=\(\), microphone=\(\), geolocation=\(\)/);
-  assert.equal(h.get('strict-transport-security'), scheme === 'https' ? 'max-age=300' : null);
+  assert.equal(h.get('strict-transport-security'), scheme === 'https' ? 'max-age=86400' : null);
   for (const name of ['access-control-allow-origin', 'set-cookie', 'report-to', 'reporting-endpoints']) {
     assert.equal(h.get(name), null);
   }
@@ -42,29 +51,42 @@ async function request(path, status, { method = 'GET', config = env, scheme = 'h
   return response;
 }
 
-test('only the intended templates have a script hash, independently of upstream bytes', async t => {
+test('enforced policy matches reviewed local documents independently of upstream bytes', async t => {
   stub(t, () => new Response('<script>unreviewed()</script>'));
-  const policy = async path => (await request(path, 200)).headers.get('content-security-policy-report-only');
-  const home = await policy('/');
-  const journal = await policy('/en/journal/');
-  assert.match(home, /script-src 'sha256-/);
-  assert.match(journal, /script-src 'sha256-/);
-  assert.notEqual(home.split(';')[1], journal.split(';')[1]);
-  assert.equal(await policy('/en/journal/index.html'), journal);
-  for (const path of pages) {
-    const report = await policy(path);
-    assert.match(report, /style-src 'sha256-/);
-    const route = path.replace(/^\/(nl|en|de)\//, '/');
-    const script = route === '/' ? home.split(';')[1] :
-      route === '/journal/' ? journal.split(';')[1] : " script-src 'none'";
-    assert.equal(report.split(';')[1], script);
+  const hash = code => "'sha256-" + createHash('sha256').update(code).digest('base64') + "'";
+  for (const page of pages) {
+    const home = /^\/(?:(?:nl|en|de)\/)?$/.test(page);
+    const visit = visits.includes(page);
+    const html = readFileSync(new URL('..' + page + 'index.html', import.meta.url), 'utf8');
+    const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
+      .filter(([, attrs]) => attrs !== ' type="application/ld+json"');
+    const styles = [...html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)];
+    const links = [...html.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)];
+    assert.equal(scripts.length, home ? 1 : 0, page);
+    assert.equal(styles.length, visit ? 0 : 1, page);
+    assert.deepEqual(links.map(match => match[1]), visit ? ['/src/assets/visit.css'] : [], page);
+    const expected = [
+      locked,
+      'script-src ' + (home ? hash(scripts[0][2]) + ' ' : '') + beacon + ' ' + beacon + '/',
+      'style-src ' + (visit ? `https://${host}/src/assets/visit.css` : hash(styles[0][1])),
+      "script-src-attr 'none'", "style-src-attr 'none'", "img-src 'self'", "font-src 'self'",
+      `connect-src https://${host}/cdn-cgi/rum` + (home ? ' ' + enquiry : ''),
+      "frame-src 'none'", "object-src 'none'", "worker-src 'none'",
+    ].join('; ');
+    for (const path of [page, page + 'index.html']) {
+      const response = await request(path, 200);
+      assert.equal(response.headers.get('content-security-policy'), expected, path);
+    }
   }
 });
 
 test('published pages and static files use exactly the shared release manifest', async t => {
   const fetch = stub(t);
   const files = publicReleasePaths();
-  assert.equal(new Set(pages).size, 45);
+  assert.equal(new Set(pages).size, 49);
+  assert.equal(files.length, 98);
+  for (const visit of visits) assert.ok(pages.includes(visit));
+  assert.ok(files.includes('src/assets/visit.css'));
   assert.equal(new Set(files).size, files.length);
   for (const page of pages) {
     const file = `${page.slice(1)}index.html`;
@@ -84,6 +106,7 @@ test('published pages and static files use exactly the shared release manifest',
     const response = await request('/' + file, 200);
     assert.equal(fetch.calls.at(-1).arguments[0], origin + file);
     assert.match(response.headers.get('content-type'), /^(text|application|image|font)\//);
+    if (file.endsWith('.css')) assert.equal(response.headers.get('content-type'), 'text/css; charset=utf-8');
     if (file.endsWith('.woff2')) assert.equal(response.headers.get('content-type'), 'font/woff2');
   }
 });
@@ -92,7 +115,12 @@ test('legacy Journal redirects, canonical host and slashes retain queries withou
   const fetch = stub(t);
   const files = new Set(publicReleasePaths());
   const redirects = publicReleasePaths({ includeRedirects: true }).filter(file => !files.has(file));
-  assert.equal(redirects.length, 32);
+  assert.equal(redirects.length, 53);
+  assert.equal(new Set(redirects).size, redirects.length);
+  for (const target of pages.filter(page => /^\/(en|nl|de)\/journal\/[a-z0-9-]+\/$/.test(page))) {
+    const response = await request(target.slice(3) + '?legacy=1', 301);
+    assert.equal(response.headers.get('location'), `https://${host}${target}?legacy=1`);
+  }
   for (const stub of redirects) {
     const path = '/' + stub.slice(0, -'index.html'.length);
     const response = await request(path, 301);
@@ -155,7 +183,7 @@ test('old bookmarks clear only the former session and point to the fixed editor 
 test('unknown paths, editor, drafts, private files and other methods never reach origin', async t => {
   const fetch = stub(t);
   for (const path of ['/admin/articles', '/admin/index.js', '/api/login', '/en/admin/', '/content/journal/articles.json',
-    '/journal/unpublished-2026-12-01/', '/data/private.json', '/src/assets/private.webp',
+    '/journal/unpublished-2026-12-01/', '/data/private.json', '/src/assets/private.webp', '/src/assets/other.css', '/en/visiter-la-brasserie/',
     '/src/assets/journal/draft.webp', '/workers/site-proxy.js', '/.github/workflows/deploy.yml',
     '/scripts/generate-journal-pages.js', '/.env', '/staff/', '/booking/', '/en//journal/', '/journal%2F', '/%']) {
     await request(path, 404);
