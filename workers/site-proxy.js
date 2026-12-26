@@ -200,7 +200,7 @@ function publicPolicy(path, status) {
   const connect = ['https://' + CANONICAL_HOST + '/cdn-cgi/rum'];
   let script, style;
   if (route === '/') {
-    script = 'swtuBMRhcTb5xrpEYvNWrslF+HzmpJonwRXSqpRwTvY=';
+    script = '4Jhym9Dh8DCVhmuUjeS6b23BMoVVdufdhIAYhq/X2SY=';
     style = page === '/' ? 'JBbZH/BLmLkWpMUyFkuaDn8fH4z00S3EkJxkS4nKZA4='
       : 'uqfxtALSq8rS1V6FTVTzCT4jlqoLUyCjfV/r59q32FQ=';
     connect.push(ENQUIRY);
@@ -236,9 +236,9 @@ export default {
     headers.set('X-Content-Type-Options', 'nosniff');
     if (!bookmark) headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
     headers.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=(), usb=()');
-    // One day per public hostname. No preload or inherited subdomain policy.
+    // Seven days per public hostname. No preload or inherited subdomain policy.
     if (secure && [CANONICAL_HOST, 'www.' + CANONICAL_HOST].includes(url.host)) {
-      headers.set('Strict-Transport-Security', 'max-age=86400');
+      headers.set('Strict-Transport-Security', 'max-age=604800');
     }
     return new Response(request.method === 'HEAD' ? null : response.body, {
       status: response.status, headers,

@@ -42,7 +42,7 @@ async function request(path, status, { method = 'GET', config = env, scheme = 'h
   assert.equal(h.get('x-content-type-options'), 'nosniff');
   assert.equal(h.get('referrer-policy'), 'strict-origin-when-cross-origin');
   assert.match(h.get('permissions-policy'), /camera=\(\), microphone=\(\), geolocation=\(\)/);
-  assert.equal(h.get('strict-transport-security'), scheme === 'https' ? 'max-age=86400' : null);
+  assert.equal(h.get('strict-transport-security'), scheme === 'https' ? 'max-age=604800' : null);
   for (const name of ['access-control-allow-origin', 'set-cookie', 'report-to', 'reporting-endpoints']) {
     assert.equal(h.get(name), null);
   }

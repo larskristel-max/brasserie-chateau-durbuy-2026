@@ -2696,6 +2696,7 @@
       const orderPanel = document.getElementById('orderRequestPanel');
       const orderForm = document.getElementById('orderRequestForm');
       const orderType = document.getElementById('orderType');
+      const orderEmail = document.getElementById('orderEmail');
       const orderVatRow = document.getElementById('orderVatRow');
       const orderVat = document.getElementById('orderVat');
       const orderMessage = document.getElementById('orderMessage');
@@ -2733,8 +2734,30 @@
       updateOrderVat();
 
       if (orderForm) {
+        let rejectedField;
+        function showFieldError(field, message) {
+          orderStatus.dataset.state = 'error';
+          orderStatus.textContent = message;
+          if (!field) return;
+          rejectedField = field;
+          field.setAttribute('aria-invalid', 'true');
+          field.setAttribute('aria-describedby', orderStatus.id);
+          if (!orderPanel.hidden) field.focus();
+        }
+        function clearFieldError() {
+          if (!rejectedField) return;
+          rejectedField.removeAttribute('aria-invalid');
+          rejectedField.removeAttribute('aria-describedby');
+          rejectedField = null;
+          orderStatus.removeAttribute('data-state');
+          orderStatus.textContent = '';
+        }
+        orderForm.addEventListener('input', function (e) {
+          if (e.target === rejectedField) clearFieldError();
+        });
         orderForm.addEventListener('submit', async function (e) {
           e.preventDefault();
+          clearFieldError();
           const dict = translations[document.documentElement.lang] || translations.fr;
           updateOrderVat();
           orderMessage.setCustomValidity(orderMessage.value.length > orderMessage.maxLength ? dict['order.limit'] : '');
@@ -2749,7 +2772,7 @@
 
           const selectedType = orderType.options[orderType.selectedIndex].textContent.trim();
           const name = document.getElementById('orderName').value.trim();
-          const email = document.getElementById('orderEmail').value.trim();
+          const email = orderEmail.value.trim();
           const phone = document.getElementById('orderPhone').value.trim();
           const vat = orderVat.disabled ? '' : orderVat.value.trim();
           const message = orderMessage.value.trim();
@@ -2790,6 +2813,14 @@
                 language: document.documentElement.lang || 'fr'
               })
             });
+            if (response.status === 400) {
+              const problem = await response.json().catch(() => null);
+              const code = problem && problem.error;
+              if (code === 'invalid_email') showFieldError(orderEmail, dict['order.invalidEmail']);
+              else if (code === 'invalid_type') showFieldError(orderType, dict['order.invalidType']);
+              else showFieldError(null, dict['order.error']);
+              return;
+            }
             if (!response.ok) throw new Error('order_api_' + response.status);
 
             orderForm.reset();
@@ -2904,6 +2935,8 @@
           'order.status': 'Votre demande a bien été envoyée. Nous vous répondrons directement par e-mail.',
           'order.fallback': "L'envoi direct n'est pas disponible pour l'instant. Votre messagerie va s'ouvrir pour terminer la demande.",
           'order.error': 'Veuillez compléter les champs requis.',
+          'order.invalidEmail': 'Veuillez vérifier votre adresse e-mail.',
+          'order.invalidType': 'Veuillez choisir un type de demande.',
           'visite.chapter': '— Chapitre V —',
           'visite.kicker': 'Sur demande',
           'visite.heading1': "Visites de la brasserie",
@@ -3029,6 +3062,8 @@
           'order.status': 'Uw bericht is verzonden. We antwoorden rechtstreeks per e-mail.',
           'order.fallback': 'Rechtstreeks verzenden is momenteel niet beschikbaar. Uw mailprogramma wordt geopend om het bericht af te ronden.',
           'order.error': 'Vul de verplichte velden in.',
+          'order.invalidEmail': 'Controleer uw e-mailadres.',
+          'order.invalidType': 'Kies het soort vraag.',
           'visite.chapter': '— Hoofdstuk V —',
           'visite.kicker': 'Op afspraak',
           'visite.heading1': 'Brouwerij bezoeken',
@@ -3154,6 +3189,8 @@
           'order.status': 'Your message has been sent. We will reply directly by email.',
           'order.fallback': 'Direct sending is not available right now. Your mail application will open to complete the request.',
           'order.error': 'Please complete the required fields.',
+          'order.invalidEmail': 'Please check your email address.',
+          'order.invalidType': 'Please choose a request type.',
           'visite.chapter': '— Chapter V —',
           'visite.kicker': 'By appointment',
           'visite.heading1': "Brewery visits",
@@ -3279,6 +3316,8 @@
           'order.status': 'Ihre Nachricht wurde gesendet. Wir antworten Ihnen direkt per E-Mail.',
           'order.fallback': 'Direktes Senden funktioniert momentan nicht. Ihr Mailprogramm wird geöffnet, um die Nachricht abzuschließen.',
           'order.error': 'Bitte füllen Sie die Pflichtfelder aus.',
+          'order.invalidEmail': 'Bitte überprüfen Sie Ihre E-Mail-Adresse.',
+          'order.invalidType': 'Bitte wählen Sie die Art Ihrer Anfrage.',
           'visite.chapter': '— Kapitel V —',
           'visite.kicker': 'Nur nach Vereinbarung',
           'visite.heading1': 'Besuch der Brauerei',
