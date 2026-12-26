@@ -13,7 +13,9 @@ const JSONLD_START = '<!-- generated-journal-jsonld:start -->';
 const JSONLD_END = '<!-- generated-journal-jsonld:end -->';
 const SIGNATURE = `Lars — ${BRAND}`;
 const JOURNAL_IMAGE = `${SITE}/src/assets/hero-chateau-1280w.jpg`;
-const HOME_LASTMOD = '2026-09-03';
+const HOME_LASTMOD = '2026-12-26';
+const VISIT_LASTMOD = '2026-12-26';
+const STABLES_ARTICLE = 'les-anciennes-ecuries-2026-05-18';
 const FICHE_LASTMOD = '2026-08-27';
 
 const LOCALES = {
@@ -22,8 +24,8 @@ const LOCALES = {
     html: 'fr',
     hreflang: 'fr-BE',
     ogLocale: 'fr_BE',
-    title: `${BRAND} | Site officiel`,
-    description: `Site officiel de la ${BRAND}, microbrasserie à Durbuy. Découvrez les bières du château, les visites sur rendez-vous et les points de vente.`,
+    title: `Brasserie à Durbuy | Bières du Château et visites`,
+    description: `Découvrez la Brasserie du Château de Durbuy, ses bières brassées en petites séries, ses points de vente locaux et les visites de groupe sur demande.`,
     imageAlt: `Le domaine du Château de Durbuy au bord de l'Ourthe.`,
     journalTitle: `Carnet de la ${BRAND}`,
     journalDescription: `Le carnet de la ${BRAND} : récits sur les bières, le brassage à Durbuy, le château et son histoire.`,
@@ -42,8 +44,8 @@ const LOCALES = {
     html: 'nl',
     hreflang: 'nl-BE',
     ogLocale: 'nl_BE',
-    title: `${BRAND} | Microbrouwerij in Durbuy`,
-    description: `Officiële site van ${BRAND}, een brouwerij en microbrouwerij in Durbuy, gevestigd in de voormalige stallen van Château de Durbuy.`,
+    title: `Brasserie du Château de Durbuy | Microbrouwerij in Durbuy`,
+    description: `Brasserie du Château de Durbuy is een microbrouwerij op het kasteeldomein in Durbuy. Ontdek onze bieren, verkooppunten en groepsbezoeken op afspraak.`,
     imageAlt: `Het domein van Château de Durbuy aan de Ourthe.`,
     journalTitle: `Brouwerijjournaal | ${BRAND}`,
     journalDescription: `Het journaal van ${BRAND}, met verhalen over de bieren, brouwen in Durbuy, het kasteel en zijn geschiedenis.`,
@@ -56,6 +58,30 @@ const LOCALES = {
     newer: 'Vorige bijdrage',
     older: 'Volgende bijdrage',
     dateLocale: 'nl-BE',
+    returnToPage: "Terug naar de pagina",
+    feed: "Gepubliceerde artikelen",
+    country: "België",
+    back: "Terug naar de startpagina",
+    articleNav: "Navigatie in het brouwerijjournaal",
+    articlePager: "Vorige en volgende artikelen",
+    articleRelated: "Gerelateerde artikelen",
+    labels: {
+      "Brasserie du Château de Durbuy — accueil": "Brasserie du Château de Durbuy — startpagina",
+      "Navigation principale": "Hoofdnavigatie",
+      "Choix de langue": "Taalkeuze",
+      "Navigation mobile": "Mobiele navigatie",
+      "Le Château de Durbuy au lever du jour, reflété dans l'Ourthe": "Het kasteel van Durbuy weerspiegeld in de Ourthe bij zonsopgang",
+      "Pierres anciennes, pavés et dépendances du domaine du Château de Durbuy au crépuscule": "Oude stenen muren en kasseien op het kasteeldomein in Durbuy bij schemering",
+      "Cuves de cuivre et installations de brassage dans la brasserie du domaine, vapeurs en suspension": "Koperen brouwketels en stoom in de brouwerij",
+      "Les quatre bières de la Brasserie du Château de Durbuy": "De vier bieren van Brasserie du Château de Durbuy",
+      "Étiquette Blonde du Château de la Brasserie du Château de Durbuy": "Etiket van Blonde du Château",
+      "Étiquette Bohemian Pilsner de la Brasserie du Château de Durbuy": "Etiket van Bohemian Pilsner",
+      "Étiquette Amber Ale de la Brasserie du Château de Durbuy": "Etiket van Amber Ale",
+      "Étiquette IPA de la Brasserie du Château de Durbuy": "Etiket van IPA",
+      "Dernières notes du carnet": "Recente berichten",
+      "Points de vente locaux": "Lokale verkooppunten",
+      "Portail du domaine du Château de Durbuy au crépuscule": "Poort van het kasteeldomein in Durbuy bij schemering"
+    },
     structured: {
       publicAccessName: 'Publieke toegang',
       breweryLocationName: 'Locatie van de brouwerij',
@@ -66,8 +92,8 @@ const LOCALES = {
     html: 'en',
     hreflang: 'en',
     ogLocale: 'en_GB',
-    title: `${BRAND} | Microbrewery in Durbuy`,
-    description: `Official site of ${BRAND}, a brewery and microbrewery in Durbuy, set in the former stables of the Château de Durbuy.`,
+    title: `Brasserie du Château de Durbuy | Microbrewery in Durbuy`,
+    description: `Brasserie du Château de Durbuy is a microbrewery on the château grounds in Durbuy. Discover our beers, local stockists and group visits by appointment.`,
     imageAlt: `The Château de Durbuy estate beside the Ourthe.`,
     journalTitle: `Durbuy Brewery Journal | ${BRAND}`,
     journalDescription: `The journal of ${BRAND}: stories about its beers, brewing in Durbuy, the château and its brewing history.`,
@@ -80,6 +106,30 @@ const LOCALES = {
     newer: 'Previous note',
     older: 'Next note',
     dateLocale: 'en-GB',
+    returnToPage: "Back to the page",
+    feed: "Published articles",
+    country: "Belgium",
+    back: "Back to the estate",
+    articleNav: "Journal navigation",
+    articlePager: "Previous and next articles",
+    articleRelated: "Related articles",
+    labels: {
+      "Brasserie du Château de Durbuy — accueil": "Brasserie du Château de Durbuy — home",
+      "Navigation principale": "Main navigation",
+      "Choix de langue": "Language",
+      "Navigation mobile": "Mobile navigation",
+      "Le Château de Durbuy au lever du jour, reflété dans l'Ourthe": "Château de Durbuy reflected in the Ourthe at dawn",
+      "Pierres anciennes, pavés et dépendances du domaine du Château de Durbuy au crépuscule": "Old stone walls and cobbles on the château grounds in Durbuy at dusk",
+      "Cuves de cuivre et installations de brassage dans la brasserie du domaine, vapeurs en suspension": "Steam rising from copper brewing vessels in the brewery",
+      "Les quatre bières de la Brasserie du Château de Durbuy": "The four beers of Brasserie du Château de Durbuy",
+      "Étiquette Blonde du Château de la Brasserie du Château de Durbuy": "Blonde du Château label",
+      "Étiquette Bohemian Pilsner de la Brasserie du Château de Durbuy": "Bohemian Pilsner label",
+      "Étiquette Amber Ale de la Brasserie du Château de Durbuy": "Amber Ale label",
+      "Étiquette IPA de la Brasserie du Château de Durbuy": "IPA label",
+      "Dernières notes du carnet": "Latest journal entries",
+      "Points de vente locaux": "Local stockists",
+      "Portail du domaine du Château de Durbuy au crépuscule": "Gate on the château grounds in Durbuy at dusk"
+    },
     structured: {
       publicAccessName: 'Public access',
       breweryLocationName: 'Brewery location',
@@ -90,8 +140,8 @@ const LOCALES = {
     html: 'de',
     hreflang: 'de',
     ogLocale: 'de_DE',
-    title: `${BRAND} | Mikrobrauerei in Durbuy`,
-    description: `Offizielle Website der ${BRAND}, einer Brauerei und Mikrobrauerei in Durbuy, in den früheren Stallungen des Château de Durbuy.`,
+    title: `Brasserie du Château de Durbuy | Mikrobrauerei in Durbuy`,
+    description: `Die Brasserie du Château de Durbuy ist eine Mikrobrauerei auf dem Schlossgelände in Durbuy. Entdecken Sie unsere Biere, Verkaufsstellen und Gruppenführungen nach Vereinbarung.`,
     imageAlt: `Das Anwesen des Château de Durbuy an der Ourthe.`,
     journalTitle: `Brauerei-Journal | ${BRAND}`,
     journalDescription: `Das Journal der ${BRAND}: Geschichten über ihre Biere, das Brauen in Durbuy, das Château und seine Braugeschichte.`,
@@ -104,6 +154,31 @@ const LOCALES = {
     newer: 'Vorherige Notiz',
     older: 'Nächste Notiz',
     dateLocale: 'de-DE',
+    returnToPage: "Zurück zur Seite",
+    feed: "Veröffentlichte Artikel",
+    country: "Belgien",
+    back: "Zurück zur Startseite",
+    articleNav: "Navigation im Brauereijournal",
+    articlePager: "Vorheriger und nächster Beitrag",
+    articleRelated: "Weitere Beiträge",
+    labels: {
+      "Brasserie du Château de Durbuy — accueil": "Brasserie du Château de Durbuy — Startseite",
+      "Navigation principale": "Hauptnavigation",
+      "Choix de langue": "Sprachauswahl",
+      "Menu": "Menü",
+      "Navigation mobile": "Mobile Navigation",
+      "Le Château de Durbuy au lever du jour, reflété dans l'Ourthe": "Schloss Durbuy spiegelt sich bei Sonnenaufgang in der Ourthe",
+      "Pierres anciennes, pavés et dépendances du domaine du Château de Durbuy au crépuscule": "Alte Steinmauern und Pflastersteine auf dem Schlossgelände in Durbuy bei Dämmerung",
+      "Cuves de cuivre et installations de brassage dans la brasserie du domaine, vapeurs en suspension": "Kupferne Braukessel und Dampf in der Brauerei",
+      "Les quatre bières de la Brasserie du Château de Durbuy": "Die vier Biere der Brasserie du Château de Durbuy",
+      "Étiquette Blonde du Château de la Brasserie du Château de Durbuy": "Etikett von Blonde du Château",
+      "Étiquette Bohemian Pilsner de la Brasserie du Château de Durbuy": "Etikett von Bohemian Pilsner",
+      "Étiquette Amber Ale de la Brasserie du Château de Durbuy": "Etikett von Amber Ale",
+      "Étiquette IPA de la Brasserie du Château de Durbuy": "Etikett von IPA",
+      "Dernières notes du carnet": "Neueste Beiträge",
+      "Points de vente locaux": "Verkaufsstellen vor Ort",
+      "Portail du domaine du Château de Durbuy au crépuscule": "Tor auf dem Schlossgelände in Durbuy bei Dämmerung"
+    },
     structured: {
       publicAccessName: 'Öffentlicher Zugang',
       breweryLocationName: 'Standort der Brauerei',
@@ -312,10 +387,20 @@ function localizeHomepageStructuredData(html, translations, lang) {
   });
 }
 
+function localizeLabels(html, lang) {
+  const { labels } = LOCALES[lang];
+  return html
+    .replace(/(aria-label|alt)="([^"]+)"/g, (tag, attribute, value) =>
+      Object.hasOwn(labels, value) ? `${attribute}="${labels[value]}"` : tag)
+    .replace(/data-lang="(fr|nl|en|de)"(?: aria-current="page")?/g,
+      (_, code) => `data-lang="${code}"` + (code === lang ? ' aria-current="page"' : ''));
+}
+
 function localizeStaticHomeHtml(html, translations, lang, articles) {
   const dict = translations[lang];
   if (!dict) return html;
-  let localized = html;
+  let localized = localizeLabels(html, lang)
+    .replace('>Retour à la page</a></noscript>', `>${LOCALES[lang].returnToPage}</a></noscript>`);
   for (const [key, value] of Object.entries(dict)) {
     if (key.endsWith('.href')) continue;
     const pattern = new RegExp(`(<([a-z0-9]+)([^>]*\\sdata-i18n="${escapeRegExp(key)}"[^>]*)>)[\\s\\S]*?(<\\/\\2>)`, 'gi');
@@ -324,8 +409,8 @@ function localizeStaticHomeHtml(html, translations, lang, articles) {
   localized = localized.replace(/<a\b(?=[^>]*\sdata-i18n-href="([^"]+)")[^>]*>/g, (tag, key) => {
     if (!dict[key]) return tag;
     return tag.includes(' href="')
-      ? tag.replace(/\shref="[^"]*"/, ` href="${dict[key]}"`)
-      : tag.replace('<a', `<a href="${dict[key]}"`);
+      ? tag.replace(/\shref="[^"]*"/, ` href="${escapeHtml(dict[key])}"`)
+      : tag.replace('<a', `<a href="${escapeHtml(dict[key])}"`);
   });
   const articlePrefix = lang === 'fr' ? 'journal/' : `/${lang}/journal/`;
   localized = localized.replace(/<a\b(?=[^>]*\sdata-carnet-link="([^"]+)")[^>]*>/g, (tag, id) => {
@@ -481,27 +566,24 @@ function articlePagerHtml(article, articles, lang) {
   const pager = articlePager(article, articles);
   const newerLink = pager.newer
     ? `<a href="${relativeArticleHref(pager.newer, lang)}"><small>${escapeHtml(locale.newer)}</small><strong>${escapeHtml(localizedArticle(pager.newer, lang).title)}</strong></a>`
-    : `<span class="is-empty"><small>${escapeHtml(locale.newer)}</small><strong>—</strong></span>`;
+    : '';
   const olderLink = pager.older
     ? `<a href="${relativeArticleHref(pager.older, lang)}"><small>${escapeHtml(locale.older)}</small><strong>${escapeHtml(localizedArticle(pager.older, lang).title)}</strong></a>`
-    : `<span class="is-empty"><small>${escapeHtml(locale.older)}</small><strong>—</strong></span>`;
-  return `<nav class="article-pager" aria-label="${escapeHtml(locale.related)}">
-      ${newerLink}
-      ${olderLink}
+    : '';
+  return `<nav class="article-pager" aria-label="${escapeHtml(locale.articlePager)}">
+      ${[newerLink, olderLink].filter(Boolean).join('\n      ')}
     </nav>`;
 }
 
 function articleRelatedHtml(article, articles, lang) {
   const locale = LOCALES[lang];
-  return `<nav class="article-related" aria-label="${escapeHtml(locale.related)}">
+  return `<nav class="article-related" aria-label="${escapeHtml(locale.articleRelated)}">
       <p>${escapeHtml(locale.related)}</p>
       ${relatedArticles(article, articles).map((item) => `<a href="${relativeArticleHref(item, lang)}">${escapeHtml(localizedArticle(item, lang).title)}</a>`).join('\n      ')}
     </nav>`;
 }
 
-function generateHomePages(articles) {
-  const source = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-  const homepageTranslations = extractHomepageTranslations(source);
+function generateHomePages(articles, source, homepageTranslations) {
   for (const lang of TRANSLATED_KEYS) {
     const locale = LOCALES[lang];
     let html = replaceHeadBasics(source, locale, homeUrl(lang), alternateLinks(homeUrl));
@@ -513,7 +595,7 @@ function generateHomePages(articles) {
   }
 }
 
-function generateJournalPages(articles) {
+function generateJournalPages(articles, translations) {
   const source = fs.readFileSync(path.join(root, 'journal', 'index.html'), 'utf8');
   for (const lang of TRANSLATED_KEYS) {
     const locale = LOCALES[lang];
@@ -530,7 +612,14 @@ function generateJournalPages(articles) {
     html = html.replace(/data-i18n="journal\.chapter">[\s\S]*?<\/p>/, `data-i18n="journal.chapter">${escapeHtml(locale.journalChapter)}</p>`);
     html = html.replace(/data-i18n="journal\.title">[\s\S]*?<\/h1>/, `data-i18n="journal.title">${escapeHtml(locale.journalHeading)}</h1>`);
     html = html.replace(/data-i18n="journal\.lede">[\s\S]*?<\/p>/, `data-i18n="journal.lede">${escapeHtml(locale.journalLede)}</p>`);
-    html = html.replace(/href="\/journal\/"/g, `href="/${lang}/journal/"`);
+    html = html
+      .replace(/<header class="nav"[\s\S]*?<\/header>/, header => localizeLabels(header, lang)
+        .replace(/href="\/(?=[#"]|journal\/" data-i18n)/g, `href="/${lang}/`)
+        .replace(/(data-i18n="(nav\.\w+)"[^>]*>)[^<]*/g,
+          (_, start, key) => start + escapeHtml(translations[lang][key])))
+      .replace('title="Articles publiés —', `title="${locale.feed} —`)
+      .replace('6940 Durbuy · Belgique', `6940 Durbuy · ${locale.country}`)
+      .replace(/href="\/" data-i18n="footer.home">[^<]*/, `href="/${lang}/" data-i18n="footer.home">${locale.back}`);
     html = adjustAssetPaths(html, '../../');
 
     const outDir = path.join(root, lang, 'journal');
@@ -579,7 +668,14 @@ function updateFrenchJournalPage(articles) {
   fs.writeFileSync(sourcePath, html, 'utf8');
 }
 
-function generateArticlePages(articles) {
+function linkVisit(html, article, dict) {
+  const clean = html.replace(/      <p class="article-visit">.*<\/p>\n/, '');
+  if (article.id !== STABLES_ARTICLE) return clean;
+  const link = `<a href="${escapeHtml(dict['visite.href'])}">${escapeHtml(dict['visite.plan'])}</a>`;
+  return clean.replace('      <p class="article-sign">', `      <p class="article-visit">${link}</p>\n$&`);
+}
+
+function generateArticlePages(articles, translations) {
   const fallback = articles.find((candidate) => availableInLanguage(candidate, 'fr') && !candidate.labelGallery);
   for (const article of articles) {
     const sourcePath = path.join(root, 'journal', articleSlug(article, 'fr'), 'index.html');
@@ -599,7 +695,9 @@ function generateArticlePages(articles) {
         ? `<span class="article-inline-image"><picture>${article.heroImageSmall ? `<source media="(max-width: 720px)" srcset="${escapeHtml(article.heroImageSmall)}" />` : ''}<img src="${escapeHtml(article.heroImage)}" alt="${escapeHtml(item.heroImageAlt)}" width="1280" height="1707" loading="eager" decoding="async" /></picture>${item.heroImageCaption ? `<small>${escapeHtml(item.heroImageCaption)}</small>` : ''}</span>`
         : '';
       const localizedBody = item.body.map((paragraph, index) => `          <p>${index === 0 ? inlineImage : ''}${escapeHtml(paragraph)}</p>`).join('\n');
+      const languageArticles = articles.filter(item => availableInLanguage(item, lang));
       let html = source
+        .replace(/<nav class="article-nav" aria-label="[^"]+">/, `<nav class="article-nav" aria-label="${locale.articleNav}">`)
         .replace(/<html lang="[^"]+">/, `<html lang="${locale.html}">`)
         .replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(title)}</title>`)
         .replace(/<meta name="description" content="[^"]*" \/>/, `<meta name="description" content="${escapeHtml(item.lede || locale.journalDescription)}" />`)
@@ -627,8 +725,9 @@ function generateArticlePages(articles) {
         .replace(/(<p class="article-lede">[\s\S]*?<\/p>|<h1>[\s\S]*?<\/h1>)/, (match) => article.heroImage && article.heroImageLayout !== 'inline-first' ? `${match}\n      <figure class="article-image">\n        <picture>\n          ${article.heroImageSmall ? `<source media="(max-width: 720px)" srcset="${escapeHtml(article.heroImageSmall)}" />` : ''}\n          <img src="${escapeHtml(article.heroImage)}" alt="${escapeHtml(item.heroImageAlt)}" width="1280" height="1707" loading="eager" decoding="async" />\n        </picture>\n        ${item.heroImageCaption ? `<figcaption>${escapeHtml(item.heroImageCaption)}</figcaption>` : ''}\n      </figure>` : match)
         .replace(/<div class="article-body">[\s\S]*?<\/div>/, `<div class="article-body">\n${localizedBody}${article.sourceUrl ? `\n          <p class="article-source"><a href="${escapeHtml(article.sourceUrl)}" rel="noopener">${escapeHtml(item.sourceLabel)}</a></p>` : ''}\n      </div>`)
         .replace(/<p class="article-tags">[\s\S]*?<\/p>/, item.tags.length ? `<p class="article-tags">${item.tags.map((tag) => `<span>${escapeHtml(tag)}</span>`).join('')}</p>` : '')
-        .replace(/<nav class="article-pager"[\s\S]*?<\/nav>/, articlePagerHtml(article, articles, lang))
-        .replace(/<nav class="article-related"[\s\S]*?<\/nav>/, articleRelatedHtml(article, articles, lang));
+        .replace(/<nav class="article-pager"[\s\S]*?<\/nav>/, articlePagerHtml(article, languageArticles, lang))
+        .replace(/<nav class="article-related"[\s\S]*?<\/nav>/, articleRelatedHtml(article, languageArticles, lang));
+      html = linkVisit(html, article, translations[lang]);
       html = adjustAssetPaths(html, '../../../');
 
       const outDir = path.join(root, lang, 'journal', articleSlug(article, lang));
@@ -638,7 +737,7 @@ function generateArticlePages(articles) {
   }
 }
 
-function updateFrenchArticleHreflang(articles) {
+function updateFrenchArticlePages(articles, translations) {
   for (const article of articles) {
     if (!availableInLanguage(article, 'fr')) continue;
     const sourcePath = path.join(root, 'journal', articleSlug(article, 'fr'), 'index.html');
@@ -646,16 +745,16 @@ function updateFrenchArticleHreflang(articles) {
     let html = fs.readFileSync(sourcePath, 'utf8');
     if (!html.includes('hreflang="nl-BE"')) {
       html = html.replace(/<link rel="canonical" href="[^"]+" \/>/, `<link rel="canonical" href="${articleUrl(article, 'fr')}" />\n${alternateLinks((lang) => articleUrl(article, lang))}`);
-      fs.writeFileSync(sourcePath, html, 'utf8');
     }
+    fs.writeFileSync(sourcePath, linkVisit(html, article, translations.fr), 'utf8');
   }
 }
 
-function updateSitemap(articles) {
+function updateSitemap(articles, translations) {
   const newestJournalDate = articles.reduce((newest, article) => {
     const candidate = isoDate(article.updatedAt || article.date);
     return candidate > newest ? candidate : newest;
-  }, '2026-05-27');
+  }, VISIT_LASTMOD);
   const urls = [
     ...LANGUAGE_KEYS.map((lang) => ({ loc: homeUrl(lang), priority: lang === 'fr' ? '1.0' : '0.8', changefreq: 'monthly', lastmod: HOME_LASTMOD })),
     { loc: FICHE_URL, priority: '0.8', changefreq: 'monthly', lastmod: FICHE_LASTMOD },
@@ -664,10 +763,13 @@ function updateSitemap(articles) {
       loc: articleUrl(article, lang),
       priority: lang === 'fr' ? '0.5' : '0.4',
       changefreq: 'monthly',
-      lastmod: isoDate(article.updatedAt || article.date),
+      lastmod: article.id === STABLES_ARTICLE && isoDate(article.updatedAt || article.date) < VISIT_LASTMOD
+        ? VISIT_LASTMOD : isoDate(article.updatedAt || article.date),
     }))),
   ];
-  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((item) => `  <url>\n    <loc>${item.loc}</loc>\n    <lastmod>${item.lastmod}</lastmod>\n    <changefreq>${item.changefreq}</changefreq>\n    <priority>${item.priority}</priority>\n  </url>`).join('\n')}\n</urlset>\n`;
+  const visits = LANGUAGE_KEYS.map(lang =>
+    `  <url>\n    <loc>${SITE}${translations[lang]['visite.href']}</loc>\n    <lastmod>${VISIT_LASTMOD}</lastmod>\n  </url>`);
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((item) => `  <url>\n    <loc>${item.loc}</loc>\n    <lastmod>${item.lastmod}</lastmod>\n    <changefreq>${item.changefreq}</changefreq>\n    <priority>${item.priority}</priority>\n  </url>`).join('\n')}\n${visits.join('\n')}\n</urlset>\n`;
   fs.writeFileSync(path.join(root, 'sitemap.xml'), xml, 'utf8');
 }
 
@@ -681,14 +783,16 @@ const journalFeedsOnly = process.argv.includes('--journal-feeds-only');
 if (journalFeedsOnly) {
   generateLocalizedJournalFeeds(articles);
 } else {
-  generateHomePages(articles);
-}
-if (!homepagesOnly && !journalFeedsOnly) {
-  updateFrenchJournalPage(articles.filter((article) => availableInLanguage(article, 'fr')));
-  generateJournalPages(articles);
-  generateArticlePages(articles);
-  updateFrenchArticleHreflang(articles);
-  updateSitemap(articles);
+  const source = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  const translations = extractHomepageTranslations(source);
+  generateHomePages(articles, source, translations);
+  if (!homepagesOnly) {
+    updateFrenchJournalPage(articles.filter((article) => availableInLanguage(article, 'fr')));
+    generateJournalPages(articles, translations);
+    generateArticlePages(articles, translations);
+    updateFrenchArticlePages(articles, translations);
+    updateSitemap(articles, translations);
+  }
 }
 
 console.log(journalFeedsOnly

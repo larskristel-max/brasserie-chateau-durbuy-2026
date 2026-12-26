@@ -24,68 +24,66 @@ function editorBookmark() {
   });
 }
 export const LEGACY_REDIRECTS = {
-  '/journal/chateau-beers-launched-2026-07-30/':
-    '/en/journal/chateau-beers-launched-2026-07-30/',
-  '/journal/marckloff-and-us-2026-05-19/':
-    '/en/journal/marckloff-and-us-2026-05-19/',
-  '/journal/hops-and-us-2026-06-03/':
-    '/en/journal/hops-and-us-2026-06-03/',
-  '/journal/a-beer-from-here-2026-05-17/':
-    '/en/journal/a-beer-from-here-2026-05-17/',
-  '/nl/journal/lancement-gamme-chateau-durbuy-2026-07-30/':
-    '/nl/journal/lancering-bieren-chateau-durbuy-2026-07-30/',
-  '/en/journal/lancement-gamme-chateau-durbuy-2026-07-30/':
-    '/en/journal/chateau-beers-launched-2026-07-30/',
-  '/de/journal/lancement-gamme-chateau-durbuy-2026-07-30/':
-    '/de/journal/biere-des-schlosses-lanciert-2026-07-30/',
-  '/journal/niet-alles-past-op-een-waarschuwing-2026-07-02/':
-    '/journal/tout-ne-tient-pas-dans-un-avertissement-2026-07-02/',
-  '/nl/journal/tout-ne-tient-pas-dans-un-avertissement-2026-07-02/':
-    '/nl/journal/niet-alles-past-op-een-waarschuwing-2026-07-02/',
-  '/en/journal/niet-alles-past-op-een-waarschuwing-2026-07-02/':
-    '/en/journal/not-everything-fits-on-a-warning-2026-07-02/',
-  '/en/journal/tout-ne-tient-pas-dans-un-avertissement-2026-07-02/':
-    '/en/journal/not-everything-fits-on-a-warning-2026-07-02/',
-  '/de/journal/niet-alles-past-op-een-waarschuwing-2026-07-02/':
-    '/de/journal/nicht-alles-passt-in-einen-warnhinweis-2026-07-02/',
-  '/de/journal/tout-ne-tient-pas-dans-un-avertissement-2026-07-02/':
-    '/de/journal/nicht-alles-passt-in-einen-warnhinweis-2026-07-02/',
-  '/nl/journal/le-houblon-et-nous-2026-06-03/': '/nl/journal/hop-en-wij-2026-06-03/',
-  '/en/journal/le-houblon-et-nous-2026-06-03/': '/en/journal/hops-and-us-2026-06-03/',
-  '/de/journal/le-houblon-et-nous-2026-06-03/':
-    '/de/journal/der-hopfen-und-wir-2026-06-03/',
-  '/nl/journal/quand-le-grain-manque-2026-05-26/':
-    '/nl/journal/wanneer-graan-schaars-wordt-2026-05-26/',
-  '/en/journal/quand-le-grain-manque-2026-05-26/':
-    '/en/journal/when-grain-is-scarce-2026-05-26/',
-  '/de/journal/quand-le-grain-manque-2026-05-26/':
-    '/de/journal/wenn-das-getreide-knapp-wird-2026-05-26/',
-  '/nl/journal/avant-letiquette-finale-2026-05-20/':
-    '/nl/journal/nog-voor-het-definitieve-etiket-2026-05-20/',
-  '/en/journal/avant-letiquette-finale-2026-05-20/':
-    '/en/journal/before-the-label-is-final-2026-05-20/',
-  '/de/journal/avant-letiquette-finale-2026-05-20/':
-    '/de/journal/bevor-das-etikett-endgueltig-ist-2026-05-20/',
-  '/nl/journal/une-biere-dici-2026-05-17/': '/nl/journal/een-bier-van-hier-2026-05-17/',
-  '/en/journal/une-biere-dici-2026-05-17/': '/en/journal/a-beer-from-here-2026-05-17/',
-  '/de/journal/une-biere-dici-2026-05-17/': '/de/journal/ein-bier-von-hier-2026-05-17/',
-  '/nl/journal/les-anciennes-ecuries-2026-05-18/':
-    '/nl/journal/de-voormalige-stallen-2026-05-18/',
-  '/en/journal/les-anciennes-ecuries-2026-05-18/':
-    '/en/journal/the-former-stables-2026-05-18/',
-  '/journal/the-former-stables-2026-05-18/':
-    '/en/journal/the-former-stables-2026-05-18/',
-  '/de/journal/les-anciennes-ecuries-2026-05-18/':
-    '/de/journal/die-frueheren-stallungen-2026-05-18/',
-  '/nl/journal/marckloff-et-nous-2026-05-19/': '/nl/journal/marckloff-en-wij-2026-05-19/',
-  '/en/journal/marckloff-et-nous-2026-05-19/': '/en/journal/marckloff-and-us-2026-05-19/',
-  '/de/journal/marckloff-et-nous-2026-05-19/': '/de/journal/marckloff-und-wir-2026-05-19/',
+  "/journal/not-everything-fits-on-a-warning-2026-07-02/": "/en/journal/not-everything-fits-on-a-warning-2026-07-02/",
+  "/journal/chateau-beers-launched-2026-07-30/": "/en/journal/chateau-beers-launched-2026-07-30/",
+  "/journal/marckloff-and-us-2026-05-19/": "/en/journal/marckloff-and-us-2026-05-19/",
+  "/journal/hops-and-us-2026-06-03/": "/en/journal/hops-and-us-2026-06-03/",
+  "/journal/a-beer-from-here-2026-05-17/": "/en/journal/a-beer-from-here-2026-05-17/",
+  "/nl/journal/lancement-gamme-chateau-durbuy-2026-07-30/": "/nl/journal/lancering-bieren-chateau-durbuy-2026-07-30/",
+  "/en/journal/lancement-gamme-chateau-durbuy-2026-07-30/": "/en/journal/chateau-beers-launched-2026-07-30/",
+  "/de/journal/lancement-gamme-chateau-durbuy-2026-07-30/": "/de/journal/biere-des-schlosses-lanciert-2026-07-30/",
+  "/journal/niet-alles-past-op-een-waarschuwing-2026-07-02/": "/nl/journal/niet-alles-past-op-een-waarschuwing-2026-07-02/",
+  "/nl/journal/tout-ne-tient-pas-dans-un-avertissement-2026-07-02/": "/nl/journal/niet-alles-past-op-een-waarschuwing-2026-07-02/",
+  "/en/journal/niet-alles-past-op-een-waarschuwing-2026-07-02/": "/en/journal/not-everything-fits-on-a-warning-2026-07-02/",
+  "/en/journal/tout-ne-tient-pas-dans-un-avertissement-2026-07-02/": "/en/journal/not-everything-fits-on-a-warning-2026-07-02/",
+  "/de/journal/niet-alles-past-op-een-waarschuwing-2026-07-02/": "/de/journal/nicht-alles-passt-in-einen-warnhinweis-2026-07-02/",
+  "/de/journal/tout-ne-tient-pas-dans-un-avertissement-2026-07-02/": "/de/journal/nicht-alles-passt-in-einen-warnhinweis-2026-07-02/",
+  "/nl/journal/le-houblon-et-nous-2026-06-03/": "/nl/journal/hop-en-wij-2026-06-03/",
+  "/en/journal/le-houblon-et-nous-2026-06-03/": "/en/journal/hops-and-us-2026-06-03/",
+  "/de/journal/le-houblon-et-nous-2026-06-03/": "/de/journal/der-hopfen-und-wir-2026-06-03/",
+  "/nl/journal/quand-le-grain-manque-2026-05-26/": "/nl/journal/wanneer-graan-schaars-wordt-2026-05-26/",
+  "/en/journal/quand-le-grain-manque-2026-05-26/": "/en/journal/when-grain-is-scarce-2026-05-26/",
+  "/de/journal/quand-le-grain-manque-2026-05-26/": "/de/journal/wenn-das-getreide-knapp-wird-2026-05-26/",
+  "/nl/journal/avant-letiquette-finale-2026-05-20/": "/nl/journal/nog-voor-het-definitieve-etiket-2026-05-20/",
+  "/en/journal/avant-letiquette-finale-2026-05-20/": "/en/journal/before-the-label-is-final-2026-05-20/",
+  "/de/journal/avant-letiquette-finale-2026-05-20/": "/de/journal/bevor-das-etikett-endgueltig-ist-2026-05-20/",
+  "/nl/journal/une-biere-dici-2026-05-17/": "/nl/journal/een-bier-van-hier-2026-05-17/",
+  "/en/journal/une-biere-dici-2026-05-17/": "/en/journal/a-beer-from-here-2026-05-17/",
+  "/de/journal/une-biere-dici-2026-05-17/": "/de/journal/ein-bier-von-hier-2026-05-17/",
+  "/nl/journal/les-anciennes-ecuries-2026-05-18/": "/nl/journal/de-voormalige-stallen-2026-05-18/",
+  "/en/journal/les-anciennes-ecuries-2026-05-18/": "/en/journal/the-former-stables-2026-05-18/",
+  "/journal/the-former-stables-2026-05-18/": "/en/journal/the-former-stables-2026-05-18/",
+  "/de/journal/les-anciennes-ecuries-2026-05-18/": "/de/journal/die-frueheren-stallungen-2026-05-18/",
+  "/nl/journal/marckloff-et-nous-2026-05-19/": "/nl/journal/marckloff-en-wij-2026-05-19/",
+  "/en/journal/marckloff-et-nous-2026-05-19/": "/en/journal/marckloff-and-us-2026-05-19/",
+  "/de/journal/marckloff-et-nous-2026-05-19/": "/de/journal/marckloff-und-wir-2026-05-19/",
+  "/journal/het-regent-weer-2026-08-18/": "/nl/journal/het-regent-weer-2026-08-18/",
+  "/journal/lancering-bieren-chateau-durbuy-2026-07-30/": "/nl/journal/lancering-bieren-chateau-durbuy-2026-07-30/",
+  "/journal/hop-en-wij-2026-06-03/": "/nl/journal/hop-en-wij-2026-06-03/",
+  "/journal/wanneer-graan-schaars-wordt-2026-05-26/": "/nl/journal/wanneer-graan-schaars-wordt-2026-05-26/",
+  "/journal/nog-voor-het-definitieve-etiket-2026-05-20/": "/nl/journal/nog-voor-het-definitieve-etiket-2026-05-20/",
+  "/journal/marckloff-en-wij-2026-05-19/": "/nl/journal/marckloff-en-wij-2026-05-19/",
+  "/journal/de-voormalige-stallen-2026-05-18/": "/nl/journal/de-voormalige-stallen-2026-05-18/",
+  "/journal/een-bier-van-hier-2026-05-17/": "/nl/journal/een-bier-van-hier-2026-05-17/",
+  "/journal/its-raining-again-2026-08-18/": "/en/journal/its-raining-again-2026-08-18/",
+  "/journal/when-grain-is-scarce-2026-05-26/": "/en/journal/when-grain-is-scarce-2026-05-26/",
+  "/journal/before-the-label-is-final-2026-05-20/": "/en/journal/before-the-label-is-final-2026-05-20/",
+  "/journal/es-regnet-wieder-2026-08-18/": "/de/journal/es-regnet-wieder-2026-08-18/",
+  "/journal/biere-des-schlosses-lanciert-2026-07-30/": "/de/journal/biere-des-schlosses-lanciert-2026-07-30/",
+  "/journal/nicht-alles-passt-in-einen-warnhinweis-2026-07-02/": "/de/journal/nicht-alles-passt-in-einen-warnhinweis-2026-07-02/",
+  "/journal/der-hopfen-und-wir-2026-06-03/": "/de/journal/der-hopfen-und-wir-2026-06-03/",
+  "/journal/wenn-das-getreide-knapp-wird-2026-05-26/": "/de/journal/wenn-das-getreide-knapp-wird-2026-05-26/",
+  "/journal/bevor-das-etikett-endgueltig-ist-2026-05-20/": "/de/journal/bevor-das-etikett-endgueltig-ist-2026-05-20/",
+  "/journal/marckloff-und-wir-2026-05-19/": "/de/journal/marckloff-und-wir-2026-05-19/",
+  "/journal/die-frueheren-stallungen-2026-05-18/": "/de/journal/die-frueheren-stallungen-2026-05-18/",
+  "/journal/ein-bier-von-hier-2026-05-17/": "/de/journal/ein-bier-von-hier-2026-05-17/"
 };
 
 // Keep the allowlist aligned with the reviewed public artifact. Never fall
 // through to the raw tree for guessed files, editor data or new page families.
 const PUBLIC_PAGES = new Set(pagePaths);
 const PUBLIC_FILES = new Set([
+  '/src/assets/visit.css',
   '/robots.txt', '/llms.txt', '/sitemap.xml', '/data/beers.json',
   ...['', '/nl', '/en', '/de'].map(prefix => `${prefix}/journal/published-articles-2026-05-27.json`),
   '/src/assets/favicon.ico', '/src/assets/favicon-16.png', '/src/assets/favicon-32.png',
@@ -112,6 +110,7 @@ for (const [image, widths] of Object.entries({
 }
 
 const CONTENT_TYPES = {
+  css: 'text/css; charset=utf-8',
   html: 'text/html; charset=utf-8',
   ico: 'image/x-icon',
   jpg: 'image/jpeg',
@@ -188,28 +187,40 @@ async function serve(request, url, env) {
 }
 
 // Fixed against the reviewed static templates, never derived from a response.
-// For a template change, review the new inline code and repeat the offline
-// enforced-policy browser exercise before updating these hashes.
-function inlinePolicy(path) {
+// Review template changes before updating hashes. Only the public HTML
+// documents receive the Cloudflare Web Analytics allowances. The edge
+// appends a version segment to the beacon URL after the Worker responds.
+const BEACON = 'https://static.cloudflareinsights.com/beacon.min.js';
+const ENQUIRY = 'https://brasserie-reservations.brasseurduchateau.workers.dev/api/order-request';
+const LOCKED = "default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'";
+function publicPolicy(path, status) {
   const page = path.replace(/index\.html$/, '');
+  if (status !== 200 || !PUBLIC_PAGES.has(page)) return LOCKED;
   const route = page.replace(/^\/(nl|en|de)\//, '/');
+  const connect = ['https://' + CANONICAL_HOST + '/cdn-cgi/rum'];
   let script, style;
-  if (PUBLIC_PAGES.has(page)) {
-    if (route === '/') {
-      script = 'W010rlCOrXTJTxRUv/2A27kESNLmnlCSazcc733sTus=';
-      style = page === '/' ? 'rRJjLsKGwECT09rf0Rq+wDGv5UPr9GyfI6zYScX0vjo='
-        : '3Ud3N2TO7MlVwSbsD6SFouzrf0g23+uyzxrnxPDeKvk=';
-    } else if (route === '/journal/') {
-      script = 'CR6hiJk85X2UiSmnjxvwDNR5E/hYDjXR4XIovMLeVQY=';
-      style = 'NOT/wfd5RmcJQ+FRKhtv7B9C5yuJ20yKgctV15e6rYA=';
-    } else if (route.startsWith('/journal/')) {
-      style = 'HGUOtiyo9aqhpHDJd837c90RDLJbaMHNHfdMC8EwqDA=';
-    } else if (route === '/fiche-officielle/') {
-      style = 'niLP5QMi1xHCFeX06Xv0wJqL3RDNGvP68TQtsCzilrY=';
-    }
+  if (route === '/') {
+    script = 'JHqq3kEWpZmS63kLEVL3HcEjpRn2j13I/gAnxvuwtCU=';
+    style = page === '/' ? 'JBbZH/BLmLkWpMUyFkuaDn8fH4z00S3EkJxkS4nKZA4='
+      : 'uqfxtALSq8rS1V6FTVTzCT4jlqoLUyCjfV/r59q32FQ=';
+    connect.push(ENQUIRY);
+  } else if (route === '/journal/') {
+    style = 'qz2Hpk3j0s8aZ44sNuhy8QMFDvtOZUiv/e9rmNjp+Bc=';
+  } else if (route.startsWith('/journal/')) {
+    style = 'AXiJbjfoBNRssA7x96X3rA8O0gpas2D89IRVWSLwHVQ=';
+  } else if (route === '/fiche-officielle/') {
+    style = '6/sdeEaY930bkN/wACg2RHTCDseGjGpz7BkoLyKlaAk=';
   }
-  const allow = digest => digest ? "'sha256-" + digest + "'" : "'none'";
-  return ['script-src ' + allow(script), 'style-src ' + allow(style)];
+  const hash = digest => "'sha256-" + digest + "'";
+  // The enquiry uses fetch. Native form submissions must never put the
+  // guest's details into a URL if the page script fails to run.
+  return [
+    LOCKED, 'script-src ' + (script ? hash(script) + ' ' : '') + BEACON + ' ' + BEACON + '/',
+    'style-src ' + (style ? hash(style) : ["/visiter-la-brasserie/","/nl/brouwerij-bezoeken/","/en/visit-the-brewery/","/de/brauerei-besuchen/"].includes(page) ? 'https://brasseriechateaudurbuy.be/src/assets/visit.css' : "'none'"),
+    "script-src-attr 'none'", "style-src-attr 'none'",
+    "img-src 'self'", "font-src 'self'", 'connect-src ' + connect.join(' '),
+    "frame-src 'none'", "object-src 'none'", "worker-src 'none'",
+  ].join('; ');
 }
 
 export default {
@@ -220,21 +231,15 @@ export default {
     // Redirect headers can be immutable. Apply the same policy to every status.
     const headers = new Headers(response.headers);
     const bookmark = BOOKMARKS.has(url.pathname) && response.status === 200;
-    if (!bookmark) headers.set('Content-Security-Policy', "frame-ancestors 'none'; base-uri 'self'; object-src 'none'");
-    // Existing pages still use inline code. Exercise stricter controls in
-    // browser QA before enforcing them. No visitor diagnostics are sent.
-    if (!bookmark) headers.set('Content-Security-Policy-Report-Only', [
-      "default-src 'self'", ...inlinePolicy(url.pathname),
-      "img-src 'self' data:", "font-src 'self' data:",
-      "connect-src 'self' https://brasserie-reservations.brasseurduchateau.workers.dev",
-      "frame-src 'none'", "frame-ancestors 'none'", "object-src 'none'",
-      "base-uri 'none'", "form-action 'self'",
-    ].join('; '));
+    if (!bookmark) headers.set('Content-Security-Policy', publicPolicy(url.pathname, response.status));
     headers.set('X-Frame-Options', 'DENY');
     headers.set('X-Content-Type-Options', 'nosniff');
     if (!bookmark) headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
     headers.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=(), usb=()');
-    if (secure) headers.set('Strict-Transport-Security', 'max-age=300');
+    // One day per public hostname. No preload or inherited subdomain policy.
+    if (secure && [CANONICAL_HOST, 'www.' + CANONICAL_HOST].includes(url.host)) {
+      headers.set('Strict-Transport-Security', 'max-age=86400');
+    }
     return new Response(request.method === 'HEAD' ? null : response.body, {
       status: response.status, headers,
     });

@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Vier Etiketten, ein neues Bier — Notizen vom Anwesen — Brasserie du Château de Durbuy</title>
   <meta name="description" content="Die Veränderung zeigt sich zuerst auf den Flaschen. Von den vier vorgestellten Bieren ist nur Blonde du Château neu." />
   <link rel="canonical" href="https://brasseriechateaudurbuy.be/de/journal/biere-des-schlosses-lanciert-2026-07-30/" />
@@ -202,8 +202,7 @@
       grid-template-columns: 1fr 1fr;
       gap: 1.2rem;
     }
-    .article-pager a,
-    .article-pager span {
+    .article-pager a {
       display: grid;
       gap: 0.45rem;
       min-height: 4.6rem;
@@ -223,8 +222,8 @@
       line-height: 1.08;
       font-weight: 300;
     }
-    .article-pager .is-empty {
-      opacity: 0.28;
+    .article-pager a:only-child {
+      grid-column: 1 / -1;
     }
     .article-related {
       margin-top: clamp(3rem, 6vw, 5rem);
@@ -267,7 +266,7 @@
 <body>
   <!-- generated-journal-article -->
   <main class="article-page">
-    <nav class="article-nav" aria-label="Navigation du carnet">
+    <nav class="article-nav" aria-label="Navigation im Brauereijournal">
       <a href="../">Zurück zu den Notizen</a>
       <a href="../../">Startseite</a>
     </nav>
@@ -294,11 +293,11 @@
       <p class="article-tags"><span>Brasserie du Château de Durbuy</span><span>Mikrobrauerei in Durbuy</span><span>Biere des Château de Durbuy</span></p>
       <p class="article-sign">Lars — Brasserie du Château de Durbuy</p>
     </article>
-    <nav class="article-pager" aria-label="In den Notizen">
+    <nav class="article-pager" aria-label="Vorheriger und nächster Beitrag">
       <a href="../es-regnet-wieder-2026-08-18/"><small>Vorherige Notiz</small><strong>Es regnet wieder</strong></a>
       <a href="../nicht-alles-passt-in-einen-warnhinweis-2026-07-02/"><small>Nächste Notiz</small><strong>Nicht alles passt in einen Warnhinweis</strong></a>
     </nav>
-    <nav class="article-related" aria-label="In den Notizen">
+    <nav class="article-related" aria-label="Weitere Beiträge">
       <p>In den Notizen</p>
       <a href="../es-regnet-wieder-2026-08-18/">Es regnet wieder</a>
       <a href="../nicht-alles-passt-in-einen-warnhinweis-2026-07-02/">Nicht alles passt in einen Warnhinweis</a>

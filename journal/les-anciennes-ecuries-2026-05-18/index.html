@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Les anciennes écuries — Carnet du brasseur — Brasserie du Château de Durbuy</title>
   <meta name="description" content="La brasserie occupe un bâtiment qui n&#39;a pas été conçu pour le bruit des cuves." />
   <link rel="canonical" href="https://brasseriechateaudurbuy.be/journal/les-anciennes-ecuries-2026-05-18/" />
@@ -202,8 +202,7 @@
       grid-template-columns: 1fr 1fr;
       gap: 1.2rem;
     }
-    .article-pager a,
-    .article-pager span {
+    .article-pager a {
       display: grid;
       gap: 0.45rem;
       min-height: 4.6rem;
@@ -223,8 +222,8 @@
       line-height: 1.08;
       font-weight: 300;
     }
-    .article-pager .is-empty {
-      opacity: 0.28;
+    .article-pager a:only-child {
+      grid-column: 1 / -1;
     }
     .article-related {
       margin-top: clamp(3rem, 6vw, 5rem);
@@ -285,13 +284,14 @@
 
       </div>
       <p class="article-tags"><span>Anciennes écuries du Château de Durbuy</span><span>Microbrasserie à Durbuy</span><span>Château de Durbuy</span></p>
+      <p class="article-visit"><a href="/visiter-la-brasserie/">Préparer une visite de groupe à la brasserie de Durbuy</a></p>
       <p class="article-sign">Lars — Brasserie du Château de Durbuy</p>
     </article>
     <nav class="article-pager" aria-label="Navigation entre les articles">
       <a href="../marckloff-et-nous-2026-05-19/"><small>Note précédente</small><strong>Marckloff, et nous</strong></a>
       <a href="../une-biere-dici-2026-05-17/"><small>Note suivante</small><strong>Une bière d&#39;ici</strong></a>
     </nav>
-    <nav class="article-related" aria-label="Articles liés">
+    <nav class="article-related" aria-label="À lire aussi">
       <p>Dans le carnet</p>
       <a href="../il-pleut-de-nouveau-2026-08-18/">Il Pleut De Nouveau</a>
       <a href="../lancement-gamme-chateau-durbuy-2026-07-30/">Quatre étiquettes, une nouvelle bière</a>

@@ -2,7 +2,7 @@
 <html lang="nl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>De voormalige stallen — Journaal van het landgoed — Brasserie du Château de Durbuy</title>
   <meta name="description" content="De brouwerij is ondergebracht in een gebouw dat nooit voor het geluid van kuipen werd bedacht." />
   <link rel="canonical" href="https://brasseriechateaudurbuy.be/nl/journal/de-voormalige-stallen-2026-05-18/" />
@@ -202,8 +202,7 @@
       grid-template-columns: 1fr 1fr;
       gap: 1.2rem;
     }
-    .article-pager a,
-    .article-pager span {
+    .article-pager a {
       display: grid;
       gap: 0.45rem;
       min-height: 4.6rem;
@@ -223,8 +222,8 @@
       line-height: 1.08;
       font-weight: 300;
     }
-    .article-pager .is-empty {
-      opacity: 0.28;
+    .article-pager a:only-child {
+      grid-column: 1 / -1;
     }
     .article-related {
       margin-top: clamp(3rem, 6vw, 5rem);
@@ -267,7 +266,7 @@
 <body>
   <!-- generated-journal-article -->
   <main class="article-page">
-    <nav class="article-nav" aria-label="Navigation du carnet">
+    <nav class="article-nav" aria-label="Navigatie in het brouwerijjournaal">
       <a href="../">Terug naar het journaal</a>
       <a href="../../">Startpagina</a>
     </nav>
@@ -284,13 +283,14 @@
           <p>Het is niet het kasteel zelf dat brouwt. Het is een van zijn oude ruimtes van dagelijks werk. Voor een brouwerij is dat misschien precies de juiste plaats.</p>
       </div>
       <p class="article-tags"><span>Voormalige stallen van Château de Durbuy</span><span>Microbrouwerij in Durbuy</span><span>Château de Durbuy</span></p>
+      <p class="article-visit"><a href="/nl/brouwerij-bezoeken/">Plan een groepsbezoek aan de brouwerij in Durbuy</a></p>
       <p class="article-sign">Lars — Brasserie du Château de Durbuy</p>
     </article>
-    <nav class="article-pager" aria-label="In het journaal">
+    <nav class="article-pager" aria-label="Vorige en volgende artikelen">
       <a href="../marckloff-en-wij-2026-05-19/"><small>Vorige bijdrage</small><strong>Marckloff en wij</strong></a>
       <a href="../een-bier-van-hier-2026-05-17/"><small>Volgende bijdrage</small><strong>Een bier van hier</strong></a>
     </nav>
-    <nav class="article-related" aria-label="In het journaal">
+    <nav class="article-related" aria-label="Gerelateerde artikelen">
       <p>In het journaal</p>
       <a href="../het-regent-weer-2026-08-18/">Het regent weer</a>
       <a href="../lancering-bieren-chateau-durbuy-2026-07-30/">Vier etiketten, één nieuw bier</a>

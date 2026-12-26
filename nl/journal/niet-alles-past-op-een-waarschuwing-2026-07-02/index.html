@@ -2,7 +2,7 @@
 <html lang="nl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Niet alles past op een waarschuwing — Journaal van het landgoed — Brasserie du Château de Durbuy</title>
   <meta name="description" content="Tussen genieten en overdaad zegt een waarschuwing niet alles wat een vak moet dragen." />
   <link rel="canonical" href="https://brasseriechateaudurbuy.be/nl/journal/niet-alles-past-op-een-waarschuwing-2026-07-02/" />
@@ -202,8 +202,7 @@
       grid-template-columns: 1fr 1fr;
       gap: 1.2rem;
     }
-    .article-pager a,
-    .article-pager span {
+    .article-pager a {
       display: grid;
       gap: 0.45rem;
       min-height: 4.6rem;
@@ -223,8 +222,8 @@
       line-height: 1.08;
       font-weight: 300;
     }
-    .article-pager .is-empty {
-      opacity: 0.28;
+    .article-pager a:only-child {
+      grid-column: 1 / -1;
     }
     .article-related {
       margin-top: clamp(3rem, 6vw, 5rem);
@@ -267,7 +266,7 @@
 <body>
   <!-- generated-journal-article -->
   <main class="article-page">
-    <nav class="article-nav" aria-label="Navigation du carnet">
+    <nav class="article-nav" aria-label="Navigatie in het brouwerijjournaal">
       <a href="../">Terug naar het journaal</a>
       <a href="../../">Startpagina</a>
     </nav>
@@ -291,11 +290,11 @@
       <p class="article-tags"><span>Brouwerij in Durbuy</span><span>Belgische biercultuur</span><span>Alcoholreclame</span></p>
       <p class="article-sign">Lars — Brasserie du Château de Durbuy</p>
     </article>
-    <nav class="article-pager" aria-label="In het journaal">
+    <nav class="article-pager" aria-label="Vorige en volgende artikelen">
       <a href="../lancering-bieren-chateau-durbuy-2026-07-30/"><small>Vorige bijdrage</small><strong>Vier etiketten, één nieuw bier</strong></a>
       <a href="../hop-en-wij-2026-06-03/"><small>Volgende bijdrage</small><strong>Hop en wij</strong></a>
     </nav>
-    <nav class="article-related" aria-label="In het journaal">
+    <nav class="article-related" aria-label="Gerelateerde artikelen">
       <p>In het journaal</p>
       <a href="../het-regent-weer-2026-08-18/">Het regent weer</a>
       <a href="../lancering-bieren-chateau-durbuy-2026-07-30/">Vier etiketten, één nieuw bier</a>

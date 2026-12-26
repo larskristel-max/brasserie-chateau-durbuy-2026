@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Brasserie du Château de Durbuy | Informations officielles</title>
   <meta name="description" content="Adresse, contact, accès et informations officielles de la Brasserie du Château de Durbuy, microbrasserie située dans les anciennes écuries du château." />
   <link rel="canonical" href="https://brasseriechateaudurbuy.be/fiche-officielle/" />
@@ -188,6 +188,7 @@
       padding-top: clamp(2.5rem, 5vw, 4rem);
     }
     .block {
+      overflow-wrap: anywhere;
       padding-bottom: clamp(2rem, 4vw, 3rem);
       border-bottom: 1px solid var(--line);
     }
@@ -207,7 +208,7 @@
     }
     @media (max-width: 760px) {
       .top { flex-direction: column; }
-      .grid { grid-template-columns: 1fr; }
+      .grid { grid-template-columns: minmax(0, 1fr); }
     }
   </style>
 </head>

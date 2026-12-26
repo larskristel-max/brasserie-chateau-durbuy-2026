@@ -21,7 +21,7 @@ const FEED_START = '<!-- generated-journal-feed:start -->';
 const FEED_END = '<!-- generated-journal-feed:end -->';
 const JOURNAL_JSONLD_START = '<!-- generated-journal-jsonld:start -->';
 const JOURNAL_JSONLD_END = '<!-- generated-journal-jsonld:end -->';
-const HOME_LASTMOD = '2026-09-03';
+const HOME_LASTMOD = '2026-12-26';
 const FICHE_LASTMOD = '2026-08-27';
 
 function escapeHtml(value) {
@@ -348,7 +348,7 @@ function articleHtml(article, allArticles) {
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${escapeHtml(title)}</title>
   <meta name="description" content="${escapeHtml(description)}" />
   <link rel="canonical" href="${escapeHtml(url)}" />
@@ -543,8 +543,7 @@ function articleHtml(article, allArticles) {
       grid-template-columns: 1fr 1fr;
       gap: 1.2rem;
     }
-    .article-pager a,
-    .article-pager span {
+    .article-pager a {
       display: grid;
       gap: 0.45rem;
       min-height: 4.6rem;
@@ -564,8 +563,8 @@ function articleHtml(article, allArticles) {
       line-height: 1.08;
       font-weight: 300;
     }
-    .article-pager .is-empty {
-      opacity: 0.28;
+    .article-pager a:only-child {
+      grid-column: 1 / -1;
     }
     .article-related {
       margin-top: clamp(3rem, 6vw, 5rem);
@@ -629,16 +628,15 @@ ${sourceBlock}
       const pager = articlePager(article, allArticles);
       const newerLink = pager.newer
         ? `<a href="../${escapeHtml(articleSlug(pager.newer))}/"><small>Note précédente</small><strong>${escapeHtml(pager.newer.title)}</strong></a>`
-        : '<span class="is-empty"><small>Note précédente</small><strong>—</strong></span>';
+        : '';
       const olderLink = pager.older
         ? `<a href="../${escapeHtml(articleSlug(pager.older))}/"><small>Note suivante</small><strong>${escapeHtml(pager.older.title)}</strong></a>`
-        : '<span class="is-empty"><small>Note suivante</small><strong>—</strong></span>';
+        : '';
       return `<nav class="article-pager" aria-label="Navigation entre les articles">
-      ${newerLink}
-      ${olderLink}
+      ${[newerLink, olderLink].filter(Boolean).join('\n      ')}
     </nav>`;
     })()}
-    <nav class="article-related" aria-label="Articles li\u00e9s">
+    <nav class="article-related" aria-label="À lire aussi">
       <p>Dans le carnet</p>
       ${relatedArticles(article, allArticles).map((item) => `<a href="../${escapeHtml(articleSlug(item))}/">${escapeHtml(item.title)}</a>`).join('\n      ')}
     </nav>

@@ -31,6 +31,9 @@ function fixture(t) {
   for (const name of [build, seo, workflow, 'workers/site-proxy.js', 'workers/public-paths.json']) {
     put(name, readFileSync(join(root, name)));
   }
+  for (const name of pages.filter(page => /(?:visiter-la-brasserie|brouwerij-bezoeken|visit-the-brewery|brauerei-besuchen)\//.test(page))) {
+    put(name, 'fixture visit');
+  }
   put(source, feed);
   put('data/beers.json', JSON.stringify({ products: [{}, {}, {}, {}] }));
   put('robots.txt', 'User-agent: *');
@@ -67,6 +70,42 @@ function fixture(t) {
   put('scripts/generate-language-pages.js', '// synthetic translations included above');
   return { cwd, put, run };
 }
+
+test('new published translations require manifest review and regenerate static indexes and feeds', t => {
+  const { cwd, run, put } = fixture(t);
+  for (const name of ['scripts/generate-journal-pages.js', 'scripts/generate-language-pages.js',
+    'index.html', 'journal/index.html', 'llms.txt']) put(name, readFileSync(join(root, name)));
+  const articles = JSON.parse(readFileSync(join(root, source))).articles;
+  const languages = ['fr', 'nl', 'en', 'de'];
+  const story = {
+    ...article, date: '2099-01-02', title: 'A new story fr', body: ['Example'], lede: 'A story',
+    slugs: Object.fromEntries(languages.map(lang => [lang, 'new-story-' + lang])),
+    translations: Object.fromEntries(languages.slice(1).map(lang => [lang, { title: 'A new story ' + lang }])),
+  };
+  put(source, JSON.stringify({ articles: [...articles, story] }));
+  const rejected = run(build);
+  assert.notEqual(rejected.status, 0);
+  assert.match(rejected.log, /Unapproved or duplicate sitemap URL/);
+  const routes = languages.map(lang => (lang === 'fr' ? '/' : '/' + lang + '/') + 'journal/');
+  const paths = JSON.parse(readFileSync(join(root, 'workers/public-paths.json')));
+  put('workers/public-paths.json', JSON.stringify([...paths, ...routes.map((path, i) => path + 'new-story-' + languages[i] + '/')]));
+  const result = run(build);
+  assert.equal(result.status, 0, result.log);
+  const read = name => readFileSync(join(cwd, 'dist', name), 'utf8');
+  for (const [i, path] of routes.entries()) {
+    const lang = languages[i];
+    const title = 'A new story ' + lang;
+    const slug = 'new-story-' + lang;
+    const index = read(path + 'index.html');
+    assert.ok(index.includes(`href="./${slug}/">${title}</a>`));
+    assert.doesNotMatch(index, /<script>/);
+    assert.equal(JSON.parse(read(path + 'published-articles-2026-05-27.json')).articles[0].title, title);
+    const html = read(path + slug + '/index.html');
+    assert.ok(html.includes('<h1>' + title + '</h1>'));
+    assert.doesNotMatch(html, /is-empty|article-visit/);
+    assert.ok(read('sitemap.xml').includes(`${site}${path.slice(1)}</loc>\n    <lastmod>2099-01-02</lastmod>`));
+  }
+});
 
 const yaml = readFileSync(join(root, workflow), 'utf8');
 const ruleset = JSON.parse(readFileSync(join(root, 'main.ruleset.json')));
@@ -150,6 +189,8 @@ for (const [description, change, reason] of [
     const paths = JSON.parse(readFileSync(join(root, 'workers/public-paths.json'), 'utf8'));
     put('workers/public-paths.json', JSON.stringify([...paths, '/admin/']));
   }, /Unapproved release path/],
+  ['unlisted stylesheet', ({ put }) => put('llms.txt', '/src/assets/unapproved.css'), /Unlisted asset/],
+  ['missing Visit font', ({ put }) => put('src/assets/visit.css', "body{src:url('./fonts/missing.woff2')}"), /Unlisted asset/],
   ['missing asset', ({ cwd }) => rmSync(join(cwd, 'src/assets/favicon.ico')), /favicon\.ico/],
   ['review notes attached to a published story', ({ put }) =>
     put(source, JSON.stringify({articles:[{...article,reviewNote:'for staff'}]})), /Unapproved Journal field/],

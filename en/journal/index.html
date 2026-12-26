@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Durbuy Brewery Journal | Brasserie du Château de Durbuy</title>
   <meta name="description" content="The journal of Brasserie du Château de Durbuy: stories about its beers, brewing in Durbuy, the château and its brewing history." />
   <link rel="canonical" href="https://brasseriechateaudurbuy.be/en/journal/" />
@@ -30,7 +30,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="../../src/assets/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="16x16" href="../../src/assets/favicon-16.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="../../src/assets/apple-touch-icon.png" />
-  <link rel="alternate" type="application/json" title="Articles publiés — Brasserie du Château de Durbuy" href="./published-articles-2026-05-27.json" />
+  <link rel="alternate" type="application/json" title="Published articles — Brasserie du Château de Durbuy" href="./published-articles-2026-05-27.json" />
 
   <link rel="preload" href="/src/assets/fonts/cormorant-garamond-latin-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/src/assets/fonts/cormorant-garamond-latin-italic.woff2" as="font" type="font/woff2" crossorigin>
@@ -144,7 +144,7 @@
       position: relative;
       padding: 0.4rem 0;
       transition: color 220ms ease, opacity 220ms ease;
-      opacity: 0.74;
+      opacity: 1;
     }
     .nav-links a:hover, .nav-links a:focus-visible { opacity: 1; color: var(--ink); }
     .nav-links a::after {
@@ -206,19 +206,13 @@
       color: var(--ink-fade);
     }
     @media (min-width: 1100px) { .lang-switcher { display: inline-flex; } }
-    .lang-switcher button {
-      background: none;
-      border: none;
-      padding: 0.25rem 0.35rem;
-      font: inherit;
-      letter-spacing: inherit;
-      text-transform: uppercase;
-      color: inherit;
-      cursor: pointer;
-      transition: color 220ms ease;
+    .lang-switcher a { padding: 0.25rem 0.35rem; }
+    .lang-switcher a, .mobile-lang-switcher a, .sep { color: var(--ink-soft); }
+    .lang-switcher a[aria-current], .mobile-lang-switcher a[aria-current] {
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 0.35em;
     }
-    .lang-switcher button[aria-pressed="true"] { color: var(--ink); }
-    .lang-switcher .sep { color: var(--ink-fade); user-select: none; }
 
     .nav-cta {
       display: none;
@@ -245,27 +239,29 @@
       margin-left: auto;
       cursor: pointer;
     }
-    .menu-toggle span {
-      display: block;
-      width: 22px;
-      height: 1px;
-      background: var(--ink);
-      transition: transform 220ms ease, opacity 220ms ease;
+    .menu-toggle::-webkit-details-marker { display: none; }
+    .menu-toggle span { width: 22px; height: 1px; background: var(--ink); }
+    .mobile-nav[open] summary span:first-child { transform: translateY(5px) rotate(45deg); }
+    .mobile-nav[open] summary span:nth-child(2) { opacity: 0; }
+    .mobile-nav[open] summary span:last-child { transform: translateY(-5px) rotate(-45deg); }
+    @media (min-width: 1100px) { .mobile-nav { display: none; } }
+    @media (max-width: 1099px) {
+      .mobile-nav { position: absolute; inset: 0; pointer-events: none; }
+      .menu-toggle, .mobile-menu { pointer-events: auto; }
+      .menu-toggle { top: calc(50% + env(safe-area-inset-top, 0px) / 2); align-items: center; }
+      body:has(.mobile-nav[open]) { overflow: hidden; }
+      .nav:has(.mobile-nav[open]) ~ * { visibility: hidden; }
     }
-    @media (min-width: 1100px) { .menu-toggle { display: none; } }
-
-    /* ─── Mobile menu ──────────────────────────────────────────── */
     .mobile-menu {
-      position: fixed;
-      top: 0; left: 0; right: 0; bottom: 0;
+      position: absolute;
+      inset: 100% 0 auto;
+      height: calc(100vh - 100%);
+      height: calc(100dvh - 100%);
+      padding: 1rem var(--gutter) calc(2rem + env(safe-area-inset-bottom, 0px));
       background: var(--cream);
-      z-index: 40;
-      padding: 5rem var(--gutter) 2rem;
-      transform: translateY(-100%);
-      transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
       overflow-y: auto;
+      overscroll-behavior: contain;
     }
-    .mobile-menu.is-open { transform: translateY(0); }
     .mobile-menu nav {
       display: flex;
       flex-direction: column;
@@ -275,7 +271,7 @@
       letter-spacing: 0.02em;
       text-transform: none;
     }
-    .mobile-menu nav a {
+    .mobile-menu nav > a {
       color: var(--ink);
       padding: 0.4rem 0;
       border-bottom: 1px solid var(--line-soft);
@@ -300,15 +296,12 @@
       letter-spacing: 0.22em;
       text-transform: uppercase;
     }
-    .mobile-lang-switcher button {
-      background: none; border: none;
-      padding: 0.25rem 0.5rem;
-      font: inherit; letter-spacing: inherit;
-      color: var(--ink-fade);
-      cursor: pointer;
+    .mobile-lang-switcher { align-items: center; }
+    .mobile-lang-switcher a { min-width: 40px; padding: 0.65rem 0.5rem; text-align: center; }
+    @media (max-height: 720px) {
+      .mobile-menu nav { gap: 0.5rem; }
+      .mobile-menu .mobile-cta, .mobile-lang-switcher { margin-top: 0.25rem; }
     }
-    .mobile-lang-switcher button[aria-pressed="true"] { color: var(--ink); }
-    .mobile-lang-switcher .sep { color: var(--ink-fade); }
 
     /* ─── Journal hero ──────────────────────────────────────────── */
     .journal-hero {
@@ -506,27 +499,6 @@
       color: var(--ink-soft);
     }
 
-    /* ─── States ────────────────────────────────────────────────── */
-    .state {
-      text-align: center;
-      padding: 4rem var(--gutter);
-      font-family: var(--serif);
-      font-style: italic;
-      font-size: 1.05rem;
-      color: var(--ink-soft);
-    }
-    .state.is-error {
-      color: var(--ink);
-    }
-    .state-hairline {
-      display: block;
-      width: 1.6rem;
-      height: 1px;
-      background: var(--copper);
-      margin: 1.4rem auto 0;
-      opacity: 0.6;
-    }
-
     /* ─── Footer ────────────────────────────────────────────────── */
     .footer {
       background: #14110D;
@@ -595,51 +567,52 @@
 <body>
 
   <header class="nav" id="nav">
-    <a class="nav-mark" href="../" aria-label="Brasserie du Château de Durbuy — accueil">
+    <a class="nav-mark" href="/en/" aria-label="Brasserie du Château de Durbuy — home">
       <span class="nav-mark-text">Brasserie du<br>Château de Durbuy</span>
       <span class="nav-mark-mobile">Brasserie du Château de Durbuy</span>
     </a>
-    <nav class="nav-links" aria-label="Navigation principale">
-      <a href="../#domaine" data-i18n="nav.domaine">Le Domaine</a>
-      <a href="../#brasserie" data-i18n="nav.brasserie">La Brasserie</a>
-      <a href="../#bieres" data-i18n="nav.bieres">Les Bières</a>
-      <a href="../#visite" data-i18n="nav.visite">La Visite</a>
-      <a href="/en/journal/" class="is-active" data-i18n="nav.carnet">Carnet</a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="/en/#domaine" data-i18n="nav.domaine">Estate</a>
+      <a href="/en/#brasserie" data-i18n="nav.brasserie">Brewery</a>
+      <a href="/en/#bieres" data-i18n="nav.bieres">Beers</a>
+      <a href="/en/#visite" data-i18n="nav.visite">Visit</a>
+      <a href="/en/journal/" data-i18n="nav.carnet" class="is-active" aria-current="page">Journal</a>
     </nav>
-    <div class="lang-switcher" role="group" aria-label="Choix de langue">
-      <button type="button" data-lang="fr" aria-pressed="true">FR</button>
-      <span class="sep">·</span>
-      <button type="button" data-lang="nl" aria-pressed="false">NL</button>
-      <span class="sep">·</span>
-      <button type="button" data-lang="en" aria-pressed="false">EN</button>
-      <span class="sep">·</span>
-      <button type="button" data-lang="de" aria-pressed="false">DE</button>
+    <div class="lang-switcher" role="group" aria-label="Language">
+      <a href="/journal/" hreflang="fr" data-lang="fr">FR</a>
+      <span class="sep" aria-hidden="true">·</span>
+      <a href="/nl/journal/" hreflang="nl" data-lang="nl">NL</a>
+      <span class="sep" aria-hidden="true">·</span>
+      <a href="/en/journal/" hreflang="en" data-lang="en" aria-current="page">EN</a>
+      <span class="sep" aria-hidden="true">·</span>
+      <a href="/de/journal/" hreflang="de" data-lang="de">DE</a>
     </div>
-    <a class="nav-cta" href="../#visite" data-i18n="nav.contact">Contact</a>
-    <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu" aria-controls="mobileMenu" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
-  </header>
-
-  <div class="mobile-menu" id="mobileMenu" aria-hidden="true" inert>
-    <nav aria-label="Navigation mobile">
-      <a href="../#domaine" data-i18n="nav.domaine">Le Domaine</a>
-      <a href="../#brasserie" data-i18n="nav.brasserie">La Brasserie</a>
-      <a href="../#bieres" data-i18n="nav.bieres">Les Bières</a>
-      <a href="../#visite" data-i18n="nav.visite">La Visite</a>
-      <a href="/en/journal/" data-i18n="nav.carnet">Carnet</a>
-      <a class="mobile-cta" href="../#visite" data-i18n="nav.contact">Contact</a>
-      <div class="mobile-lang-switcher" role="group" aria-label="Choix de langue">
-        <button type="button" data-lang="fr" aria-pressed="true">FR</button>
-        <span class="sep">·</span>
-        <button type="button" data-lang="nl" aria-pressed="false">NL</button>
-        <span class="sep">·</span>
-        <button type="button" data-lang="en" aria-pressed="false">EN</button>
-        <span class="sep">·</span>
-        <button type="button" data-lang="de" aria-pressed="false">DE</button>
+    <a class="nav-cta" href="/en/#contact" data-i18n="nav.contact">Contact</a>
+    <details class="mobile-nav">
+      <summary class="menu-toggle" id="menuToggle" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </summary>
+      <div class="mobile-menu" id="mobileMenu">
+        <nav aria-label="Mobile navigation">
+          <a href="/en/#domaine" data-i18n="nav.domaine">Estate</a>
+      <a href="/en/#brasserie" data-i18n="nav.brasserie">Brewery</a>
+      <a href="/en/#bieres" data-i18n="nav.bieres">Beers</a>
+      <a href="/en/#visite" data-i18n="nav.visite">Visit</a>
+      <a href="/en/journal/" data-i18n="nav.carnet" class="is-active" aria-current="page">Journal</a>
+          <a class="mobile-cta" href="/en/#contact" data-i18n="nav.contact">Contact</a>
+          <div class="mobile-lang-switcher" role="group" aria-label="Language">
+            <a href="/journal/" hreflang="fr" data-lang="fr">FR</a>
+      <span class="sep" aria-hidden="true">·</span>
+      <a href="/nl/journal/" hreflang="nl" data-lang="nl">NL</a>
+      <span class="sep" aria-hidden="true">·</span>
+      <a href="/en/journal/" hreflang="en" data-lang="en" aria-current="page">EN</a>
+      <span class="sep" aria-hidden="true">·</span>
+      <a href="/de/journal/" hreflang="de" data-lang="de">DE</a>
+          </div>
+        </nav>
       </div>
-    </nav>
-  </div>
+    </details>
+  </header>
 
   <section class="journal-hero">
     <p class="chapter" data-i18n="journal.chapter">— Estate Journal —</p>
@@ -648,7 +621,7 @@
     <span class="hairline" aria-hidden="true"></span>
   </section>
 
-  <main class="journal-feed" id="journal-feed" aria-live="polite">
+  <main class="journal-feed" id="journal-feed">
     <!-- generated-journal-feed:start -->
         <article class="journal-article" lang="en">
           <p class="article-date">— 18 August 2026 —</p>
@@ -804,296 +777,11 @@
 
   <footer class="footer">
     <p class="footer-mark">Brasserie du Château de Durbuy</p>
-    <p>6940 Durbuy · Belgique</p>
+    <p>6940 Durbuy · Belgium</p>
     <div class="footer-links">
-      <a href="../" data-i18n="footer.home">Retour à l'accueil</a>
+      <a href="/en/" data-i18n="footer.home">Back to the estate</a>
     </div>
   </footer>
-
-  <script>
-  /* ────────────────────────────────────────────────────────────────
-     i18n
-     ────────────────────────────────────────────────────────────────*/
-  const I18N = {
-    fr: {
-      'nav.domaine': 'Le Domaine',
-      'nav.brasserie': 'La Brasserie',
-      'nav.bieres': 'Les Bières',
-      'nav.visite': 'La Visite',
-      'nav.carnet': 'Carnet',
-      'nav.contact': 'Contact',
-      'journal.chapter': '— Carnet du brasseur —',
-      'journal.title': 'Le journal du domaine',
-      'journal.lede': "Notes, observations et fragments d'une saison brassicole. Tenu au domaine.",
-      'journal.loading': 'Chargement…',
-      'journal.empty': 'Aucune entrée publiée pour le moment.',
-      'journal.error': "Le carnet n'a pas pu être chargé. Réessayez dans un instant.",
-      'footer.home': "Retour à l'accueil",
-    },
-    nl: {
-      'nav.domaine': 'Het Landgoed',
-      'nav.brasserie': 'De Brouwerij',
-      'nav.bieres': 'De Bieren',
-      'nav.visite': 'Bezoek',
-      'nav.carnet': 'Journaal',
-      'nav.contact': 'Contact',
-      'journal.chapter': '— Journaal van het landgoed —',
-      'journal.title': 'Journaal van het landgoed',
-      'journal.lede': 'Aantekeningen, waarnemingen en fragmenten uit een brouwseizoen, bijgehouden op het landgoed.',
-      'journal.loading': 'Laden…',
-      'journal.empty': 'Er zijn nog geen bijdragen gepubliceerd.',
-      'journal.error': 'Het journaal kon niet worden geladen. Probeer het zo dadelijk opnieuw.',
-      'footer.home': 'Terug naar de startpagina',
-    },
-    en: {
-      'nav.domaine': 'The Estate',
-      'nav.brasserie': 'The Brewery',
-      'nav.bieres': 'The Beers',
-      'nav.visite': 'Visit',
-      'nav.carnet': 'Journal',
-      'nav.contact': 'Contact',
-      'journal.chapter': '— Estate Journal —',
-      'journal.title': 'The Estate Journal',
-      'journal.lede': 'Notes, observations, and fragments from a brewing season, kept at the estate.',
-      'journal.loading': 'Loading…',
-      'journal.empty': 'No entries have been published yet.',
-      'journal.error': 'The journal could not be loaded. Please try again later.',
-      'footer.home': 'Back to the estate',
-    },
-    de: {
-      'nav.domaine': 'Das Anwesen',
-      'nav.brasserie': 'Die Brauerei',
-      'nav.bieres': 'Die Biere',
-      'nav.visite': 'Besuch',
-      'nav.carnet': 'Notizen',
-      'nav.contact': 'Kontakt',
-      'journal.chapter': '— Notizen vom Anwesen —',
-      'journal.title': 'Notizen vom Anwesen',
-      'journal.lede': 'Notizen, Beobachtungen und Fragmente einer Brausaison, geführt auf dem Anwesen.',
-      'journal.loading': 'Lädt…',
-      'journal.empty': 'Noch keine veröffentlichten Einträge.',
-      'journal.error': 'Die Notizen konnten nicht geladen werden. Bitte versuchen Sie es gleich noch einmal.',
-      'footer.home': 'Zurück zur Startseite',
-    },
-  };
-
-  const LOCALES = {
-    fr: 'fr-FR',
-    nl: 'nl-BE',
-    en: 'en-GB',
-    de: 'de-DE',
-  };
-
-  const STORAGE_KEY = 'brasserie-lang';
-  const LEGACY_STORAGE_KEY = 'lang';
-
-  function getInitialLang() {
-    const pathLang = window.location.pathname.split('/').filter(Boolean)[0];
-    if (I18N[pathLang]) return pathLang;
-    try {
-      return localStorage.getItem(STORAGE_KEY)
-        || localStorage.getItem(LEGACY_STORAGE_KEY)
-        || (navigator.language || 'fr').slice(0, 2);
-    } catch (e) {
-      return (navigator.language || 'fr').slice(0, 2);
-    }
-  }
-
-  let currentLang = getInitialLang();
-  if (!I18N[currentLang]) currentLang = 'fr';
-
-  function applyLang(lang) {
-    currentLang = lang;
-    try {
-      localStorage.setItem(STORAGE_KEY, lang);
-      localStorage.removeItem(LEGACY_STORAGE_KEY);
-    } catch (e) { /* localStorage may be blocked */ }
-    document.documentElement.lang = lang;
-    document.querySelectorAll('[data-i18n]').forEach(el => {
-      const key = el.getAttribute('data-i18n');
-      const value = I18N[lang]?.[key];
-      if (value) el.textContent = value;
-    });
-    document.querySelectorAll('[data-lang]').forEach(btn => {
-      btn.setAttribute('aria-pressed', btn.dataset.lang === lang ? 'true' : 'false');
-    });
-    // Re-render articles so dates and tags reflect the language
-    if (window._articles) renderArticles(window._articles);
-  }
-
-  document.querySelectorAll('[data-lang]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const lang = btn.dataset.lang;
-      try {
-        localStorage.setItem(STORAGE_KEY, lang);
-        localStorage.removeItem(LEGACY_STORAGE_KEY);
-      } catch (e) { /* localStorage may be blocked */ }
-      const target = lang === 'fr' ? '/journal/' : `/${lang}/journal/`;
-      if (window.location.pathname !== target) {
-        window.location.assign(target);
-      } else {
-        applyLang(lang);
-      }
-    });
-  });
-
-  /* ────────────────────────────────────────────────────────────────
-     Mobile menu
-     ────────────────────────────────────────────────────────────────*/
-  const menuToggle = document.getElementById('menuToggle');
-  const mobileMenu = document.getElementById('mobileMenu');
-  menuToggle.addEventListener('click', () => {
-    const isOpen = mobileMenu.classList.toggle('is-open');
-    mobileMenu.setAttribute('aria-hidden', String(!isOpen));
-    mobileMenu.inert = !isOpen;
-    menuToggle.setAttribute('aria-expanded', String(isOpen));
-    document.body.style.overflow = isOpen ? 'hidden' : '';
-  });
-  mobileMenu.querySelectorAll('a').forEach(a => {
-    a.addEventListener('click', () => {
-      mobileMenu.classList.remove('is-open');
-      mobileMenu.setAttribute('aria-hidden', 'true');
-      mobileMenu.inert = true;
-      menuToggle.setAttribute('aria-expanded', 'false');
-      document.body.style.overflow = '';
-    });
-  });
-
-  /* ────────────────────────────────────────────────────────────────
-     Articles — fetch + render
-     ────────────────────────────────────────────────────────────────*/
-  const FEED_URL = './published-articles-2026-05-27.json';
-  const feedEl = document.getElementById('journal-feed');
-
-  function formatDate(isoDate) {
-    try {
-      const d = new Date(isoDate + 'T12:00:00Z');
-      const locale = LOCALES[currentLang] || 'fr-FR';
-      return new Intl.DateTimeFormat(locale, {
-        day: 'numeric',
-        month: 'long',
-        year: 'numeric',
-        timeZone: 'UTC',
-      }).format(d);
-    } catch (e) {
-      return isoDate;
-    }
-  }
-
-  function escapeHtml(str) {
-    if (str == null) return '';
-    return String(str)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;')
-      .replace(/'/g, '&#39;');
-  }
-
-  function localizedArticle(article) {
-    const translated = article.translations && article.translations[currentLang];
-    if (!translated) return article;
-    return {
-      ...article,
-      ...translated,
-      language: currentLang,
-      sourceLanguage: article.language || 'fr',
-      author: article.author,
-      date: article.date,
-      status: article.status,
-      heroImage: article.heroImage,
-      heroImageCaption: translated.heroImageCaption || article.heroImageCaption,
-    };
-  }
-
-  function articleUrl(article) {
-    const slug = article.slugs?.[currentLang] || article.id;
-    return `./${encodeURIComponent(slug)}/`;
-  }
-
-  function renderArticles(articles) {
-    if (!articles.length) {
-      feedEl.innerHTML = `
-        <div class="state">
-          <span>${escapeHtml(I18N[currentLang]['journal.empty'])}</span>
-          <span class="state-hairline" aria-hidden="true"></span>
-        </div>`;
-      return;
-    }
-    const visibleArticles = articles.filter(article =>
-      !Array.isArray(article.availableLanguages) || article.availableLanguages.includes(currentLang)
-    );
-    if (!visibleArticles.length) {
-      feedEl.innerHTML = `
-        <div class="state">
-          <span>${escapeHtml(I18N[currentLang]['journal.empty'])}</span>
-          <span class="state-hairline" aria-hidden="true"></span>
-        </div>`;
-      return;
-    }
-    const html = visibleArticles.map(sourceArticle => {
-      const a = localizedArticle(sourceArticle);
-      const dateLabel = formatDate(a.date);
-      const caption = a.heroImageCaption || '';
-      const inlineImage = a.heroImage && a.heroImageLayout === 'inline-first'
-        ? `<span class="article-inline-image"><picture>${a.heroImageSmall ? `<source media="(max-width: 720px)" srcset="${escapeHtml(a.heroImageSmall)}" />` : ''}<img src="${escapeHtml(a.heroImage)}" alt="${escapeHtml(a.heroImageAlt || a.title)}" width="1280" height="1707" loading="lazy" decoding="async" /></picture>${caption ? `<small>${escapeHtml(caption)}</small>` : ''}</span>`
-        : '';
-      const imageBlock = a.heroImage && a.heroImageLayout !== 'inline-first'
-        ? `<figure class="article-image">
-             <img src="${escapeHtml(a.heroImage)}" alt="${escapeHtml(a.title)}" loading="lazy" />
-             ${caption ? `<figcaption>${escapeHtml(caption)}</figcaption>` : ''}
-           </figure>`
-        : '';
-      const bodyBlock = (a.body || [])
-        .filter(p => p && p.trim())
-        .map((p, index) => `<p>${index === 0 ? inlineImage : ''}${escapeHtml(p)}</p>`)
-        .join('');
-      const tagsBlock = (a.tags && a.tags.length)
-        ? `<p class="article-tags">${a.tags.map(t => `<span>${escapeHtml(t)}</span>`).join('')}</p>`
-        : '';
-      const ledeBlock = a.lede
-        ? `<p class="article-lede">${escapeHtml(a.lede)}</p>`
-        : '';
-      return `
-        <article class="journal-article" lang="${escapeHtml(a.language || 'fr')}">
-          <p class="article-date">— ${escapeHtml(dateLabel)} —</p>
-          <h2 class="article-title"><a href="${escapeHtml(articleUrl(sourceArticle))}">${escapeHtml(a.title)}</a></h2>
-          ${ledeBlock}
-          ${imageBlock}
-          <div class="article-body">
-            ${bodyBlock}
-          </div>
-          ${tagsBlock}
-          <p class="article-sign">Lars — Brasserie du Château de Durbuy</p>
-        </article>`;
-    }).join('');
-    feedEl.innerHTML = html;
-  }
-
-  async function loadArticles() {
-    try {
-      const resp = await fetch(FEED_URL);
-      if (!resp.ok) throw new Error('HTTP ' + resp.status);
-      const data = await resp.json();
-      const published = (data.articles || [])
-        .filter(a => a.status === 'published')
-        .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-      window._articles = published;
-      renderArticles(published);
-    } catch (err) {
-      console.error('Journal load error:', err);
-      feedEl.innerHTML = `
-        <div class="state is-error">
-          <span>${escapeHtml(I18N[currentLang]['journal.error'])}</span>
-          <span class="state-hairline" aria-hidden="true"></span>
-        </div>`;
-    }
-  }
-
-  // Boot
-  applyLang(currentLang);
-  loadArticles();
-  </script>
 
 </body>
 </html>
