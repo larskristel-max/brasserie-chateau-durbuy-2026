@@ -200,7 +200,7 @@ function publicPolicy(path, status) {
   const connect = ['https://' + CANONICAL_HOST + '/cdn-cgi/rum'];
   let script, style;
   if (route === '/') {
-    script = 'JHqq3kEWpZmS63kLEVL3HcEjpRn2j13I/gAnxvuwtCU=';
+    script = 'swtuBMRhcTb5xrpEYvNWrslF+HzmpJonwRXSqpRwTvY=';
     style = page === '/' ? 'JBbZH/BLmLkWpMUyFkuaDn8fH4z00S3EkJxkS4nKZA4='
       : 'uqfxtALSq8rS1V6FTVTzCT4jlqoLUyCjfV/r59q32FQ=';
     connect.push(ENQUIRY);
