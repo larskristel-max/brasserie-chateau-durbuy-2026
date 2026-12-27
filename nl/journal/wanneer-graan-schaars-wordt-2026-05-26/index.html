@@ -262,7 +262,123 @@
       }
     }
   </style>
-</head>
+<style>@font-face{font-family:EstateText;src:url('/src/assets/fonts/inter-latin-normal.woff2') format('woff2');font-weight:300 500;font-display:swap}
+@font-face{font-family:EstateTitle;src:url('/src/assets/fonts/cormorant-garamond-latin-normal.woff2') format('woff2');font-weight:300 500;font-display:swap}
+@font-face{font-family:"Open Sans";src:url('/src/assets/fonts/open-sans.ttf') format('truetype');font-weight:400;font-display:swap}
+html:has(body[data-check]),body[data-check]{overflow:hidden!important;overscroll-behavior:none}
+/* Keep the original body layout and sticky positioning across entry. */
+#review-content{display:contents}
+body[data-check] #review-content{pointer-events:none}
+#review-content:has(#nav) main section[id]{scroll-margin-top:7rem}
+body.information{margin:0;padding:0;background:#f2ebdd;color:#1a1612}
+#age-entry,.info-shell,.legal-end,.collection,.safety{box-sizing:border-box;font:400 1rem/1.6 EstateText,system-ui,sans-serif;letter-spacing:normal;text-transform:none;overflow-wrap:anywhere;white-space:normal}
+#age-entry *, .info-shell *,.legal-end *,.collection *{box-sizing:border-box}
+#age-entry{position:fixed;inset:0;z-index:2147483647;overflow-y:auto;overscroll-behavior:contain;background:#f2ebdd;display:flex;flex-direction:column;text-align:center;color:#1a1612}
+#age-entry[hidden]{display:none}
+.entry-wrap{padding:1rem clamp(1.2rem,4vw,4rem) 2rem;width:min(100%,52rem);margin:auto}
+#age-entry .entry-wrap img{display:block;width:68px;height:68px;margin:1.75rem auto 1rem}
+#age-entry .entry-title,.info-shell h1,.info-shell h2{color:#1a1612;font:500 clamp(2.4rem,5vw,4rem)/1.07 EstateTitle,Georgia,serif;text-wrap:balance;letter-spacing:normal;text-transform:none;margin:1.5rem 0 1.15rem;max-width:none}
+#age-entry .entry-note{max-width:31rem;margin:0 auto 1.7rem;color:#47382d;font:400 1rem/1.6 EstateText,system-ui,sans-serif}
+#age-entry .choices,.info-links,.locales,.collection .info-links,.legal-end .info-links{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.3rem 1.35rem}
+#age-entry .choices{margin:1rem auto 2rem;gap:.65rem}
+#age-entry .choices>*{background:transparent;border:1px solid #6c5540;border-radius:0;padding:.8rem 1.3rem;min-height:48px;display:inline-flex;justify-content:center;align-items:center;color:#221c16;font:500 1rem/1.4 EstateText,system-ui,sans-serif;cursor:pointer;text-decoration:none}
+#age-entry .choices button{color:#fff6e6;background:#201b16;border-color:#201b16}
+#age-entry .choices>*:hover{background:#694324;color:white}
+#age-entry .info-links,.info-shell .info-links{border-top:1px solid #bba88f;padding-top:1rem}
+.estate-name,#age-entry .estate-name{font:500 .78rem/1.7 EstateText,system-ui,sans-serif;letter-spacing:.17em;text-transform:uppercase;margin:0}
+.info-links a,.locales a,.locales span,.info-shell a,.legal-end a,.collection a,#age-entry a{color:inherit;text-decoration:underline;text-underline-offset:.24em;text-decoration-thickness:1px;display:inline-flex;align-items:center;min-height:44px;font:400 .94rem/1.45 EstateText,system-ui,sans-serif;letter-spacing:normal;text-transform:none;max-width:100%}
+.locales{gap:.15rem}
+.locales a,.locales span,#age-entry .locales a,.info-shell .locales a{min-width:44px;justify-content:center;font-size:.84rem;text-decoration:none}
+.locales span{background:#e2d5bf;font-weight:500}
+#age-entry :focus-visible,.info-shell :focus-visible,.legal-end :focus-visible,.collection :focus-visible{outline:3px solid currentColor;outline-offset:4px}
+#age-entry .choices button:focus-visible{outline-color:#754517}
+.safety{display:block;background:#191511;color:#fff9ed;font:400 max(1rem,2.963vw,2.5mm)/1.35 "Open Sans",sans-serif;text-align:center;margin:0;width:100%;padding:1em .7em}
+/* The visit introduction is already charcoal. Separate the warning from it. */
+#review-content .hero + .safety{background:#523825;border-top:1px solid #c8a47a}
+.legal-end{position:relative;text-align:center;background:#eee5d4;color:#1e1914;padding:1.45rem 1.25rem 1.1rem;border-top:1px solid #bfaf9c}
+.legal-end .entity{font-size:.88rem;margin-bottom:.3rem}
+body .collection,.contact-teaser .collection,.contact-form .collection{font:400 .96rem/1.58 EstateText,system-ui,sans-serif;color:#44372b;text-align:left;max-width:40rem;margin:.75rem 0;padding-top:.9rem;border-top:1px solid #a49179;grid-column:1/-1}
+.collection .info-links{justify-content:flex-start;gap:0 1.3rem}
+body .collection a{color:#59391d}
+.contact-teaser .collection{margin:0}
+footer .footer-info .collection{border:none;margin:0;padding:0;color:inherit}
+.info-shell{max-width:53rem;margin:0 auto;padding:1.1rem clamp(1.25rem,5vw,4rem) 4rem;color:#1a1612}
+.info-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem 1rem;border-bottom:1px solid #bba88f;padding-bottom:1rem}
+.info-shell header .estate-name{display:inline-flex;align-items:center;gap:.8rem;max-width:23rem;text-decoration:none}
+.info-shell h1{margin-top:2.5rem;text-wrap:balance}
+.info-shell h2{font-size:clamp(1.8rem,4vw,2.5rem);margin:0 0 .85rem}
+.info-shell section{border-top:1px solid #bba88f;margin-top:1.65rem;padding-top:1.65rem}
+.info-shell p{font-size:1.0625rem;line-height:1.7;margin:.75rem 0}
+
+.info-shell mark{background:#f8dfaf;color:#532a0b}
+.info-shell .info-links{margin-top:2.5rem;justify-content:flex-start}
+@media(max-width:38rem){#age-entry .choices>*{width:100%}#age-entry .entry-wrap img{margin:.75rem auto;width:54px;height:54px}
+#age-entry .entry-title{margin:1.05rem 0}#age-entry .choices{margin-bottom:1.6rem}
+.info-shell .info-top{justify-content:center;text-align:center}.info-shell h1{margin-top:1.6rem}
+#age-entry .info-links,.legal-end .info-links{gap:0 1.05rem}}
+#age-entry .choices [hidden]{display:none}
+#age-entry .choices a:focus-visible{outline-color:#754517}
+.legal-end[inert]{pointer-events:none}
+.info-shell .info-top .estate-name{font:500 .78rem/1.6 EstateText,system-ui,sans-serif;letter-spacing:.13em}
+body .contact-form .form-hint{color:#544a3e}
+
+#age-entry>*{flex:none}
+#age-entry .locales,#age-entry .info-links,.legal-end .info-links,.legal-end .entity{color:#1a1612;opacity:1}
+#age-entry .locales a,#age-entry .info-links a,.legal-end .info-links a{color:#1a1612;opacity:1}
+.info-shell :is(h1,h2){hyphens:auto;overflow-wrap:break-word}
+.info-shell:lang(de) h1{font-size:clamp(1.8rem,9vw,4rem)}
+.info-shell:lang(de) h2{font-size:clamp(1.55rem,7.6vw,2.5rem)}
+#orderRequestForm :is(select,input,textarea,button){scroll-margin-block-start:7rem}
+@media(max-height:540px){
+ #age-entry .entry-wrap{padding-block:.3rem .85rem}
+ #age-entry .entry-wrap img{height:36px;width:36px;margin:.45rem auto}
+ #age-entry .entry-title{font-size:1.75rem;margin:.5rem 0}
+ #age-entry .entry-note{margin-bottom:.6rem;line-height:1.4}
+ #age-entry .choices{margin:.5rem 0 .8rem;gap:.45rem}
+ #age-entry .info-links{padding-top:.4rem}
+}
+
+/* Keep language choices legible over the light and dark navigation backgrounds. */
+#nav .lang-switcher a {opacity:1; min-height:32px; display:inline-flex; align-items:center}
+#nav .lang-switcher a:is(:hover,:focus-visible) {text-decoration:underline;text-underline-offset:.25em}
+#nav.scrolled {background-color:rgba(14,12,10,.88)}
+body.nav-cream #nav.scrolled {background-color:rgba(242,235,221,.96)}
+/* Reserve an independent scroll area for the age choices on short screens. */
+@media(min-height:24rem) {
+ #age-entry .entry-wrap{flex:0 1 auto;min-height:0;overflow-y:auto;scroll-padding-block:1rem}
+}
+#age-entry .entry-wrap{padding-left:max(1.2rem,4vw,env(safe-area-inset-left));padding-right:max(1.2rem,4vw,env(safe-area-inset-right))}
+#age-entry{padding-top:env(safe-area-inset-top)}
+#age-entry .safety {padding-bottom:calc(1em + env(safe-area-inset-bottom))}
+#review-content :is(a,button,input,textarea,select,summary):focus-visible{outline:3px solid currentColor;outline-offset:3px}
+/* Focus is outside the filled button, so contrast it with the surrounding surface. */
+#review-content .hero-action:focus-visible{outline-color:var(--cream,#f2ebdd)}
+#review-content :is(.mail,.form-submit):focus-visible{outline-color:var(--char,#1a1612)}
+#orderRequestForm .form-row :is(input,textarea,select){border-bottom-color:#806f5e}
+#orderRequestForm .form-row :is(input,textarea,select):is(:user-invalid,[aria-invalid="true"]){border-bottom:2px solid #842d20}
+@media(forced-colors:active){
+ #review-content :is(a,button,input,textarea,select,summary):focus-visible{outline-color:Highlight}
+}
+#review-content :is(a,button,input,textarea,select,summary){scroll-margin-block:7rem 1rem}
+@media(prefers-reduced-motion:reduce){
+ html:has(#review-content),#review-content * {scroll-behavior:auto !important;transition-duration:0s !important;animation-duration:0s !important}
+}
+
+.article-page h1,.article-page .article-tags {hyphens:auto;overflow-wrap:anywhere}
+.info-shell p a.inline-contact {display:inline;overflow-wrap:anywhere;font:inherit}
+@media (max-height:24rem) {
+ #review-content #nav {position:relative;background:#191511;color:#fff9ed}
+ #review-content #nav .nav-mark {color:inherit}
+}
+/* Preserve the edges of the photograph while increasing contrast behind the title. */
+#review-content .hero-veil::after {content:"";position:absolute;inset:0;background:radial-gradient(ellipse max(19rem,34vw) 54% at 50% 46%,rgba(16,12,8,.35) 0%,rgba(16,12,8,.27) 46%,transparent 100%)}
+#review-content .hero-stage :is(.eyebrow,.eyebrow span,.row,.hero-subtitle) {color:#fff9ed;opacity:1}
+#review-content .scroll-cue{color:#fff9ed}
+/* Keep the existing Journal text measure while the lower warning spans the page. */
+#review-content .journal-feed {max-width:none;padding-inline:0}
+#review-content .journal-feed > .journal-article {box-sizing:border-box;max-width:38rem;margin-inline:auto;padding-inline:var(--gutter)}
+#review-content .journal-feed > .safety {margin-block-start:2rem}
+</style></head>
 <body>
   <!-- generated-journal-article -->
   <main class="article-page">
@@ -299,5 +415,5 @@
       <a href="../niet-alles-past-op-een-waarschuwing-2026-07-02/">Niet alles past op een waarschuwing</a>
     </nav>
   </main>
-</body>
+<div class="legal-end"><div class="entity">La Brasserie du Château de Durbuy SRL · 0553.910.976</div><div class="info-links"><a href="/nl/wettelijke-informatie/">Wettelijke informatie</a><a href="/nl/privacy/">Privacyverklaring</a><a href="/nl/bezoekvoorwaarden/">Bezoekvoorwaarden</a></div></div></body>
 </html>

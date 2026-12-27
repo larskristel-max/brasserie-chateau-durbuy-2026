@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carnet de la Brasserie du Château de Durbuy</title>
+  <meta name="description" content="Le carnet de la Brasserie du Château de Durbuy : récits sur les bières, le brassage à Durbuy, le château et son histoire." />
+  <link rel="canonical" href="https://brasseriechateaudurbuy.be/journal/" />
+  <link rel="alternate" hreflang="fr-BE" href="https://brasseriechateaudurbuy.be/journal/" />
+  <link rel="alternate" hreflang="nl-BE" href="https://brasseriechateaudurbuy.be/nl/journal/" />
+  <link rel="alternate" hreflang="en" href="https://brasseriechateaudurbuy.be/en/journal/" />
+  <link rel="alternate" hreflang="de" href="https://brasseriechateaudurbuy.be/de/journal/" />
+  <link rel="alternate" hreflang="x-default" href="https://brasseriechateaudurbuy.be/journal/" />
+  <meta name="theme-color" content="#F2EBDD" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Carnet de la Brasserie du Château de Durbuy" />
+  <meta name="twitter:description" content="Le carnet de la Brasserie du Château de Durbuy : récits sur les bières, le brassage à Durbuy, le château et son histoire." />
+  <meta property="og:title" content="Carnet de la Brasserie du Château de Durbuy" />
+  <meta property="og:description" content="Le carnet de la Brasserie du Château de Durbuy : récits sur les bières, le brassage à Durbuy, le château et son histoire." />
+  <meta property="og:locale" content="fr_BE" />
+  <meta property="og:url" content="https://brasseriechateaudurbuy.be/journal/" />
+  <meta property="og:image" content="https://brasseriechateaudurbuy.be/src/assets/hero-chateau-1280w.jpg" />
+  <meta property="og:image:alt" content="Le domaine du Château de Durbuy au bord de l'Ourthe." />
+  <meta name="twitter:image" content="https://brasseriechateaudurbuy.be/src/assets/hero-chateau-1280w.jpg" />
+  <meta name="twitter:image:alt" content="Le domaine du Château de Durbuy au bord de l'Ourthe." />
+
+  <link rel="icon" type="image/png" sizes="32x32" href="../src/assets/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="../src/assets/favicon-16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../src/assets/apple-touch-icon.png" />
+  <link rel="alternate" type="application/json" title="Articles publiés — Brasserie du Château de Durbuy" href="./published-articles-2026-05-27.json" />
+
+  <link rel="preload" href="/src/assets/fonts/cormorant-garamond-latin-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/src/assets/fonts/cormorant-garamond-latin-italic.woff2" as="font" type="font/woff2" crossorigin>
+
+  <style>
+    @font-face {
+      font-family: 'Cormorant Garamond';
+      font-style: normal;
+      font-weight: 300 500;
+      font-display: swap;
+      src: url('/src/assets/fonts/cormorant-garamond-latin-normal.woff2') format('woff2');
+    }
+
+    @font-face {
+      font-family: 'Cormorant Garamond';
+      font-style: italic;
+      font-weight: 300 500;
+      font-display: swap;
+      src: url('/src/assets/fonts/cormorant-garamond-latin-italic.woff2') format('woff2');
+    }
+
+    @font-face {
+      font-family: 'Inter';
+      font-style: normal;
+      font-weight: 300 600;
+      font-display: swap;
+      src: url('/src/assets/fonts/inter-latin-normal.woff2') format('woff2');
+    }
+
+    :root {
+      --ink: #0E0C0A;
+      --ink-soft: rgba(14, 12, 10, 0.74);
+      --ink-fade: rgba(14, 12, 10, 0.50);
+      --cream: #F2EBDD;
+      --cream-soft: #EDE5D2;
+      --copper: #8C5E33;
+      --copper-light: #A87E4F;
+      --line: rgba(14, 12, 10, 0.16);
+      --line-soft: rgba(14, 12, 10, 0.08);
+      --serif: 'Cormorant Garamond', 'Times New Roman', Georgia, serif;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --gutter: clamp(1.4rem, 5vw, 5.5rem);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      font-family: var(--sans);
+      font-size: clamp(1rem, 0.32vw + 0.94rem, 1.12rem);
+      line-height: 1.7;
+      color: var(--ink);
+      background: var(--cream);
+      font-weight: 300;
+    }
+
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+
+    /* ─── Nav (same shape as main site, cream variant) ────────────── */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      padding: 1.1rem var(--gutter);
+      font-family: var(--sans);
+      font-size: 0.62rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      background: rgba(242, 235, 221, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line-soft);
+    }
+    .nav-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-weight: 400;
+      line-height: 1.15;
+    }
+    .nav-mark-text { display: none; }
+    .nav-mark-mobile { display: inline-block; white-space: nowrap; }
+    @media (min-width: 1100px) {
+      .nav-mark-text { display: inline-block; }
+      .nav-mark-mobile { display: none; }
+    }
+
+    .nav-links {
+      display: flex;
+      gap: clamp(1.2rem, 3vw, 2.6rem);
+      margin-left: auto;
+    }
+    .nav-links a {
+      position: relative;
+      padding: 0.4rem 0;
+      transition: color 220ms ease, opacity 220ms ease;
+      opacity: 1;
+    }
+    .nav-links a:hover, .nav-links a:focus-visible { opacity: 1; color: var(--ink); }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0; right: 0; bottom: -2px;
+      height: 1px;
+      background: var(--copper);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 280ms ease;
+    }
+    .nav-links a:hover::after, .nav-links a:focus-visible::after { transform: scaleX(1); }
+    .nav-links a.is-active { opacity: 1; color: var(--ink); }
+    .nav-links a.is-active::after { transform: scaleX(1); }
+
+    @media (max-width: 1099px) {
+      .nav {
+        justify-content: center;
+        min-height: calc(4.25rem + env(safe-area-inset-top, 0px));
+        padding:
+          calc(1rem + env(safe-area-inset-top, 0px))
+          calc(var(--gutter) + env(safe-area-inset-right, 0px))
+          1rem
+          calc(var(--gutter) + env(safe-area-inset-left, 0px));
+      }
+      .nav-links,
+      .nav-cta,
+      .lang-switcher {
+        display: none;
+      }
+      .nav-mark {
+        margin: 0;
+        max-width: calc(100vw - 7.5rem);
+      }
+      .nav-mark-mobile {
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        font-family: var(--sans);
+        font-size: 0.56rem;
+        letter-spacing: 0.22em;
+      }
+      .menu-toggle {
+        position: absolute;
+        top: calc(50% - env(safe-area-inset-top, 0px) / 2);
+        right: calc(var(--gutter) + env(safe-area-inset-right, 0px));
+        transform: translateY(-50%);
+        margin-left: 0;
+      }
+    }
+
+    .lang-switcher {
+      display: none;
+      gap: 0.3rem;
+      align-items: center;
+      font-size: 0.62rem;
+      letter-spacing: 0.18em;
+      color: var(--ink-fade);
+    }
+    @media (min-width: 1100px) { .lang-switcher { display: inline-flex; } }
+    .lang-switcher a { padding: 0.25rem 0.35rem; }
+    .lang-switcher a, .mobile-lang-switcher a, .sep { color: var(--ink-soft); }
+    .lang-switcher a[aria-current], .mobile-lang-switcher a[aria-current] {
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 0.35em;
+    }
+
+    .nav-cta {
+      display: none;
+      padding: 0.55rem 1rem;
+      border: 1px solid var(--ink);
+      color: var(--ink);
+      letter-spacing: 0.18em;
+      font-size: 0.66rem;
+      transition: background 240ms ease, color 240ms ease;
+    }
+    @media (min-width: 1100px) { .nav-cta { display: inline-block; } }
+    .nav-cta:hover { background: var(--ink); color: var(--cream); }
+
+    .menu-toggle {
+      display: inline-flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 4px;
+      width: 32px;
+      height: 32px;
+      background: none;
+      border: none;
+      padding: 0;
+      margin-left: auto;
+      cursor: pointer;
+    }
+    .menu-toggle::-webkit-details-marker { display: none; }
+    .menu-toggle span { width: 22px; height: 1px; background: var(--ink); }
+    .mobile-nav[open] summary span:first-child { transform: translateY(5px) rotate(45deg); }
+    .mobile-nav[open] summary span:nth-child(2) { opacity: 0; }
+    .mobile-nav[open] summary span:last-child { transform: translateY(-5px) rotate(-45deg); }
+    @media (min-width: 1100px) { .mobile-nav { display: none; } }
+    @media (max-width: 1099px) {
+      .mobile-nav { position: absolute; inset: 0; pointer-events: none; }
+      .menu-toggle, .mobile-menu { pointer-events: auto; }
+      .menu-toggle { top: calc(50% + env(safe-area-inset-top, 0px) / 2); align-items: center; }
+      body:has(.mobile-nav[open]) { overflow: hidden; }
+      .nav:has(.mobile-nav[open]) ~ * { visibility: hidden; }
+    }
+    .mobile-menu {
+      position: absolute;
+      inset: 100% 0 auto;
+      height: calc(100vh - 100%);
+      height: calc(100dvh - 100%);
+      padding: 1rem var(--gutter) calc(2rem + env(safe-area-inset-bottom, 0px));
+      background: var(--cream);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+    .mobile-menu nav {
+      display: flex;
+      flex-direction: column;
+      gap: 1.6rem;
+      font-family: var(--serif);
+      font-size: 1.6rem;
+      letter-spacing: 0.02em;
+      text-transform: none;
+    }
+    .mobile-menu nav > a {
+      color: var(--ink);
+      padding: 0.4rem 0;
+      border-bottom: 1px solid var(--line-soft);
+    }
+    .mobile-menu .mobile-cta {
+      margin-top: 1rem;
+      padding: 0.8rem 1.2rem;
+      border: 1px solid var(--ink);
+      text-align: center;
+      font-size: 1rem;
+      font-family: var(--sans);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    .mobile-lang-switcher {
+      display: inline-flex;
+      align-self: center;
+      gap: 0.4rem;
+      margin-top: 1.4rem;
+      font-family: var(--sans);
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
+    .mobile-lang-switcher { align-items: center; }
+    .mobile-lang-switcher a { min-width: 40px; padding: 0.65rem 0.5rem; text-align: center; }
+    @media (max-height: 720px) {
+      .mobile-menu nav { gap: 0.5rem; }
+      .mobile-menu .mobile-cta, .mobile-lang-switcher { margin-top: 0.25rem; }
+    }
+
+    /* ─── Journal hero ──────────────────────────────────────────── */
+    .journal-hero {
+      padding: 9rem var(--gutter) 4.5rem;
+      text-align: center;
+      max-width: 38rem;
+      margin: 0 auto;
+    }
+    .journal-hero .chapter {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      color: var(--copper);
+      font-size: 0.84rem;
+      margin: 0 0 1.4rem;
+    }
+    .journal-hero h1 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(2.4rem, 4.5vw, 3.6rem);
+      line-height: 1.05;
+      letter-spacing: 0.005em;
+      margin: 0 0 1.4rem;
+    }
+    .journal-hero .lede {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 400;
+      color: var(--ink-soft);
+      font-size: clamp(1.05rem, 1.1vw + 0.85rem, 1.3rem);
+      line-height: 1.55;
+      margin: 0 auto;
+      max-width: 32rem;
+    }
+    .journal-hero .hairline {
+      display: block;
+      width: 1px;
+      height: 2.4rem;
+      background: var(--copper);
+      margin: 3rem auto 0;
+      opacity: 0.6;
+    }
+
+    /* ─── Articles ──────────────────────────────────────────────── */
+    .journal-feed {
+      max-width: 38rem;
+      margin: 0 auto;
+      padding: 0 var(--gutter) clamp(6rem, 12vw, 10rem);
+    }
+    .journal-article {
+      padding-top: clamp(4rem, 8vw, 6rem);
+    }
+    .journal-article + .journal-article {
+      border-top: 1px solid var(--line-soft);
+    }
+
+    .article-date {
+      font-family: var(--sans);
+      font-weight: 400;
+      font-size: 0.62rem;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--copper);
+      margin: 0 0 1.6rem;
+      text-align: center;
+    }
+
+    .article-title {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+      line-height: 1.1;
+      letter-spacing: 0.005em;
+      margin: 0 0 1.4rem;
+      text-align: center;
+    }
+
+    .article-lede {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(1.05rem, 1.1vw + 0.85rem, 1.25rem);
+      line-height: 1.5;
+      color: var(--ink-soft);
+      margin: 0 auto 2.6rem;
+      text-align: center;
+      max-width: 30rem;
+    }
+
+    .article-image {
+      width: calc(100% + 2 * var(--gutter));
+      margin: 0 0 2.6rem calc(-1 * var(--gutter));
+      overflow: hidden;
+    }
+    .article-image img {
+      width: 100%;
+      height: auto;
+      filter: brightness(0.96) saturate(0.94) contrast(1.04);
+    }
+    .article-image figcaption {
+      padding: 0.7rem var(--gutter) 0;
+      font-size: 0.74rem;
+      line-height: 1.5;
+      color: var(--ink-fade);
+      font-style: italic;
+      text-align: center;
+    }
+
+    .article-inline-image {
+      float: right;
+      width: min(34%, 14rem);
+      margin: 0.2rem 0 1.25rem 1.5rem;
+      font-style: normal;
+    }
+    .article-inline-image picture,
+    .article-inline-image img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .article-inline-image img {
+      filter: brightness(0.96) saturate(0.94) contrast(1.04);
+    }
+    .article-inline-image small {
+      display: block;
+      margin-top: 0.5rem;
+      color: var(--ink-soft);
+      font-family: var(--sans);
+      font-size: 0.62rem;
+      font-style: normal;
+      line-height: 1.45;
+      letter-spacing: 0.04em;
+    }
+    .article-body::after {
+      content: "";
+      display: table;
+      clear: both;
+    }
+
+    @media (max-width: 640px) {
+      .article-inline-image {
+        float: none;
+        width: min(100%, 20rem);
+        margin: 0 auto 1.4rem;
+      }
+    }
+
+    .article-body {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.1rem;
+      line-height: 1.75;
+      color: var(--ink);
+    }
+    .article-body p {
+      margin: 0 0 1.4rem;
+    }
+    .article-body p:last-child {
+      margin-bottom: 0;
+    }
+    .article-body p:first-child::first-letter {
+      font-family: var(--serif);
+      font-style: normal;
+      font-weight: 400;
+      font-size: 3.2em;
+      line-height: 1;
+      float: left;
+      margin: 0.15em 0.12em -0.05em 0;
+      color: var(--copper);
+    }
+
+    .article-tags {
+      margin-top: 2rem;
+      font-family: var(--sans);
+      font-size: 0.62rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      text-align: center;
+    }
+    .article-tags span + span::before {
+      content: ' · ';
+      color: var(--ink-fade);
+      margin: 0 0.2rem;
+    }
+
+    .article-sign {
+      margin-top: 2.6rem;
+      text-align: right;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 0.95rem;
+      color: var(--ink-soft);
+    }
+
+    /* ─── Footer ────────────────────────────────────────────────── */
+    .footer {
+      background: #14110D;
+      color: rgba(242, 235, 221, 0.74);
+      padding: 3.5rem var(--gutter);
+      text-align: center;
+    }
+    .footer-mark {
+      font-family: var(--serif);
+      font-size: 1.2rem;
+      letter-spacing: 0.05em;
+      color: rgba(242, 235, 221, 0.95);
+      margin: 0 0 0.4rem;
+    }
+    .footer p {
+      margin: 0;
+      font-family: var(--sans);
+      font-size: 0.62rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+    }
+    .footer-links {
+      margin-top: 1.6rem;
+      display: inline-flex;
+      gap: 1.4rem;
+      font-size: 0.66rem;
+      letter-spacing: 0.18em;
+    }
+    .footer-links a {
+      color: rgba(242, 235, 221, 0.6);
+      transition: color 220ms ease;
+    }
+    .footer-links a:hover { color: rgba(242, 235, 221, 0.95); }
+
+    /* ─── Mobile ────────────────────────────────────────────────── */
+    @media (max-width: 720px) {
+      .journal-hero {
+        padding-top: 7rem;
+        padding-bottom: 0.8rem;
+      }
+      .journal-hero .hairline {
+        height: 1.15rem;
+        margin-top: 1.6rem;
+      }
+      .journal-article {
+        padding-top: 1.45rem;
+      }
+      .article-body { font-size: 1.05rem; }
+    }
+
+    /* Visually hidden but accessible */
+    .sr-only {
+      position: absolute;
+      width: 1px; height: 1px;
+      padding: 0; margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+  </style>
+<!-- generated-journal-jsonld:start -->
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Blog","@id":"https://brasseriechateaudurbuy.be/journal/#blog","name":"Carnet de la Brasserie du Château de Durbuy","description":"Le carnet de la Brasserie du Château de Durbuy : récits sur les bières, le brassage à Durbuy, le château et son histoire.","url":"https://brasseriechateaudurbuy.be/journal/","image":"https://brasseriechateaudurbuy.be/src/assets/hero-chateau-1280w.jpg","inLanguage":"fr-BE","publisher":{"@type":"Organization","@id":"https://brasseriechateaudurbuy.be/#brasserie","name":"Brasserie du Château de Durbuy","url":"https://brasseriechateaudurbuy.be","logo":{"@type":"ImageObject","url":"https://brasseriechateaudurbuy.be/src/assets/logo-crest.png"}},"about":{"@type":"Brewery","@id":"https://brasseriechateaudurbuy.be/#brasserie","name":"Brasserie du Château de Durbuy"},"blogPost":[{"@type":"BlogPosting","@id":"https://brasseriechateaudurbuy.be/journal/il-pleut-de-nouveau-2026-08-18/#article","headline":"Il Pleut De Nouveau","url":"https://brasseriechateaudurbuy.be/journal/il-pleut-de-nouveau-2026-08-18/","image":"https://brasseriechateaudurbuy.be/src/assets/journal-rain-blonde-moody-1280w.webp","datePublished":"2026-08-18T12:00:00+02:00","author":{"@type":"Person","name":"Lars Kristel"}},{"@type":"BlogPosting","@id":"https://brasseriechateaudurbuy.be/journal/lancement-gamme-chateau-durbuy-2026-07-30/#article","headline":"Quatre étiquettes, une nouvelle bière","url":"https://brasseriechateaudurbuy.be/journal/lancement-gamme-chateau-durbuy-2026-07-30/","image":"https://brasseriechateaudurbuy.be/src/assets/hero-chateau-1280w.jpg","datePublished":"2026-07-30T12:00:00+02:00","author":{"@type":"Person","name":"Lars Kristel"}},{"@type":"BlogPosting","@id":"https://brasseriechateaudurbuy.be/journal/tout-ne-tient-pas-dans-un-avertissement-2026-07-02/#article","headline":"Tout ne tient pas dans un avertissement","url":"https://brasseriechateaudurbuy.be/journal/tout-ne-tient-pas-dans-un-avertissement-2026-07-02/","image":"https://brasseriechateaudurbuy.be/src/assets/hero-chateau-1280w.jpg","datePublished":"2026-07-02T12:00:00+02:00","author":{"@type":"Person","name":"Lars Kristel"}},{"@type":"BlogPosting","@id":"https://brasseriechateaudurbuy.be/journal/le-houblon-et-nous-2026-06-03/#article","headline":"Le houblon, et nous","url":"https://brasseriechateaudurbuy.be/journal/le-houblon-et-nous-2026-06-03/","image":"https://brasseriechateaudurbuy.be/src/assets/hero-chateau-1280w.jpg","datePublished":"2026-06-03T12:00:00+02:00","author":{"@type":"Person","name":"Lars Kristel"}},{"@type":"BlogPosting","@id":"https://brasseriechateaudurbuy.be/journal/quand-le-grain-manque-2026-05-26/#article","headline":"Quand le grain manque","url":"https://brasseriechateaudurbuy.be/journal/quand-le-grain-manque-2026-05-26/","image":"https://brasseriechateaudurbuy.be/src/assets/hero-chateau-1280w.jpg","datePublished":"2026-05-26T12:00:00+02:00","author":{"@type":"Person","name":"Lars Kristel"}},{"@type":"BlogPosting","@id":"https://brasseriechateaudurbuy.be/journal/avant-letiquette-finale-2026-05-20/#article","headline":"Avant l'étiquette finale","url":"https://brasseriechateaudurbuy.be/journal/avant-letiquette-finale-2026-05-20/","image":"https://brasseriechateaudurbuy.be/src/assets/hero-chateau-1280w.jpg","datePublished":"2026-05-20T12:00:00+02:00","author":{"@type":"Person","name":"Lars Kristel"}},{"@type":"BlogPosting","@id":"https://brasseriechateaudurbuy.be/journal/marckloff-et-nous-2026-05-19/#article","headline":"Marckloff, et nous","url":"https://brasseriechateaudurbuy.be/journal/marckloff-et-nous-2026-05-19/","image":"https://brasseriechateaudurbuy.be/src/assets/hero-chateau-1280w.jpg","datePublished":"2026-05-19T12:00:00+02:00","author":{"@type":"Person","name":"Lars Kristel"}},{"@type":"BlogPosting","@id":"https://brasseriechateaudurbuy.be/journal/les-anciennes-ecuries-2026-05-18/#article","headline":"Les anciennes écuries","url":"https://brasseriechateaudurbuy.be/journal/les-anciennes-ecuries-2026-05-18/","image":"https://brasseriechateaudurbuy.be/src/assets/hero-chateau-1280w.jpg","datePublished":"2026-05-18T12:00:00+02:00","author":{"@type":"Person","name":"Lars Kristel"}},{"@type":"BlogPosting","@id":"https://brasseriechateaudurbuy.be/journal/une-biere-dici-2026-05-17/#article","headline":"Une bière d'ici","url":"https://brasseriechateaudurbuy.be/journal/une-biere-dici-2026-05-17/","image":"https://brasseriechateaudurbuy.be/src/assets/hero-chateau-1280w.jpg","datePublished":"2026-05-17T12:00:00+02:00","author":{"@type":"Person","name":"Lars Kristel"}}]},{"@type":"BreadcrumbList","@id":"https://brasseriechateaudurbuy.be/journal/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://brasseriechateaudurbuy.be/"},{"@type":"ListItem","position":2,"name":"Le journal du domaine","item":"https://brasseriechateaudurbuy.be/journal/"}]}]}</script>
+  <!-- generated-journal-jsonld:end -->
+</head>
+<body>
+
+  <header class="nav" id="nav">
+    <a class="nav-mark" href="/" aria-label="Brasserie du Château de Durbuy — accueil">
+      <span class="nav-mark-text">Brasserie du<br>Château de Durbuy</span>
+      <span class="nav-mark-mobile">Brasserie du Château de Durbuy</span>
+    </a>
+    <nav class="nav-links" aria-label="Navigation principale">
+      <a href="/#domaine" data-i18n="nav.domaine">Le Domaine</a>
+      <a href="/#brasserie" data-i18n="nav.brasserie">La Brasserie</a>
+      <a href="/#bieres" data-i18n="nav.bieres">Les Bières</a>
+      <a href="/#visite" data-i18n="nav.visite">La Visite</a>
+      <a href="/journal/" data-i18n="nav.carnet" class="is-active" aria-current="page">Carnet</a>
+    </nav>
+    <div class="lang-switcher" role="group" aria-label="Choix de langue">
+      <a href="/journal/" hreflang="fr" data-lang="fr" aria-current="page">FR</a>
+      <span class="sep" aria-hidden="true">·</span>
+      <a href="/nl/journal/" hreflang="nl" data-lang="nl">NL</a>
+      <span class="sep" aria-hidden="true">·</span>
+      <a href="/en/journal/" hreflang="en" data-lang="en">EN</a>
+      <span class="sep" aria-hidden="true">·</span>
+      <a href="/de/journal/" hreflang="de" data-lang="de">DE</a>
+    </div>
+    <a class="nav-cta" href="/#contact" data-i18n="nav.contact">Contact</a>
+    <details class="mobile-nav">
+      <summary class="menu-toggle" id="menuToggle" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </summary>
+      <div class="mobile-menu" id="mobileMenu">
+        <nav aria-label="Navigation mobile">
+          <a href="/#domaine" data-i18n="nav.domaine">Le Domaine</a>
+      <a href="/#brasserie" data-i18n="nav.brasserie">La Brasserie</a>
+      <a href="/#bieres" data-i18n="nav.bieres">Les Bières</a>
+      <a href="/#visite" data-i18n="nav.visite">La Visite</a>
+      <a href="/journal/" data-i18n="nav.carnet" class="is-active" aria-current="page">Carnet</a>
+          <a class="mobile-cta" href="/#contact" data-i18n="nav.contact">Contact</a>
+          <div class="mobile-lang-switcher" role="group" aria-label="Choix de langue">
+            <a href="/journal/" hreflang="fr" data-lang="fr" aria-current="page">FR</a>
+      <span class="sep" aria-hidden="true">·</span>
+      <a href="/nl/journal/" hreflang="nl" data-lang="nl">NL</a>
+      <span class="sep" aria-hidden="true">·</span>
+      <a href="/en/journal/" hreflang="en" data-lang="en">EN</a>
+      <span class="sep" aria-hidden="true">·</span>
+      <a href="/de/journal/" hreflang="de" data-lang="de">DE</a>
+          </div>
+        </nav>
+      </div>
+    </details>
+  </header>
+
+  <section class="journal-hero">
+    <p class="chapter" data-i18n="journal.chapter">— Carnet du brasseur —</p>
+    <h1 data-i18n="journal.title">Le journal du domaine</h1>
+    <p class="lede" data-i18n="journal.lede">Notes, observations et fragments d'une saison brassicole. Tenu au domaine.</p>
+    <span class="hairline" aria-hidden="true"></span>
+  </section>
+
+  <main class="journal-feed" id="journal-feed">
+    <!-- generated-journal-feed:start -->
+        <article class="journal-article" lang="fr">
+          <p class="article-date">— 18 août 2026 —</p>
+          <h2 class="article-title"><a href="./il-pleut-de-nouveau-2026-08-18/">Il Pleut De Nouveau</a></h2>
+          <p class="article-lede">Il pleut de nouveau sur Durbuy.</p>
+
+          <div class="article-body">
+            <p><span class="article-inline-image"><picture><source media="(max-width: 720px)" srcset="/src/assets/journal-rain-blonde-moody-720w.webp" /><img src="/src/assets/journal-rain-blonde-moody-1280w.webp" alt="Une bouteille de Blonde du Château sur des pierres assombries par la pluie." width="1280" height="1707" loading="lazy" decoding="async" /></picture><small>Blonde du Château après la pluie, sur les pierres de Durbuy.</small></span>Sur les pierres, sur les feuilles, sur les chemins qui avaient pris la poussière. Après des semaines sèches, ce bruit paraît presque ancien. On l’écoute autrement. Comme si la pluie ne tombait pas seulement du ciel, mais venait rappeler quelque chose.</p>
+            <p>Un été sec ne disparaît pas avec une averse. La terre boit lentement. Les prairies gardent leur couleur. Les bois restent fragiles. Dans toute la Wallonie, les appels à la prudence se sont multipliés. Le feu, que l’on croit parfois loin d’ici, a montré qu’il pouvait trouver sa place dans nos paysages.</p>
+            <p>Pour une brasserie, ce n’est pas un sujet abstrait. La bière commence dehors. Avant la cuve, il y a l’eau. Avant le brassin, il y a le grain. Avant l’amertume, il y a le houblon, plante sensible aux saisons, au soleil, au manque d’eau.</p>
+            <p>Les anciens le savaient sans employer nos mots. Une mauvaise saison touchait les récoltes, les moulins, les rivières, les étables, les tables. En 1921 déjà, la grande sécheresse avait marqué la Belgique. Les archives parlent de champs brûlés, de cours d’eau trop bas, de récoltes perdues. Même le houblon avait souffert.</p>
+            <p>Aujourd’hui, dans la dépendance du Château de Durbuy, nous brassons avec des instruments précis, des fiches, des lots, des gestes maîtrisés. Mais rien de tout cela ne nous sépare vraiment du dehors.</p>
+            <p>La pluie revient. Elle ne répare pas tout. Mais elle rappelle d’où vient la bière: d’un lieu, d’une saison, d’une terre qu’il faut regarder avec attention.</p>
+
+          </div>
+          <p class="article-tags"><span>Météo à Durbuy</span><span>Bière et agriculture</span><span>Sécheresse belge de 1921</span></p>
+          <p class="article-sign">Lars — Brasserie du Château de Durbuy</p>
+        </article>
+        <article class="journal-article" lang="fr">
+          <p class="article-date">— 30 juillet 2026 —</p>
+          <h2 class="article-title"><a href="./lancement-gamme-chateau-durbuy-2026-07-30/">Quatre étiquettes, une nouvelle bière</a></h2>
+          <p class="article-lede">Ce qui change se voit d’abord sur les bouteilles. Parmi les quatre bières présentées, seule la Blonde du Château est nouvelle.</p>
+
+          <div class="article-body">
+            <p>Le 30 juillet, quatre bouteilles ont été présentées au Château de Durbuy. Posées côte à côte, elles pouvaient donner l’impression d’une gamme entièrement nouvelle. Ce n’est pas le cas.</p>
+            <p>La Bohemian Pilsner était déjà brassée. L’IPA portait auparavant le nom Sorachi Ace. L’Amber Ale, elle aussi, est familière : c’est la même bière que la Marckloff, sous une autre étiquette. Seule la Blonde du Château, à 6,4 % alc., est une nouvelle bière.</p>
+            <p>Les nouvelles étiquettes donnent aux quatre bouteilles un air de famille et ramènent chaque bière au Château de Durbuy, où elle est brassée. Une étiquette doit dire d’où vient une bouteille sans prendre toute la place.</p>
+            <p>Nous avons choisi de conserver l’étiquette Marckloff pour ceux qui restent attachés à ce nom. Parmi les quatre bouteilles présentées ensemble, la même bière apparaît sous le nom Amber Ale. Une bière, deux étiquettes, chacune avec sa place.</p>
+            <p>Personnellement, j’ai éprouvé une vraie fierté à voir combien de personnes partageaient mon enthousiasme pour les bières du château. Une grande partie du travail se fait à l’écart des regards, bien avant que quatre bouteilles soient alignées. Ce jour-là, il est devenu visible.</p>
+            <p>Le Soir a décrit la présentation comme une nouvelle gamme. Quatre bouteilles posées côte à côte pouvaient donner cette impression. La réalité est plus simple : trois bières poursuivent leur histoire sous de nouvelles étiquettes. Seule la Blonde du Château est nouvelle.</p>
+            <p class="article-source"><a href="https://www.lesoir.be/762335/article/2026-07-30/une-nouvelle-gamme-de-bieres-lancee-au-chateau-de-durbuy" rel="noopener">Lire l’article du Soir</a></p>
+          </div>
+          <p class="article-tags"><span>Brasserie du Château de Durbuy</span><span>Microbrasserie à Durbuy</span><span>Bières du Château de Durbuy</span></p>
+          <p class="article-sign">Lars — Brasserie du Château de Durbuy</p>
+        </article>
+        <article class="journal-article" lang="fr">
+          <p class="article-date">— 2 juillet 2026 —</p>
+          <h2 class="article-title"><a href="./tout-ne-tient-pas-dans-un-avertissement-2026-07-02/">Tout ne tient pas dans un avertissement</a></h2>
+          <p class="article-lede">Entre plaisir et excès, avertir ne suffit pas toujours à dire ce qu’un métier doit porter.</p>
+
+          <div class="article-body">
+            <p>En lisant les nouvelles règles sur la publicité pour l’alcool, une phrase est restée : l’alcool nuit à la santé. Désormais, cet avertissement doit apparaître clairement dans les publicités pour les boissons alcoolisées. Visible, lisible, assez présent pour ne pas disparaître dans un coin.</p>
+            <p>Cela concerne naturellement une brasserie. Pas seulement ses affiches ou sa communication, mais le métier lui-même. Cela touche le verre, le café, la table en terrasse, la façon dont des personnes se retrouvent autour d’une boisson.</p>
+            <p>Il ne faut pas traiter cela à la légère. L’abus d’alcool existe. Il détruit des vies. Un brasseur qui le nie ne comprend pas son propre métier. Mais un verre de bière brassé avec attention demande aussi de l’attention au moment d’être bu.</p>
+            <p>La Belgique connaît cette tension depuis longtemps. En 1919, la loi Vandervelde visait surtout les spiritueux, le genièvre, l’ivresse publique, la pauvreté et les familles abîmées par l’alcool. La bière occupait alors une autre place : une boisson fermentée, liée aux cafés, aux repas, aux villages, au travail et au repos. Elle n’était pas innocente, mais elle n’était pas tout à fait la même chose.</p>
+            <p>Aujourd’hui, cette nuance semble se réduire. L’ancienne formule parlait encore de savoir-faire et de discernement. Puis il fut question d’abus. À présent, le vocabulaire se concentre surtout sur le danger et la santé.</p>
+            <p>Dans la dépendance du Château de Durbuy, cela paraît proche. Nous brassons sans excuse, mais sans désinvolture. Nous brassons une bière qui connaît sa place : à table, en compagnie, avec modération.</p>
+            <p>C’est peut-être ce qu’une petite brasserie peut encore défendre. Non pas le droit de boire sans souci, mais le droit de faire des distinctions. Entre plaisir et excès. Entre avertir et inquiéter. Entre l’alcool comme problème et la bière comme culture.</p>
+            <p>Une bière brassée avec attention, précision et métier rend aussi hommage au lieu dont elle vient. L’avertissement peut figurer sur le papier. La conscience, elle, doit rester dans le geste.</p>
+            <p>Appréciez votre verre, s’il est de nous ou d’un autre. Mais toujours avec modération.</p>
+
+          </div>
+          <p class="article-tags"><span>Brasserie à Durbuy</span><span>Bière et culture belge</span><span>Publicité pour l’alcool</span></p>
+          <p class="article-sign">Lars — Brasserie du Château de Durbuy</p>
+        </article>
+        <article class="journal-article" lang="fr">
+          <p class="article-date">— 3 juin 2026 —</p>
+          <h2 class="article-title"><a href="./le-houblon-et-nous-2026-06-03/">Le houblon, et nous</a></h2>
+          <p class="article-lede">Ce qu&#39;une plante ancienne change encore dans une bière.</p>
+
+          <div class="article-body">
+            <p>Quand j&#39;ouvre un sac de houblon, il y a toujours un moment de silence.</p>
+            <p>Aujourd&#39;hui, il arrive en pellets. Nous le choisissons pour son amertume, ses huiles, son parfum. Au début de l&#39;ébullition, il donne l&#39;amertume; plus tard, parfois à froid, il garde l&#39;arôme. C&#39;est un ingrédient technique, mais fragile. Bien placé, il donne de la longueur au verre.</p>
+            <p>À Durbuy, le houblon n&#39;est pas seulement une matière première. Les anciennes notes parlent de la Haie Himbe, qui aurait servi de houblonnière jusqu&#39;à la fin du XIXe siècle. En 1659, un fonds au-delà du moulin fut donné aux Récollets pour devenir lupularia, une houblonnière. Les Récollectines, elles, apparaissent par leurs murs, leur couvent, leurs jardins.</p>
+            <p>De Philippe Marckloff, vers 1560, nous ne connaissons ni la recette ni le houblon. Mais une bière brassée ici connaissait sans doute déjà cette amertume, cette manière de tenir le grain.</p>
+            <p>Ce lien reste modeste. Nous ne brassons pas comme lui. Nous brassons dans les anciennes écuries du Château de Durbuy, avec des fiches techniques, des lots numérotés, des gestes d&#39;aujourd&#39;hui. Mais le houblon revient dans la main, dans la cuve, dans l&#39;odeur chaude du moût. Il ne prouve pas une continuité parfaite. Il donne mieux: une piste.</p>
+
+          </div>
+          <p class="article-tags"><span>Houblon à Durbuy</span><span>Histoire brassicole de Durbuy</span><span>Philippe Marckloff</span></p>
+          <p class="article-sign">Lars — Brasserie du Château de Durbuy</p>
+        </article>
+        <article class="journal-article" lang="fr">
+          <p class="article-date">— 26 mai 2026 —</p>
+          <h2 class="article-title"><a href="./quand-le-grain-manque-2026-05-26/">Quand le grain manque</a></h2>
+          <p class="article-lede">En préparant le prochain brassin, une absence minuscule rappelle une mémoire plus rude.</p>
+
+          <div class="article-body">
+            <p>Je suis en train de commander les grains, les malts, les houblons du prochain brassin. Rien de spectaculaire : des lignes à vérifier, des sacs à prévoir, une variété à retrouver. Et puis, parfois, une chose manque.</p>
+            <p>Aujourd&#39;hui, l&#39;absence d&#39;un houblon est une contrariété très relative. On attend, on adapte, on décale. Le brassin ne disparaît pas pour autant. Mais ce petit manque ramène à une époque où le grain n&#39;était pas seulement une matière première pour brasser.</p>
+            <p>Les récits anciens de Durbuy parlent déjà de jardins de houblon autour de la ville. La trace demande encore à être reprise avec prudence, mais elle dit quelque chose de juste : ici, la bière n&#39;a jamais été séparée de son sol, de ses jardins, de ses récoltes.</p>
+            <p>Au début du XVIIIe siècle, dans les années de mauvaise récolte, certaines autorités interdisaient ou limitaient le brassage afin de réserver les céréales à l&#39;alimentation. Une histoire locale de Durbuy, citant les ordonnances de la prévôté, rapporte qu&#39;en 1709, après une crise sévère du grain, le brassage fut interdit dans la cour de Barvaux.</p>
+            <p>Il faut mesurer ce que cela signifiait alors. La bière n&#39;était pas seulement une boisson de plaisir. Elle appartenait au rythme ordinaire des maisons, des tavernes, du travail, des repas. La retirer, même temporairement, touchait à une habitude quotidienne et à une part réelle de l&#39;alimentation.</p>
+            <p>Le grain devait d&#39;abord devenir pain, bouillie, semence, réserve. Dans les années dures, la brasserie passait après la subsistance. Le geste de brasser, que l&#39;on imagine parfois libre et joyeux, dépendait en réalité d&#39;un équilibre fragile : la terre, le marché, la récolte, les décisions prises quand tout vient à manquer.</p>
+            <p>Alors, lorsque je cherche aujourd&#39;hui un houblon indisponible, je sais bien que la comparaison s&#39;arrête vite. Nos conséquences sont minimes. Mais ce contretemps rappelle une chose simple : une bière commence bien avant la cuve. Elle commence dans ce que la saison a bien voulu laisser.</p>
+
+          </div>
+          <p class="article-tags"><span>Brasserie à Durbuy</span><span>Histoire brassicole de Durbuy</span><span>Brassage à Durbuy</span></p>
+          <p class="article-sign">Lars — Brasserie du Château de Durbuy</p>
+        </article>
+        <article class="journal-article" lang="fr">
+          <p class="article-date">— 20 mai 2026 —</p>
+          <h2 class="article-title"><a href="./avant-letiquette-finale-2026-05-20/">Avant l&#39;étiquette finale</a></h2>
+          <p class="article-lede">Une étiquette ne se valide pas seulement à l&#39;écran.</p>
+
+          <div class="article-body">
+            <p>Ces derniers jours, le travail s&#39;est concentré sur un objet discret, mais décisif : l&#39;étiquette. Avant qu&#39;une bière ne soit présentée, offerte ou simplement posée sur une table, il faut que ce petit morceau de papier trouve sa juste mesure.</p>
+            <p>Une première épreuve physique a permis de trancher plusieurs choses. Le papier choisi ne convenait pas. Le format paraissait trop étroit. À l&#39;écran, certains équilibres semblaient possibles; en main, sur la bouteille, ils demandaient autre chose.</p>
+            <p>La direction est donc reprise avec plus de largeur, sans changer l&#39;esprit. Il ne s&#39;agit pas d&#39;agrandir pour montrer davantage, mais de laisser respirer le centre de l&#39;étiquette : le château, le nom, la présence du lieu. Les mentions légales, elles, doivent rester nettes, lisibles, correctement tenues.</p>
+            <p>Ce travail est moins spectaculaire qu&#39;une annonce. Il est pourtant nécessaire. Une brasserie de domaine ne peut pas se permettre une image approximative. Le papier, les marges, la coupe, la lisibilité, la couleur : tout cela fait partie de la même exigence.</p>
+            <p>Les fichiers sont donc repris, vérifiés, corrigés. Une nouvelle épreuve physique devra encore être examinée avant toute validation finale. C&#39;est une étape lente, mais juste. Ici, mieux vaut retarder une étiquette que figer trop tôt une erreur.</p>
+
+          </div>
+          <p class="article-tags"><span>Brasserie du Château de Durbuy</span><span>Microbrasserie à Durbuy</span><span>Étiquette de bière</span></p>
+          <p class="article-sign">Lars — Brasserie du Château de Durbuy</p>
+        </article>
+        <article class="journal-article" lang="fr">
+          <p class="article-date">— 19 mai 2026 —</p>
+          <h2 class="article-title"><a href="./marckloff-et-nous-2026-05-19/">Marckloff, et nous</a></h2>
+          <p class="article-lede">Ce qu&#39;un nom ancien peut encore transmettre, sans tout dire.</p>
+
+          <div class="article-body">
+            <p>Une question m&#39;a été posée l&#39;autre jour : que garde-t-on d&#39;un homme dont on ne sait presque rien?</p>
+            <p>Philippe Marckloff brassait à Durbuy vers 1560. Il vivait à la Ferme au Chêne, à l&#39;entrée de la ville. Les archives sont minces — un nom, une date, un lieu. Pas de portrait, pas de recettes, pas de témoignage. Juste l&#39;attestation qu&#39;il a existé.</p>
+            <p>C&#39;est précisément cette discrétion qui m&#39;attache à lui. Il a brassé ici, dans cette même vallée, sous la même lumière. Quatre siècles plus tard, je remplis des cuves dans la même vallée. La bière change de nom, de forme, de siècle. Le geste, lui, garde quelque chose du même fil.</p>
+            <p>Il ne s&#39;agit pas de prétendre que nous brassons comme lui — nous n&#39;en savons rien. Mais nous brassons ici. Et c&#39;est, peut-être, suffisant.</p>
+
+          </div>
+          <p class="article-tags"><span>Histoire brassicole de Durbuy</span><span>Brasserie à Durbuy</span><span>Philippe Marckloff</span></p>
+          <p class="article-sign">Lars — Brasserie du Château de Durbuy</p>
+        </article>
+        <article class="journal-article" lang="fr">
+          <p class="article-date">— 18 mai 2026 —</p>
+          <h2 class="article-title"><a href="./les-anciennes-ecuries-2026-05-18/">Les anciennes écuries</a></h2>
+          <p class="article-lede">La brasserie occupe un bâtiment qui n&#39;a pas été conçu pour le bruit des cuves.</p>
+
+          <div class="article-body">
+            <p>Les anciennes écuries du Château de Durbuy n&#39;ont rien d&#39;un décor. Ce sont des murs de service, faits pour tenir, abriter, porter le passage des jours.</p>
+            <p>La brasserie s&#39;y est installée sans chercher à effacer ce que le bâtiment était avant elle. On y sent encore la logique des dépendances : la proximité du château, la pierre, les ouvertures mesurées, le rapport direct au travail.</p>
+            <p>J&#39;aime cette idée d&#39;un lieu qui change d&#39;usage sans perdre sa fonction profonde. Autrefois on y gardait les chevaux du domaine. Aujourd&#39;hui on y surveille des fermentations, des températures, des brassins qui demandent la même régularité discrète.</p>
+            <p>Ce n&#39;est pas le château lui-même qui brasse. C&#39;est l&#39;une de ses anciennes pièces de vie pratique. Pour une brasserie, c&#39;est peut-être le bon lieu.</p>
+
+          </div>
+          <p class="article-tags"><span>Anciennes écuries du Château de Durbuy</span><span>Microbrasserie à Durbuy</span><span>Château de Durbuy</span></p>
+          <p class="article-sign">Lars — Brasserie du Château de Durbuy</p>
+        </article>
+        <article class="journal-article" lang="fr">
+          <p class="article-date">— 17 mai 2026 —</p>
+          <h2 class="article-title"><a href="./une-biere-dici-2026-05-17/">Une bière d&#39;ici</a></h2>
+          <p class="article-lede">À Durbuy, le mot local doit rester simple.</p>
+
+          <div class="article-body">
+            <p>Je me méfie un peu des grands mots. Une bière locale n&#39;a pas besoin de raconter toute une région à chaque gorgée. Elle doit d&#39;abord être faite ici, avec attention, dans le rythme réel du lieu.</p>
+            <p>À Durbuy, ce rythme est particulier. La ville est dense, minérale, resserrée entre la pierre et l&#39;Ourthe. On y travaille près des murs, près de l&#39;eau, avec une lumière qui change vite selon les saisons.</p>
+            <p>Brasser ici, ce n&#39;est pas fabriquer un souvenir. C&#39;est accepter une échelle: de petites séries, des gestes suivis de près, une présence quotidienne dans les anciennes dépendances du domaine.</p>
+            <p>Le reste vient ensuite. Le nom du château, la ville, l&#39;histoire. Ils ne remplacent pas le travail; ils l&#39;obligent.</p>
+
+          </div>
+          <p class="article-tags"><span>Bière locale à Durbuy</span><span>Brasserie à Durbuy</span><span>Brasserie du Château de Durbuy</span></p>
+          <p class="article-sign">Lars — Brasserie du Château de Durbuy</p>
+        </article>
+<!-- generated-journal-feed:end -->
+  </main>
+
+  <footer class="footer">
+    <p class="footer-mark">Brasserie du Château de Durbuy</p>
+    <p>6940 Durbuy · Belgique</p>
+    <div class="footer-links">
+      <a href="/" data-i18n="footer.home">Retour à l’accueil</a>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -9,7 +9,7 @@ import pages from '../workers/public-paths.json' with { type: 'json' };
 const host = 'brasseriechateaudurbuy.be';
 const visits = ['/visiter-la-brasserie/', '/nl/brouwerij-bezoeken/', '/en/visit-the-brewery/', '/de/brauerei-besuchen/'];
 const locked = "default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'";
-const beacon = 'https://static.cloudflareinsights.com/beacon.min.js';
+const scope = JSON.parse(readFileSync(new URL('../scripts/visitor/promotion.json', import.meta.url)));
 const enquiry = 'https://brasserie-reservations.brasseurduchateau.workers.dev/api/order-request';
 const sha = 'a1'.repeat(20);
 const env = { PUBLIC_RELEASE_SHA: sha };
@@ -57,20 +57,21 @@ test('enforced policy matches reviewed local documents independently of upstream
   for (const page of pages) {
     const home = /^\/(?:(?:nl|en|de)\/)?$/.test(page);
     const visit = visits.includes(page);
+    const contact = ["/mentions-legales/", "/nl/wettelijke-informatie/", "/en/legal/", "/de/impressum/"].includes(page);
     const html = readFileSync(new URL('..' + page + 'index.html', import.meta.url), 'utf8');
     const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
       .filter(([, attrs]) => attrs !== ' type="application/ld+json"');
     const styles = [...html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)];
     const links = [...html.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)];
-    assert.equal(scripts.length, home ? 1 : 0, page);
-    assert.equal(styles.length, visit ? 0 : 1, page);
+    assert.equal(scripts.length, home ? 2 : contact || scope[page] === 'promotional' ? 1 : 0, page);
+    assert.equal(styles.length, visit || (!scope[page] && !contact) ? 1 : 2, page);
     assert.deepEqual(links.map(match => match[1]), visit ? ['/src/assets/visit.css'] : [], page);
     const expected = [
       locked,
-      'script-src ' + (home ? hash(scripts[0][2]) + ' ' : '') + beacon + ' ' + beacon + '/',
-      'style-src ' + (visit ? `https://${host}/src/assets/visit.css` : hash(styles[0][1])),
+      'script-src ' + (scripts.map(match => hash(match[2])).join(' ') || "'none'"),
+      'style-src ' + styles.map(match => hash(match[1])).join(' ') + (visit ? ' https://' + host + '/src/assets/visit.css' : ''),
       "script-src-attr 'none'", "style-src-attr 'none'", "img-src 'self'", "font-src 'self'",
-      `connect-src https://${host}/cdn-cgi/rum` + (home ? ' ' + enquiry : ''),
+      'connect-src ' + (home || contact ? enquiry : "'none'"),
       "frame-src 'none'", "object-src 'none'", "worker-src 'none'",
     ].join('; ');
     for (const path of [page, page + 'index.html']) {
@@ -83,8 +84,8 @@ test('enforced policy matches reviewed local documents independently of upstream
 test('published pages and static files use exactly the shared release manifest', async t => {
   const fetch = stub(t);
   const files = publicReleasePaths();
-  assert.equal(new Set(pages).size, 49);
-  assert.equal(files.length, 98);
+  assert.equal(new Set(pages).size, 61);
+  assert.equal(files.length, 112);
   for (const visit of visits) assert.ok(pages.includes(visit));
   assert.ok(files.includes('src/assets/visit.css'));
   assert.equal(new Set(files).size, files.length);
@@ -100,13 +101,14 @@ test('published pages and static files use exactly the shared release manifest',
   }
   for (const file of ['robots.txt', 'llms.txt', 'sitemap.xml', 'data/beers.json',
     ...['amber', 'blonde', 'bohemian', 'ipa'].map(beer => 'src/assets/beer-label-' + beer + '.png'),
-    'src/assets/fonts/inter-latin-normal.woff2', 'src/assets/hero-chateau-1280w.webp',
+    'src/assets/fonts/open-sans.ttf', 'src/assets/fonts/OFL.txt', 'src/assets/fonts/inter-latin-normal.woff2', 'src/assets/hero-chateau-1280w.webp',
     'src/assets/journal-rain-blonde-moody-720w.webp']) assert.ok(files.includes(file));
   for (const file of files) {
     const response = await request('/' + file, 200);
     assert.equal(fetch.calls.at(-1).arguments[0], origin + file);
     assert.match(response.headers.get('content-type'), /^(text|application|image|font)\//);
     if (file.endsWith('.css')) assert.equal(response.headers.get('content-type'), 'text/css; charset=utf-8');
+    if (file.endsWith('.ttf')) assert.equal(response.headers.get('content-type'), 'font/ttf');
     if (file.endsWith('.woff2')) assert.equal(response.headers.get('content-type'), 'font/woff2');
   }
 });
