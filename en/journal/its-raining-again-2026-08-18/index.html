@@ -380,7 +380,167 @@ body.nav-cream #nav.scrolled {background-color:rgba(242,235,221,.96)}
 #review-content .journal-feed {max-width:none;padding-inline:0}
 #review-content .journal-feed > .journal-article {box-sizing:border-box;max-width:38rem;margin-inline:auto;padding-inline:var(--gutter)}
 #review-content .journal-feed > .safety {margin-block-start:2rem}
-</style></head>
+
+/* Journal. Let the menu expand in the page so large text can use the full height. */
+#review-content #nav {
+  position:relative; container-type:inline-size; flex-wrap:wrap; justify-content:space-between;
+  background:var(--cream); color:var(--ink); gap:0 1rem; padding:1rem 5vw;
+  min-height:calc(44px + 2rem); line-height:1.45; font-size:.8125rem;
+  font-weight:500; letter-spacing:.08em;
+}
+#nav .nav-mark {
+  font:500 .75rem/1.45 var(--sans); letter-spacing:.1em;
+  max-width:calc(100% - 56px); overflow-wrap:anywhere;
+}
+#nav .nav-mark-mobile, #nav .nav-links, #nav .lang-switcher, #nav .nav-cta {display:none}
+#nav .nav-mark-text {display:block}
+#nav .mobile-nav {display:block; position:static; flex:0 0 100%; min-width:0; pointer-events:auto}
+#nav .menu-toggle {
+  position:absolute; top:1rem; right:5vw; width:44px; height:44px;
+  transform:none; align-items:center;
+}
+#nav .mobile-menu {position:static; height:auto; padding:1rem 0 0; overflow:visible}
+#nav .mobile-menu nav {font-size:1.5rem; font-weight:400; line-height:1.3; gap:.45rem; overflow-wrap:anywhere}
+#nav .mobile-menu nav > a {min-height:44px; min-width:0}
+#nav .mobile-cta {letter-spacing:.08em; margin-top:.5rem; padding-inline:.5rem}
+body:not([data-check]):has(#nav .mobile-nav[open]) {overflow:auto}
+#nav:has(.mobile-nav[open]) ~ * {visibility:visible}
+#nav :is(.lang-switcher,.mobile-lang-switcher), .story-languages {
+  flex-wrap:wrap; gap:.15rem; justify-content:center;
+  font:400 .875rem/1.4 var(--sans); letter-spacing:.04em;
+}
+#nav .sep {display:none}
+#nav :is(.lang-switcher,.mobile-lang-switcher) a, .story-languages a {
+  display:inline-flex; align-items:center; justify-content:center;
+  min-width:44px; min-height:44px; padding:.25em; color:var(--ink);
+}
+#nav .nav-links a {opacity:1; padding-block:.7rem; color:var(--ink)}
+#nav .nav-cta {font-size:inherit; letter-spacing:inherit; padding:.75rem 1rem}
+/* Allow all six labels, four language targets and Contact to fit before expanding. */
+@container (min-width: 71rem) {
+  #nav .mobile-nav {display:none}
+  #nav .nav-links {display:flex; flex-wrap:wrap; gap:.25rem clamp(1rem,1.4cqi,1.15rem); margin-inline:auto}
+  #nav .lang-switcher {display:flex}
+  #nav .nav-cta {display:inline-block}
+}
+#nav :is(a,summary):focus-visible,.article-page a:focus-visible,.journal-article a:focus-visible {
+  outline:3px solid currentColor; outline-offset:3px;
+}
+
+/* Index. Only the editorial introduction is italic. */
+.journal-hero,.article-page,.journal-article,.footer {overflow-wrap:anywhere}
+.journal-hero {max-width:49rem; padding:clamp(2rem,5vw,4rem) 5vw 0}
+.journal-hero .chapter {font-size:1.125rem; line-height:1.45; margin-bottom:.75rem; color:#72461f}
+.journal-hero .lede {font-size:1.25rem; line-height:1.45; color:#453c33}
+.journal-hero .hairline {height:1.5rem; margin-top:1.5rem}
+.journal-hero h1,.article-page h1,.journal-article .article-title,.article-pager strong {
+  font:400 clamp(2.15rem,1.65rem + 2.45vw,4rem)/1.1 var(--serif);
+  letter-spacing:.005em; text-wrap:balance; hyphens:manual;
+}
+.journal-feed {padding-bottom:2rem}
+#review-content .journal-feed > .journal-article {
+  width:90%; max-width:43rem; padding:clamp(1.35rem,3vw,2.1rem) 0;
+  scroll-margin-block-start:1rem;
+}
+.journal-article + .journal-article {border-color:var(--line)}
+.journal-article .article-title {
+  text-align:left; font-size:clamp(1.75rem,1.5rem + 1vw,2.45rem); margin:.4rem 0 .65rem;
+}
+.article-title a,.article-visit a,.article-source a,.article-nav a,.article-related a,.footer-links a {
+  text-decoration:underline; text-decoration-color:#8c5e33; text-underline-offset:.18em;
+  text-decoration-thickness:1px; border:0;
+}
+.article-title a:hover,.article-page a:hover {color:#72461f; text-decoration-thickness:2px}
+.journal-article .article-source {margin:.6rem 0 0; font-size:.9375rem; color:#624020}
+.footer p,.footer-links {font-size:.875rem; line-height:1.6; letter-spacing:.04em; font-weight:400}
+.footer-links a {font-size:.9375rem; color:var(--cream); text-decoration-color:currentColor}
+
+/* Reading pages. Navigation and related stories reflow as the root text grows. */
+.article-page {width:min(90%,43rem); padding:1rem 0 3rem}
+.story-tools,.article-nav,.story-languages {display:flex; align-items:center; flex-wrap:wrap; min-width:0}
+.story-tools {
+  justify-content:space-between; gap:.35rem 1rem; padding-bottom:.8rem;
+  border-bottom:1px solid var(--line); margin-bottom:clamp(1.6rem,4vw,3rem);
+}
+.article-nav {justify-content:flex-start; gap:.1rem clamp(.85rem,4vw,1.25rem); font:400 .9375rem/1.5 var(--sans); text-transform:none; letter-spacing:normal; margin:0}
+.article-nav a,.article-related a,.article-visit a {padding-block:.6rem; min-height:44px; display:flex; align-items:center}
+.story-languages a[aria-current] {background:#e2d5bf; text-decoration:underline; text-underline-offset:.25em}
+.article-page h1 {margin:.7rem 0 1rem}
+.article-page .article-date,.journal-article .article-date,.article-pager small,.article-related p {
+  margin:0; text-align:left; color:#72461f; letter-spacing:.045em;
+  text-transform:none; font:500 .875rem/1.5 var(--sans);
+}
+.journal-article .article-lede,.article-page .article-lede,.article-page .article-body p {
+  color:#38312b; font:400 clamp(1.0625rem,1rem + .2vw,1.125rem)/1.65 var(--sans);
+  text-align:left; max-width:none; margin:0; letter-spacing:normal;
+}
+.article-page .article-lede,.article-image,.article-labels {margin-bottom:1.6rem}
+.article-page .article-body {padding-top:1.6rem}
+.article-page .article-body p {margin-bottom:1.35em}
+.article-page :is(.article-tags,.article-sign,.article-inline-image small,.article-image figcaption) {
+  font:400 .875rem/1.55 var(--sans); letter-spacing:normal; text-transform:none; color:#56483a;
+}
+.article-page .article-source a {color:#72461f}
+.article-tags,.article-pager,.article-related {margin-top:2rem; padding-top:1.25rem}
+.article-pager {grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr)); gap:.8rem}
+.article-pager strong {font-size:1.5rem; color:var(--ink)}
+.article-related {gap:.3rem}
+.article-related a {font:400 1rem/1.5 var(--sans); text-transform:none; letter-spacing:normal; color:var(--ink)}
+.article-page :is(nav a,.article-tags span) {min-width:0; max-width:100%}
+
+/* visitor-typography */
+#age-entry .entry-wrap {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+  /* The fading edge appears only while more choices are available below. */
+  background:
+    linear-gradient(to top,#f2ebdd 40%,transparent) 50% 100% / 100% 2rem no-repeat local,
+    linear-gradient(to top,rgba(64,46,22,.15),transparent) 50% 100% / 100% .8rem no-repeat scroll;
+}
+#age-entry .entry-title { text-wrap: balance; }
+#age-entry .estate-name {
+  font-size: .8125rem;
+  letter-spacing: .12em;
+}
+#age-entry .locales { gap: .25rem min(1rem, 3vw); }
+#age-entry .locales :is(a, span) { font-size: .875rem; }
+#age-entry .choices > * {
+  min-width: 0;
+  max-width: 100%;
+  padding-inline: min(1.3rem, 5vw);
+  white-space: normal;
+  text-wrap: balance;
+}
+
+/* Short screens keep the two choices at the same scroll position. */
+@media (max-height: 700px), (max-height: 42rem) {
+  #age-entry .entry-wrap { padding-block: .25rem .75rem; scrollbar-width: auto; }
+  #age-entry .entry-wrap img { width: 36px; height: 36px; margin: .4rem auto; }
+  #age-entry .entry-title { font-size: 1.75rem; margin: .5rem 0; }
+  #age-entry .entry-note { line-height: 1.4; margin-bottom: .6rem; }
+  #age-entry .choices { gap: .5rem; margin: .5rem auto; }
+  #age-entry .choices > * { padding: .5rem .7rem; }
+  #age-entry .info-links { padding-top: .5rem; }
+}
+@media (max-height: 36rem), (max-height: 576px) {
+  #age-entry .entry-wrap img { display: none; }
+  #age-entry .estate-name { margin-top: .35rem; letter-spacing: .08em; }
+  #age-entry .entry-wrap { padding-inline: max(1rem,env(safe-area-inset-left)) max(1rem,env(safe-area-inset-right)); }
+}
+@media (max-height: 26rem) {
+  #age-entry .estate-name { display: none; }
+}
+
+/* Let automatic heading focus stay quiet while preserving keyboard feedback. */
+#review-content h1[tabindex="-1"][data-auto-heading]:focus { outline: none; }
+#review-content h1[tabindex="-1"]:not([data-auto-heading]):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: .15em;
+}
+#enquiry, #enquiry-trade { scroll-margin-block-start: 7rem; }
+
+#age-entry .neutral-link{display:inline-flex;align-items:center;min-height:44px;font-size:.94rem;color:inherit;text-underline-offset:.2em}</style></head>
 <body data-check><div id="age-entry" role="dialog" aria-modal="true" tabindex="-1" aria-labelledby="age-title" aria-describedby="age-note"><div class="entry-wrap">
  <div class="locales"><a lang="fr" hreflang="fr" href="/journal/il-pleut-de-nouveau-2026-08-18/">FR</a><a lang="nl" hreflang="nl" href="/nl/journal/het-regent-weer-2026-08-18/">NL</a><span aria-current="page">EN</span><a lang="de" hreflang="de" href="/de/journal/es-regnet-wieder-2026-08-18/">DE</a></div>
  <img src="/src/assets/logo-crest.png" alt="" width="68" height="68">
@@ -389,16 +549,17 @@ body.nav-cream #nav.scrolled {background-color:rgba(242,235,221,.96)}
  <p class="entry-note" id="age-note">This page contains advertising for alcoholic drinks and is unsuitable for anyone under 18.</p>
  <div class="choices"><button type="button" id="age-enter" hidden>I’m 18 or over</button>
  <a href="/en/legal/">No or I prefer not to say</a></div>
- <noscript><p>Enable JavaScript to enter.</p></noscript>
+ <a class="neutral-link" href="/en/legal/#enquiry-title">Contact without entering</a><noscript><p>Enable JavaScript to enter.</p></noscript>
  <div class="info-links"><a href="/en/legal/">Legal notice</a><a href="/en/privacy/">Privacy policy</a></div></div><div class="safety" lang="en">Alcohol abuse harms your health</div></div><div id="review-content" inert>
   <!-- generated-journal-article -->
   <main class="article-page">
-    <nav class="article-nav" aria-label="Journal navigation">
-      <a href="../">Back to the journal</a>
+    <div class="story-tools"><nav class="article-nav" aria-label="Journal navigation">
+      <a href="../#note-2026-08-18">Back to the journal</a>
       <a href="../../">Home</a>
-    </nav>
-    <article>
-      <p class="article-date">— 18 August 2026 —</p>
+      <a href="/en/#points-de-vente">Where to buy</a>
+    </nav><nav class="story-languages" aria-label="Article language"><a href="/journal/il-pleut-de-nouveau-2026-08-18/" lang="fr" hreflang="fr" aria-label="Français">FR</a><a href="/nl/journal/het-regent-weer-2026-08-18/" lang="nl" hreflang="nl" aria-label="Nederlands">NL</a><a href="/en/journal/its-raining-again-2026-08-18/" lang="en" hreflang="en" aria-label="English" aria-current="page">EN</a><a href="/de/journal/es-regnet-wieder-2026-08-18/" lang="de" hreflang="de" aria-label="Deutsch">DE</a></nav></div>
+    <article id="article">
+      <p class="article-date"><time datetime="2026-08-18">— 18 August 2026 —</time></p>
       <h1>It’s Raining Again</h1>
       <p class="article-lede">It is raining again in Durbuy.</p>
 
@@ -476,7 +637,7 @@ body.nav-cream #nav.scrolled {background-color:rgba(242,235,221,.96)}
       first.focus();
     }
   });
-  function reveal() {
+  function reveal(keyboard = false) {
     preserveFragment();
     panel.hidden = true;
     content.inert = false;
@@ -488,6 +649,11 @@ body.nav-cream #nav.scrolled {background-color:rgba(242,235,221,.96)}
       content.querySelector('h1') || content.querySelector('main');
     if (target) {
       if (!target.matches('a,button,input,textarea,select,[tabindex]')) target.tabIndex = -1;
+      // A pointer arrival should not frame the whole display heading.
+      if (!fragment && target.matches('h1')) {
+        target.toggleAttribute('data-auto-heading', !keyboard);
+        target.addEventListener('blur', () => target.removeAttribute('data-auto-heading'), {once:true});
+      }
       target.focus({preventScroll:true});
     }
     if (!close && fragment) fragment.scrollIntoView({behavior:'instant'});
@@ -498,7 +664,7 @@ body.nav-cream #nav.scrolled {background-color:rgba(242,235,221,.96)}
     if (!event.isTrusted || panel.hidden) return;
     try { window.sessionStorage.setItem(ageKey, 'yes'); }
     catch { /* The visitor can still enter this document. */ }
-    reveal();
+    reveal(event.detail === 0);
   });
   enter.hidden = false;
   function checkEntry() {

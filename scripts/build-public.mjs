@@ -119,7 +119,7 @@ function build() {
   const out = join(scratch, 'out');
   try {
     // Rebuild without pre-existing localized pages, stale feeds or old redirects.
-    const inputs = ["generate.py", "share.py", "visitor.py", "promotion.json", "arrival.json", "terms.json", "notices.json", "alcohol.json", "entry.js", "price-copy.json", "review.css"];
+    const inputs = ["generate.py", "share.py", "visitor.py", "promotion.json", "arrival.json", "terms.json", "notices.json", "alcohol.json", "entry.js", "price-copy.json", "review.css", "ux_home.css", "ux_home.py", "ux_journal.css", "ux_journal.py", "ux_shops.css", "ux_shops.py", "ux_type.css", "ux_type.py", "enquiry-language.js", "journal-menu.js", "ux_visit.css", "ux_visit.py"];
     for (const name of [source, ...generators, 'data/beers.json', 'llms.txt', 'robots.txt',
       ...inputs.map(name => 'scripts/visitor/' + name)]) copyFile(root, work, name);
     for (const name of ['index.html', 'journal/index.html', 'fiche-officielle/index.html', ...visitPages]) {

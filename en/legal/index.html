@@ -139,11 +139,51 @@ body.nav-cream #nav.scrolled {background-color:rgba(242,235,221,.96)}
 #review-content .journal-feed {max-width:none;padding-inline:0}
 #review-content .journal-feed > .journal-article {box-sizing:border-box;max-width:38rem;margin-inline:auto;padding-inline:var(--gutter)}
 #review-content .journal-feed > .safety {margin-block-start:2rem}
+
+/* visitor-typography */
+/* EstateText maps to the same Inter file on both pages. */
+#orderRequestPanel :is(.form-row, .form-row-split, .form-actions, .contact-form) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#orderRequestPanel .form-row-split {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+}
+#orderRequestPanel .form-row :is(input, select, textarea),
+#orderRequestPanel .form-row label,
+#orderRequestPanel .form-submit {
+  font: 400 1rem/1.5 EstateText, system-ui, sans-serif;
+  letter-spacing: normal;
+  text-transform: none;
+  min-width: 0;
+  max-width: 100%;
+}
+#orderRequestPanel .form-row :is(input, select, textarea) {
+  min-height: 44px;
+  width: 100%;
+}
+#orderRequestPanel .form-row textarea { min-height: 7rem; }
+#orderRequestPanel .form-row label,
+#orderRequestPanel .form-submit {
+  font-weight: 500;
+  line-height: 1.45;
+}
+#orderRequestPanel .form-submit {
+  min-height: 44px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  padding-inline: min(1.3rem, 4vw);
+}
+#orderRequestPanel .form-hint,
+#orderRequestPanel .form-status {
+  font: 400 .875rem/1.5 EstateText, system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
 </style></head>
  <body class="information"><div class="info-shell"><header class="info-top">
  <a class="estate-name" href="/en/"><img src="/src/assets/logo-crest.png" width="48" height="48" alt="">Brasserie du Château de Durbuy</a>
  <div class="locales"><a lang="fr" hreflang="fr" href="/mentions-legales/">FR</a><a lang="nl" hreflang="nl" href="/nl/wettelijke-informatie/">NL</a><span aria-current="page">EN</span><a lang="de" hreflang="de" href="/de/impressum/">DE</a></div></header>
- <main><h1>Legal notice</h1><section><h2>Website operator</h2><p>La Brasserie du Château de Durbuy, a Belgian private limited company (SRL), operates brasseriechateaudurbuy.be.</p><p>Registered office and business address · Rue du Comte Théodule d’Ursel 2, 6940 Durbuy, Belgium.</p><p>Enterprise number (BCE) 0553.910.976</p><p>Register of legal entities · RPM Tribunal de l’entreprise de Liège, division Marche-en-Famenne</p><p>VAT BE 0553.910.976</p><p>Food safety · Federal Agency for the Safety of the Food Chain (AFSCA) · pointdecontact@favv-afsca.be</p></section><section><h2>Questions and complaints</h2><p>For prices, availability, other questions or complaints, email <a class="inline-contact" href="mailto:info@brasseriechateaudurbuy.be">info@brasseriechateaudurbuy.be</a>.</p><p>You can also write to La Brasserie du Château de Durbuy SRL, Rue du Comte Théodule d’Ursel 2, 6940 Durbuy, Belgium. You do not need to confirm your age to contact us by email or post.</p><div id="orderRequestPanel" hidden><h3 id="enquiry-title">Contact form</h3><form class="contact-form" id="orderRequestForm" aria-labelledby="enquiry-title" method="post">
+ <main><h1>Legal notice</h1><section><h2>Website operator</h2><p>La Brasserie du Château de Durbuy, a Belgian private limited company (SRL), operates brasseriechateaudurbuy.be.</p><p>Registered office and business address · Rue du Comte Théodule d’Ursel 2, 6940 Durbuy, Belgium.</p><p>Enterprise number (BCE) 0553.910.976</p><p>Register of legal entities · RPM Tribunal de l’entreprise de Liège, division Marche-en-Famenne</p><p>VAT BE 0553.910.976</p><p>Food safety · Federal Agency for the Safety of the Food Chain (AFSCA) · pointdecontact@favv-afsca.be</p></section><section><h2>Questions and complaints</h2><p>For prices, availability, other questions or complaints, email <a class="inline-contact" href="mailto:info@brasseriechateaudurbuy.be">info@brasseriechateaudurbuy.be</a>.</p><p>You can also write to La Brasserie du Château de Durbuy SRL, Rue du Comte Théodule d’Ursel 2, 6940 Durbuy, Belgium. You do not need to confirm your age to contact us by email or post.</p><div id="orderRequestPanel" hidden><h3 id="enquiry-title"><span id="enquiry-trade"></span>Contact form</h3><form class="contact-form" id="orderRequestForm" aria-labelledby="enquiry-title" method="post">
                 <div class="form-honeypot" aria-hidden="true">
                   <label for="orderWebsite">Site web</label>
                   <input id="orderWebsite" name="website" tabindex="-1" autocomplete="off">
@@ -277,6 +317,7 @@ body.nav-cream #nav.scrolled {background-color:rgba(242,235,221,.96)}
           if (!orderPanel.hidden) {
             field.focus({ preventScroll: true });
             field.scrollIntoView({ block: 'center', behavior: 'instant' });
+            updateNav();
           }
         }
         function clearFieldError() {
@@ -377,4 +418,62 @@ body.nav-cream #nav.scrolled {background-color:rgba(242,235,221,.96)}
 
 
       orderPanel.hidden = false;
+// Carry only the public enquiry category across language changes.
+{
+  const trigger = document.querySelector('[data-open-order]');
+  const standard = trigger ? '#enquiry' : '#enquiry-title';
+  const trade = '#enquiry-trade';
+  const links = Array.from(document.querySelectorAll(
+    trigger ? '#review-content a[data-lang]' : '.info-shell .locales a[hreflang]'
+  ));
+  const isEnquiry = () => location.hash === standard || location.hash === trade;
+  const hasDraft = () => Array.from(orderForm.querySelectorAll('input:not([type=hidden]), textarea'))
+    .some(field => field.value.trim());
+  function syncLinks() {
+    if (!trigger || isEnquiry()) {
+      for (const link of links) link.hash = isEnquiry() ? location.hash : '';
+    }
+  }
+  function markEnquiry() {
+    const next = orderType.value === 'Professionnel' ? trade : standard;
+    if (location.hash !== next) history.replaceState(history.state, '', next);
+    syncLinks();
+  }
+  function restoreEnquiry() {
+    if (!isEnquiry() || document.body.hasAttribute('data-check')) return;
+    if (!hasDraft()) {
+      orderType.value = location.hash === trade ? 'Professionnel' : 'Particulier';
+      updateOrderVat();
+    }
+    if (trigger && orderPanel.hidden) setOrderOpen(true);
+    syncLinks();
+  }
+  for (const link of links) {
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !hasDraft()) return;
+      if (!window.confirm("Changing language will clear the details you’ve entered. Continue?")) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+      }
+    }, true);
+  }
+  orderType.addEventListener('change', markEnquiry);
+  orderForm.addEventListener('input', () => { if (!isEnquiry()) markEnquiry(); });
+  orderForm.addEventListener('reset', () => queueMicrotask(() => { if (isEnquiry()) markEnquiry(); }));
+  if (trigger) {
+    orderPanel.addEventListener('enquiry-toggled', () => {
+      if (!orderPanel.hidden) markEnquiry();
+      else if (isEnquiry()) {
+        history.replaceState(history.state, '', '#points-de-vente');
+        document.dispatchEvent(new Event('review-nav'));
+      }
+    });
+    document.addEventListener('review-entered', restoreEnquiry);
+    document.addEventListener('review-nav', syncLinks);
+  } else {
+    restoreEnquiry();
+  }
+  window.addEventListener('hashchange', () => { restoreEnquiry(); syncLinks(); });
+}
+
     })();</script></body></html>

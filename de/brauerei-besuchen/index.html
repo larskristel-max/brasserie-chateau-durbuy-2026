@@ -141,6 +141,202 @@ body.nav-cream #nav.scrolled {background-color:rgba(242,235,221,.96)}
 #review-content .journal-feed {max-width:none;padding-inline:0}
 #review-content .journal-feed > .journal-article {box-sizing:border-box;max-width:38rem;margin-inline:auto;padding-inline:var(--gutter)}
 #review-content .journal-feed > .safety {margin-block-start:2rem}
+
+/* The visit summary keeps the cream paper and one ink action. */
+#visite .visite-copy {
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+  max-width: 44rem;
+  padding: clamp(2.5rem,5vw,5rem) clamp(1.25rem,5vw,4.5rem);
+  gap: 1.05rem;
+  color: var(--ink);
+  font: 400 1rem/1.55 var(--sans);
+  overflow-wrap: anywhere;
+}
+#visite .visite-copy :is(p,h2) { margin: 0; }
+#visite .visite-copy .kicker {
+  font-size: .875rem;
+  font-weight: 500;
+  letter-spacing: .09em;
+  line-height: 1.45;
+}
+#visite .visite-copy h2 {
+  font-size: clamp(2.25rem,4vw,3.5rem);
+  line-height: 1.08;
+  text-wrap: balance;
+  hyphens: auto;
+}
+#visite .tour-price {
+  border-block: 1px solid var(--line);
+  padding-block: .95rem;
+  display: grid;
+  gap: .45rem;
+  grid-template-columns: minmax(0,1fr);
+}
+#visite .tour-price p:first-child { font: 500 clamp(1.6rem,2.4vw,2rem)/1.13 var(--serif); }
+#visite .tour-price p:last-child { color: var(--copper-ink); font-weight: 500; }
+#visite .visit-plan {
+  display: inline-flex;
+  align-items: center;
+  gap: .8rem;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 44px;
+  padding: .8rem 1.2rem;
+  background: var(--char);
+  color: var(--cream);
+  font: 500 1rem/1.45 var(--sans);
+  letter-spacing: normal;
+  text-transform: none;
+  text-decoration: none;
+  white-space: normal;
+}
+#visite .visit-plan:hover { text-decoration: underline; }
+#visite .visit-plan:focus-visible { outline: 3px solid var(--char); outline-offset: 4px; }
+#visite .tour-access { color: var(--ink-soft); }
+@media (max-width: 880px) {
+  #visite { grid-template-columns: minmax(0,1fr); grid-template-rows: auto auto; }
+  #visite .visite-copy { grid-row: 1; justify-self: center; }
+  #visite .visite-image { min-height: 0; height: auto; aspect-ratio: 5/4; }
+  #visite .visite-image picture { display: block; height: 100%; }
+}
+
+/* Follow the enquiry with a short explanation and arrival details. */
+.hero-copy .terms span { font-size: 1rem; min-width: 0; }
+.hero-copy .terms span:first-child {
+  flex-basis: 100%;
+  color: var(--accent);
+  font: 500 clamp(1.6rem,2.4vw,2rem)/1.15 var(--serif);
+  margin-bottom: .4rem;
+}
+.hero-copy .terms span:first-child::after { content: none; }
+.tour-request { align-items: start; }
+.tour-request > section { min-width: 0; overflow-wrap: anywhere; }
+.tour-request #request { line-height: 1.48; }
+#request :is(h2,p) { margin-block: 0 .65rem; }
+#request .tour-quote, #request-access { font-weight: 500; }
+#request .collection {
+  margin-block: .55rem;
+  padding-top: .65rem;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+#request .collection a, #request .mail, #request .fallback { font-size: 1rem; }
+#request .mail { padding: .7rem 1.15rem; }
+#request .fallback { margin: .65rem 0 0; }
+#request .fallback span { overflow-wrap: anywhere; }
+#request .mail-template { margin-top: .5rem; font-size: 1rem; }
+#request .mail-template summary {
+  min-height: 44px;
+  padding-block: .65rem;
+  cursor: pointer;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: .23em;
+}
+#request .mail-template summary:hover { text-decoration-thickness: 2px; }
+#request .mail-template span { user-select: all; }
+#request .mail-template label { display: block; font-weight: 500; }
+#request .mail-template textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin-top: .4rem;
+  padding: .65rem;
+  font: inherit;
+  color: var(--ink);
+  background: var(--cream);
+  border: 1px solid #806f5e;
+  overflow-wrap: anywhere;
+  resize: vertical;
+  user-select: text;
+}
+@media (min-width: 55rem) {
+  .tour-request {
+    grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+    grid-template-rows: auto 1fr;
+  }
+  .tour-request #request { grid-column: 1; grid-row: 1 / 3; }
+  .tour-request #arrival { grid-column: 2; grid-row: 2; }
+}
+@media (max-width: 54.999rem) {
+  .tour-request { grid-template-columns: minmax(0,1fr); }
+}
+#request .collection .info-links {display:flex;flex-flow:row wrap;gap:0 1.15rem}
+#request .collection .info-links a {min-height:44px;display:inline-flex;align-items:center}
+
+/* visitor-typography */
+#age-entry .entry-wrap {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+  /* The fading edge appears only while more choices are available below. */
+  background:
+    linear-gradient(to top,#f2ebdd 40%,transparent) 50% 100% / 100% 2rem no-repeat local,
+    linear-gradient(to top,rgba(64,46,22,.15),transparent) 50% 100% / 100% .8rem no-repeat scroll;
+}
+#age-entry .entry-title { text-wrap: balance; }
+#age-entry .estate-name {
+  font-size: .8125rem;
+  letter-spacing: .12em;
+}
+#age-entry .locales { gap: .25rem min(1rem, 3vw); }
+#age-entry .locales :is(a, span) { font-size: .875rem; }
+#age-entry .choices > * {
+  min-width: 0;
+  max-width: 100%;
+  padding-inline: min(1.3rem, 5vw);
+  white-space: normal;
+  text-wrap: balance;
+}
+
+/* Short screens keep the two choices at the same scroll position. */
+@media (max-height: 700px), (max-height: 42rem) {
+  #age-entry .entry-wrap { padding-block: .25rem .75rem; scrollbar-width: auto; }
+  #age-entry .entry-wrap img { width: 36px; height: 36px; margin: .4rem auto; }
+  #age-entry .entry-title { font-size: 1.75rem; margin: .5rem 0; }
+  #age-entry .entry-note { line-height: 1.4; margin-bottom: .6rem; }
+  #age-entry .choices { gap: .5rem; margin: .5rem auto; }
+  #age-entry .choices > * { padding: .5rem .7rem; }
+  #age-entry .info-links { padding-top: .5rem; }
+}
+@media (max-height: 36rem), (max-height: 576px) {
+  #age-entry .entry-wrap img { display: none; }
+  #age-entry .estate-name { margin-top: .35rem; letter-spacing: .08em; }
+  #age-entry .entry-wrap { padding-inline: max(1rem,env(safe-area-inset-left)) max(1rem,env(safe-area-inset-right)); }
+}
+@media (max-height: 26rem) {
+  #age-entry .estate-name { display: none; }
+}
+
+/* Let automatic heading focus stay quiet while preserving keyboard feedback. */
+#review-content h1[tabindex="-1"][data-auto-heading]:focus { outline: none; }
+#review-content h1[tabindex="-1"]:not([data-auto-heading]):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: .15em;
+}
+#enquiry, #enquiry-trade { scroll-margin-block-start: 7rem; }
+.frame.bar .brand, .frame.bar nav, .frame.bar .brand span { min-width: 0; max-width: 100%; }
+.frame.bar .brand span { overflow-wrap: anywhere; text-wrap: balance; }
+.frame.bar .languages { font-size: .875rem; }
+.frame.sections .pair > section:not(#request) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.frame.sections .pair > section:not(#request) h2 { hyphens: auto; }
+.frame.sections .pair > section:not(#request) strong { font-weight: 500; }
+
+#age-entry .neutral-link{display:inline-flex;align-items:center;min-height:44px;font-size:.94rem;color:inherit;text-underline-offset:.2em}
+#review-content > .safety{background:#ded3bf;color:#514433;border-block:1px solid #baab94;text-wrap:balance}
+.shop-links{display:flex;align-items:center;flex-wrap:wrap;column-gap:1.25rem;margin-top:.25rem}
+.shop-links a.inline-link,.seo-faq a.faq-route{display:inline-flex;align-items:center;gap:.28em;color:#6b3b19;font:450 1rem/1.45 EstateText,sans-serif;min-height:44px;text-decoration:underline;text-underline-offset:.22em;letter-spacing:normal;text-transform:none;overflow-wrap:anywhere;max-width:100%}
+.shop-links a.inline-link:hover,.seo-faq a.faq-route:hover{color:#211709}
+.shop-links a.inline-link:focus-visible,.seo-faq a.faq-route:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.shop-area{display:block;color:#705339;margin-top:.38rem;font:400 .9rem/1.5 EstateText,sans-serif;letter-spacing:.015em;text-transform:none}
+.sales-point :is(h3,address),.sales-point,.points-vente-inner>*{min-width:0;overflow-wrap:anywhere}
+.seo-faq .faq-route{margin-bottom:.65rem}
+@media(max-width:58rem){.sales-points .sales-point{grid-template-columns:1fr;gap:.45rem}.sales-point .shop-area{display:inline;margin-left:.65em}}
 </style></head>
 <body data-check><div id="age-entry" role="dialog" aria-modal="true" tabindex="-1" aria-labelledby="age-title" aria-describedby="age-note"><div class="entry-wrap">
  <div class="locales"><a lang="fr" hreflang="fr" href="/visiter-la-brasserie/">FR</a><a lang="nl" hreflang="nl" href="/nl/brouwerij-bezoeken/">NL</a><a lang="en" hreflang="en" href="/en/visit-the-brewery/">EN</a><span aria-current="page">DE</span></div>
@@ -150,7 +346,7 @@ body.nav-cream #nav.scrolled {background-color:rgba(242,235,221,.96)}
  <p class="entry-note" id="age-note">Diese Seite enthält Werbung für alkoholische Getränke und ist für Personen unter 18 Jahren nicht geeignet.</p>
  <div class="choices"><button type="button" id="age-enter" hidden>Ich bin mindestens 18 Jahre alt</button>
  <a href="/de/impressum/">Nein oder keine Angabe</a></div>
- <noscript><p>Aktivieren Sie JavaScript, um fortzufahren.</p></noscript>
+ <a class="neutral-link" href="/de/impressum/#enquiry-title">Kontakt ohne Altersbestätigung</a><noscript><p>Aktivieren Sie JavaScript, um fortzufahren.</p></noscript>
  <div class="info-links"><a href="/de/impressum/">Impressum</a><a href="/de/datenschutz/">Datenschutzerklärung</a></div></div><div class="safety" lang="de">Alkoholmissbrauch schadet der Gesundheit</div></div><div id="review-content" inert>
   <a class="skip" href="#content">Zum Inhalt</a>
   <header class="frame bar">
@@ -172,10 +368,12 @@ body.nav-cream #nav.scrolled {background-color:rgba(242,235,221,.96)}
             <ol class="crumbs"><li><a href="/de/">Startseite</a></li><li aria-current="page">Brauerei besuchen</li></ol>
           </nav>
           <h1>Die Brauerei in Durbuy besuchen</h1>
-          <p>Mitten in Durbuy öffnet das private Schlossgelände nur selten seine Tore. Mit bestätigtem Termin sind Sie allein oder in der Gruppe zu einer Brauereiführung mit Verkostung willkommen.</p>
+          <p>Mitten in Durbuy öffnet das private Schlossgelände nur selten seine Tore. Führungen durch die Brauerei finden nach Vereinbarung statt.</p>
+          <p>Nach der Bestätigung sind der Guide und der Termin ausschließlich für Sie reserviert, auch wenn Sie allein kommen.</p>
           <p class="terms"><span>Mindestens 250 € pro Besuch</span> <span>1,5 bis 2 Stunden</span> <span>25 € pro Person ab 2 Jahren inkl. MwSt.</span></p>
+          <p>Auf Französisch, Niederländisch oder Englisch, je nach Verfügbarkeit der Guides.</p>
           <div class="actions">
-            <a class="hero-action" href="#request">Besuch anfragen</a>
+            <a class="hero-action" href="#request">Termin anfragen</a>
             <a class="visit-jump" href="#small-group">Wo gibt es unser Bier?</a>
           </div>
         </div>
@@ -185,13 +383,14 @@ body.nav-cream #nav.scrolled {background-color:rgba(242,235,221,.96)}
         </picture>
       </div>
     </div>
-    <div class="safety" lang="de">Alkoholmissbrauch schadet der Gesundheit</div><div class="frame sections">
+    <div class="frame sections">
       <div class="pair">
         <section id="included">
           <h2>Führung und Verkostung</h2>
           <p>Auch heute brauen wir innerhalb dieser Mauern Bier. Ihr Guide führt Sie durch unsere Brauerei auf dem privaten Schlossgelände. Sie sehen die Braukessel und erfahren, wie ein Brautag abläuft. Die anschließende Verkostung ist im Preis enthalten. Welche Biere Sie probieren, hängt vom jeweiligen Vorrat ab.</p>
           <p>Wir schenken Alkohol nur an Gäste ab 18 Jahren aus. Fragen Sie uns bitte vorab nach Allergenen oder danach, welche alkoholfreien Getränke wir anbieten können.</p>
           <p>Speisen, Geschenke und der Eintritt ins Schloss selbst sind nicht enthalten.</p>
+        <p>Das Schloss ist privat und kann nicht besichtigt werden.</p>
         </section>
         <section id="facilities" tabindex="-1">
           <h2>Praktische Hinweise</h2>
@@ -199,17 +398,37 @@ body.nav-cream #nav.scrolled {background-color:rgba(242,235,221,.96)}
           <p>Mit dem Kinderwagen ist der Weg schwierig. Wenn Sie mit einem Baby kommen, empfehlen wir eine Babytrage. Die Führung richtet sich vor allem an Erwachsene. Bitte klären Sie vor der Buchung mit uns, ob sie für Ihre Kinder geeignet ist. Kinder dürfen nach vorheriger Absprache mitkommen und müssen während des Besuchs begleitet und beaufsichtigt werden.</p>
         </section>
       </div>
-      <div class="pair">
+      <div class="pair tour-request">
         <section id="request" tabindex="-1">
           <h2>Ihre Besuchsanfrage</h2>
-          <p>Sie zahlen 25 € pro Person ab 2 Jahren und mindestens 250 € pro Führung, jeweils inklusive Mehrwertsteuer. Sie können auch allein kommen. Kinder unter 2 Jahren nehmen kostenlos teil. Wer keinen Alkohol trinkt, zahlt den gleichen Preis.</p>
-          <p>Für Gruppen von 1 bis 10 zahlenden Gästen beträgt der Gesamtpreis 250 €. Bei 12 zahlenden Gästen sind es 300 €. Für die Führung fallen keine weiteren Kosten an.</p>
           <p>Schreiben Sie an info@brasseriechateaudurbuy.be und nennen Sie uns Ihren Wunschtermin, die Gruppengröße und die gewünschte Sprache. Eine Anfrage allein reserviert noch keinen Termin.</p>
-          <p>Für eine Führung prüfen wir zuerst, ob der Termin und ein Guide verfügbar sind. Dann erhalten Sie unser Angebot mit Datum, Uhrzeit, Sprache, Teilnehmerzahl, Gesamtpreis und diesen Bedingungen. Für eine reine Verkostung erhalten Sie ein gesondertes schriftliches Angebot. Wir halten den Termin in der Regel 14 Tage für Sie frei. Bei kurzfristigen Anfragen kann diese Frist abweichen. Im Angebot steht, bis zu welchem Tag und welcher Uhrzeit das Geld bei uns eingehen muss. Maßgeblich ist die Brüsseler Ortszeit.</p>
-          <p>Sie nehmen unser Angebot und die Bedingungen an, indem Sie vorab per Überweisung zahlen oder jemanden dazu ermächtigen, für Sie zu zahlen. Ihre Buchung ist verbindlich, sobald der vollständige Betrag fristgerecht auf unserem Konto eingegangen ist. Bitte warten Sie vor der Abfahrt auf unsere Bestätigung per E-Mail.</p>
+          <p class="tour-quote">Die Führung umfasst eine Verkostung. Mindestens 250 € pro Besuch · 25 € pro Person ab 2 Jahren inkl. MwSt. Unter 2 Jahren kostenlos.</p>
+          <p>Für 2 zahlende Gäste kostet die Führung zum Beispiel insgesamt 250 €, für 12 sind es 300 €.</p>
           <p><strong id="request-access">Die Brauerei ist nicht mit dem Rollstuhl zugänglich. Vor Ort gibt es keine Toiletten.</strong><br><a href="#facilities">Praktische Hinweise</a></p>
-          <div class="collection">La Brasserie du Château de Durbuy SRL verwendet die Kontaktdaten der organisierenden Person und die Angaben zum Besuch, um die Verfügbarkeit zu prüfen und Ihnen zu antworten. Bitte geben Sie die Gruppengröße ohne Namensliste oder medizinische Angaben an.<div class="info-links"><a href="/de/datenschutz/">Datenschutzerklärung</a><a href="/de/besuchsbedingungen/">Besuchsbedingungen</a></div></div><a class="mail" aria-describedby="request-access" href="mailto:info@brasseriechateaudurbuy.be?subject=Anfrage%20f%C3%BCr%20einen%20Besuch%20%E2%80%94%20Brasserie%20du%20Ch%C3%A2teau%20de%20Durbuy&amp;body=Guten%20Tag%2C%0D%0A%0D%0AWunschtermin%3A%0D%0AVoraussichtliche%20Personenzahl%3A%0D%0AGew%C3%BCnschte%20F%C3%BChrungssprache%20(Franz%C3%B6sisch%2C%20Niederl%C3%A4ndisch%2C%20Englisch)%3A%0D%0A%0D%0AMit%20freundlichen%20Gr%C3%BC%C3%9Fen%2C">Anfrage als E-Mail vorbereiten</a>
+          <div class="collection"><div class="info-links"><a href="/de/datenschutz/">Datenschutzerklärung</a><a href="/de/besuchsbedingungen/">Besuchsbedingungen</a></div></div><a class="mail" aria-describedby="request-access" href="mailto:info@brasseriechateaudurbuy.be?subject=Anfrage%20f%C3%BCr%20einen%20Besuch%20%E2%80%94%20Brasserie%20du%20Ch%C3%A2teau%20de%20Durbuy&amp;body=Guten%20Tag%2C%0D%0A%0D%0AName%20der%20organisierenden%20Person%3A%0D%0AWunschtermin%3A%0D%0AAlternativtermin%20%28optional%29%3A%0D%0AGesamtzahl%20der%20G%C3%A4ste%3A%0D%0ADavon%20zahlende%20G%C3%A4ste%20ab%202%20Jahren%3A%0D%0ADavon%20Kinder%20unter%202%20Jahren%20%28kostenlos%29%3A%0D%0AGew%C3%BCnschte%20F%C3%BChrungssprache%20%28Franz%C3%B6sisch%2C%20Niederl%C3%A4ndisch%20oder%20Englisch%29%3A%0D%0A%0D%0AMit%20freundlichen%20Gr%C3%BC%C3%9Fen">E-Mail entwerfen</a>
           <p class="fallback">Falls sich Ihr E-Mail-Programm nicht öffnet, kopieren Sie diese Adresse.<br><span>info@brasseriechateaudurbuy.be</span></p>
+          <details class="mail-template">
+            <summary>E-Mail-Vorlage zum Kopieren</summary>
+            <p>Betreff · <span>Anfrage für einen Besuch — Brasserie du Château de Durbuy</span></p>
+            <p id="template-hint">Bitte geben Sie nur die Anzahl der Gäste an, keine Namensliste oder medizinischen Angaben.</p>
+            <label for="template-body">Nachricht zum Kopieren</label>
+            <textarea id="template-body" readonly rows="11" aria-describedby="template-hint">Guten Tag,
+
+Name der organisierenden Person:
+Wunschtermin:
+Alternativtermin (optional):
+Gesamtzahl der Gäste:
+Davon zahlende Gäste ab 2 Jahren:
+Davon Kinder unter 2 Jahren (kostenlos):
+Gewünschte Führungssprache (Französisch, Niederländisch oder Englisch):
+
+Mit freundlichen Grüßen</textarea>
+          </details>
+        </section>
+        <section class="tour-details">
+          <h2>Nach Ihrer Anfrage</h2>
+          <p>Sind der Termin und ein Guide verfügbar, erhalten Sie per E-Mail ein Angebot mit dem Gesamtpreis und der genauen Zahlungsfrist (Brüsseler Zeit).</p>
+          <p>Ihre Buchung ist verbindlich, sobald der volle Betrag fristgerecht per Überweisung bei uns eingeht. Bitte warten Sie vor der Anreise auf unsere Bestätigung per E-Mail.</p>
         </section>
         <section id="arrival">
           <h2>Adresse und Ankunft</h2>
@@ -229,16 +448,17 @@ body.nav-cream #nav.scrolled {background-color:rgba(242,235,221,.96)}
         <section id="small-group" tabindex="-1">
           <h2>Wo gibt es unser Bier in Durbuy?</h2>
           <p>In der Altstadt von Durbuy können Sie unsere Biere auch ohne Brauereibesuch kaufen. Die Auswahl variiert je nach Geschäft. Erkundigen Sie sich vorab nach den Öffnungszeiten und den verfügbaren Bieren.</p>
-          <address><a class="inline-link" href="https://www.confitureriesaintamour.be/infos-en.html" hreflang="en" target="_blank" rel="noopener noreferrer">Confiturerie Saint-Amour</a><br>Rue Alphonse Eloy 7<br>6940 Durbuy</address>
-          <address><a class="inline-link" href="https://www.lepiceriededurbuy.be/" hreflang="fr" target="_blank" rel="noopener noreferrer">L’Épicerie de Durbuy</a><br>Rue du Comte Théodule d’Ursel 39<br>6940 Durbuy</address>
-          <address><a class="inline-link" href="https://lesvillasdedurbuy.be/la-librairie/?lang=fr" hreflang="fr" target="_blank" rel="noopener noreferrer">La Librairie</a><br>Rue du Comte Théodule d’Ursel 20<br>6940 Durbuy</address>
+          <address><strong>Confiturerie Saint-Amour</strong><br>Rue Alphonse Eloy 7<br>6940 Durbuy<span class="shop-links"><a class="inline-link directions" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rue+Alphonse+Eloy+7%2C+6940+Durbuy%2C+Belgium" aria-label="Anfahrt · Confiturerie Saint-Amour" target="_blank" rel="noopener noreferrer">Anfahrt <span aria-hidden="true">↗</span></a><a class="inline-link" aria-label="Website · Confiturerie Saint-Amour" href="https://www.confitureriesaintamour.be/infos-en.html" hreflang="en" target="_blank" rel="noopener noreferrer">Website <span aria-hidden="true">↗</span></a></span></address>
+          <address><strong>L’Épicerie de Durbuy</strong><br>Rue du Comte Théodule d’Ursel 39<br>6940 Durbuy<span class="shop-links"><a class="inline-link directions" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rue+du+Comte+Th%C3%A9odule+d%E2%80%99Ursel+39%2C+6940+Durbuy%2C+Belgium" aria-label="Anfahrt · L’Épicerie de Durbuy" target="_blank" rel="noopener noreferrer">Anfahrt <span aria-hidden="true">↗</span></a><a class="inline-link" aria-label="Website · L’Épicerie de Durbuy" href="https://www.lepiceriededurbuy.be/" hreflang="fr" target="_blank" rel="noopener noreferrer">Website <span aria-hidden="true">↗</span></a></span></address>
+          <address><strong>La Librairie</strong><br>Rue du Comte Théodule d’Ursel 20<br>6940 Durbuy<span class="shop-links"><a class="inline-link directions" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rue+du+Comte+Th%C3%A9odule+d%E2%80%99Ursel+20%2C+6940+Durbuy%2C+Belgium" aria-label="Anfahrt · La Librairie" target="_blank" rel="noopener noreferrer">Anfahrt <span aria-hidden="true">↗</span></a></span></address>
           <a href="/de/#points-de-vente">Alle Verkaufsstellen ansehen</a>
         </section>
       </div>
     </div>
   </main>
+  <div class="safety" lang="de">Alkoholmissbrauch schadet der Gesundheit</div>
   <footer><div class="frame bar"><a class="brand" href="/de/"><img src="/src/assets/logo-crest.png" width="40" height="40" alt=""><span>Brasserie du Château de Durbuy</span></a></div></footer>
-<div class="legal-end"><div class="entity">La Brasserie du Château de Durbuy SRL · 0553.910.976</div><div class="info-links"><a href="/de/impressum/">Impressum</a><a href="/de/datenschutz/">Datenschutzerklärung</a><a href="/de/besuchsbedingungen/">Besuchsbedingungen</a></div></div><div class="safety" lang="de">Alkoholmissbrauch schadet der Gesundheit</div></div><script>(() => {
+<div class="legal-end"><div class="entity">La Brasserie du Château de Durbuy SRL · 0553.910.976</div><div class="info-links"><a href="/de/impressum/">Impressum</a><a href="/de/datenschutz/">Datenschutzerklärung</a><a href="/de/besuchsbedingungen/">Besuchsbedingungen</a></div></div></div><script>(() => {
   const panel = document.getElementById('age-entry');
   const content = document.getElementById('review-content');
   const enter = document.getElementById('age-enter');
@@ -290,7 +510,7 @@ body.nav-cream #nav.scrolled {background-color:rgba(242,235,221,.96)}
       first.focus();
     }
   });
-  function reveal() {
+  function reveal(keyboard = false) {
     preserveFragment();
     panel.hidden = true;
     content.inert = false;
@@ -302,6 +522,11 @@ body.nav-cream #nav.scrolled {background-color:rgba(242,235,221,.96)}
       content.querySelector('h1') || content.querySelector('main');
     if (target) {
       if (!target.matches('a,button,input,textarea,select,[tabindex]')) target.tabIndex = -1;
+      // A pointer arrival should not frame the whole display heading.
+      if (!fragment && target.matches('h1')) {
+        target.toggleAttribute('data-auto-heading', !keyboard);
+        target.addEventListener('blur', () => target.removeAttribute('data-auto-heading'), {once:true});
+      }
       target.focus({preventScroll:true});
     }
     if (!close && fragment) fragment.scrollIntoView({behavior:'instant'});
@@ -312,7 +537,7 @@ body.nav-cream #nav.scrolled {background-color:rgba(242,235,221,.96)}
     if (!event.isTrusted || panel.hidden) return;
     try { window.sessionStorage.setItem(ageKey, 'yes'); }
     catch { /* The visitor can still enter this document. */ }
-    reveal();
+    reveal(event.detail === 0);
   });
   enter.hidden = false;
   function checkEntry() {

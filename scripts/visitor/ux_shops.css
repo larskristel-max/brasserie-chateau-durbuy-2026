@@ -1,0 +1,8 @@
+.shop-links{display:flex;align-items:center;flex-wrap:wrap;column-gap:1.25rem;margin-top:.25rem}
+.shop-links a.inline-link,.seo-faq a.faq-route{display:inline-flex;align-items:center;gap:.28em;color:#6b3b19;font:450 1rem/1.45 EstateText,sans-serif;min-height:44px;text-decoration:underline;text-underline-offset:.22em;letter-spacing:normal;text-transform:none;overflow-wrap:anywhere;max-width:100%}
+.shop-links a.inline-link:hover,.seo-faq a.faq-route:hover{color:#211709}
+.shop-links a.inline-link:focus-visible,.seo-faq a.faq-route:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.shop-area{display:block;color:#705339;margin-top:.38rem;font:400 .9rem/1.5 EstateText,sans-serif;letter-spacing:.015em;text-transform:none}
+.sales-point :is(h3,address),.sales-point,.points-vente-inner>*{min-width:0;overflow-wrap:anywhere}
+.seo-faq .faq-route{margin-bottom:.65rem}
+@media(max-width:58rem){.sales-points .sales-point{grid-template-columns:1fr;gap:.45rem}.sales-point .shop-area{display:inline;margin-left:.65em}}

@@ -34,7 +34,7 @@
       ],
       [
         "Demandes de visite par e-mail",
-        "Pour vérifier les disponibilités et vous répondre, nous vous demandons uniquement le nom et l’adresse e-mail de la personne qui organise la visite, la date souhaitée, le nombre de personnes et la langue souhaitée pour la visite. S’il manque une précision, nous devrons peut-être vous recontacter.",
+        "Pour vérifier les disponibilités et vous répondre, nous vous demandons uniquement le nom et l’adresse e-mail de la personne qui organise la visite, la date souhaitée, la taille du groupe et la langue de la visite. Vous pouvez proposer une autre date. Pour calculer le prix, nous demandons le nombre de participants payants à partir de 2 ans et le nombre d’enfants de moins de 2 ans. S’il manque une précision, nous devrons peut-être vous recontacter.",
         "Vous pouvez nous poser vos questions sur l’accessibilité ou les allergènes. Merci de ne pas envoyer de noms de participants ni de données médicales."
       ],
       [
@@ -113,7 +113,7 @@
       ],
       [
         "Een bezoek aanvragen per e-mail",
-        "Om de beschikbaarheid te controleren en u te antwoorden, vragen we alleen de naam en het e-mailadres van de organisator, de gewenste datum, het aantal personen en de gewenste taal van de rondleiding. Ontbreken er gegevens, dan moeten we misschien eerst meer informatie vragen.",
+        "Om de beschikbaarheid te controleren en u te antwoorden, vragen we alleen de naam en het e-mailadres van de organisator, de gewenste datum, de groepsgrootte en de taal van de rondleiding. U kunt ook een alternatieve datum opgeven. Voor de prijsberekening vragen we hoeveel betalende bezoekers vanaf 2 jaar en hoeveel kinderen jonger dan 2 jaar er meegaan. Ontbreken er gegevens, dan moeten we misschien eerst meer informatie vragen.",
         "Stel gerust vragen over toegankelijkheid of allergenen. Stuur geen namen van deelnemers of medische gegevens mee."
       ],
       [
@@ -192,7 +192,7 @@
       ],
       [
         "Visit enquiries by email",
-        "To check availability and reply, we ask only for the organiser’s name and email address, preferred date, group size and preferred tour language. If any of these details are missing, we may need to ask you for them first.",
+        "To check availability and reply, we ask only for the organiser’s name and email address, preferred date, group size and preferred tour language. You can also suggest an alternative date. To calculate the price, we ask how many visitors are aged 2 or over and how many children are under 2. If any of these details are missing, we may need to ask you for them first.",
         "We welcome questions about accessibility and allergens. Please leave out guest names and medical information."
       ],
       [
@@ -271,7 +271,7 @@
       ],
       [
         "Besuche per E-Mail anfragen",
-        "Um die Verfügbarkeit zu prüfen und Ihnen zu antworten, fragen wir nur nach dem Namen und der E-Mail-Adresse der Person, die den Besuch organisiert, dem Wunschtermin, der Gruppengröße und der gewünschten Sprache der Führung. Fehlen Angaben, müssen wir gegebenenfalls nachfragen.",
+        "Um die Verfügbarkeit zu prüfen und Ihnen zu antworten, fragen wir nur nach dem Namen und der E-Mail-Adresse der Person, die den Besuch organisiert, dem Wunschtermin, der Gruppengröße und der gewünschten Sprache der Führung. Sie können auch einen Alternativtermin nennen. Für die Preisberechnung fragen wir nach der Anzahl der zahlenden Gäste ab 2 Jahren und der Kinder unter 2 Jahren. Fehlen Angaben, müssen wir gegebenenfalls nachfragen.",
         "Fragen zur Barrierefreiheit oder zu Allergenen sind willkommen. Bitte senden Sie uns keine Namen der Teilnehmenden oder medizinischen Angaben."
       ],
       [
