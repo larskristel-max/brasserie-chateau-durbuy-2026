@@ -18,6 +18,18 @@ _STYLES = dict(re.findall(
 _MARKER = "<style>/* visitor-typography */"
 
 
+def _labels(s):
+    def variants(match):
+        stem = match[1]
+        images = [f"{stem}-{w}w.webp {w}w" for w in (112, 192, 288)]
+        images.append(stem + ".png 435w")
+        return (match[0] + f' srcset="{", ".join(images)}"'
+                ' sizes="auto, (max-width: 315px) 9rem, min(22.5vw, 9rem)"')
+    s, count = re.subn(r'<img src="([^"]*beer-label-(?:blonde|amber|bohemian|ipa))\.png"', variants, s)
+    assert count == 4
+    return s
+
+
 def _menu_button(s, l):
     # The existing handler sets aria-expanded for click, Escape and resize.
     # Give the button its name via the one label exposed in that state.
@@ -55,7 +67,7 @@ def apply(s: str, l: str, path: str) -> str:
         return s
     if path == home[l]:
         parts = ("entry", "home", "form")
-        s = _menu_button(s, l)
+        s = _labels(_menu_button(s, l))
     elif path.startswith(home[l] + "journal/"):
         parts = ("entry",)
     elif path == info(l, 0):

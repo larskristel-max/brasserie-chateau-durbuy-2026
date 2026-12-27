@@ -2,89 +2,109 @@
 import re
 from urllib.parse import quote, unquote
 
-from visitor import esc, home, languages, once, read, terms, visits
+from visitor import esc, home, languages, once, read, replace_paragraph, terms, visits
 
 
 COPY = {
     'fr': dict(
+        heading='Visite guidée privée de la brasserie',
+        visitTitle='Visite guidée privée de la brasserie à Durbuy',
         when='Sur rendez-vous · 1 h 30 à 2 h',
-        intro='Au cœur de Durbuy, le domaine privé du château ouvre rarement ses grilles. La brasserie se visite sur rendez-vous.',
-        tour='Votre guide vous présente les cuves et les étapes du brassage.',
+        intro='Découvrez comment nous brassons nos bières dans l’enceinte du château, au cœur de Durbuy. Dégustation comprise, sur rendez-vous uniquement.',
+        brewing='Le domaine privé du château ouvre rarement ses grilles. Nous brassons toujours entre ses murs. Votre guide vous montre les cuves et décrit une journée de brassage. Le choix des bières à déguster dépend de nos stocks.',
+        extras='Ni nourriture ni cadeaux ne sont compris.',
+        options='Le tarif reste le même si vous ne buvez pas d’alcool. Pour une dégustation sans visite guidée, demandez une offre écrite distincte.',
+        arrival='Rendez-vous au lieu indiqué dans notre e-mail de confirmation. Voici notre adresse postale.',
+        tour='Votre guide vous présente les cuves et les étapes du brassage. La dégustation est comprise.',
         private='Le château est privé et ne se visite pas.',
-        exclusive='Une fois la visite confirmée, le guide et le créneau vous sont réservés en exclusivité, même si vous venez seul.',
-        minimum='250 € minimum par visite',
-        rate='25 € par personne dès 2 ans, TVA comprise. Gratuit avant 2 ans.',
-        examples='Pour 2 participants payants, 250 € au total. Pour 12, 300 €.',
+        exclusive='Votre guide et votre créneau vous sont exclusivement réservés.',
+        minimum='250 € au total pour 1 à 10 participants payants',
+        rate='Au-delà de 10, comptez 25 € par personne supplémentaire. Les enfants de moins de 2 ans participent gratuitement. TVA comprise.',
         guides='En français, néerlandais ou anglais, selon la disponibilité du guide.',
         access='Le parcours n’est pas accessible en fauteuil roulant. Il n’y a pas de toilettes sur place.',
         plan='Détails et demande de visite',
         request='Proposer une date',
         mail='Préparer un e-mail',
         details='Et ensuite\u202f?',
-        offer='Si le créneau et un guide sont disponibles, nous vous envoyons une offre par e-mail avec le montant total et la date et l’heure limites de paiement (heure de Bruxelles).',
-        payment='Votre réservation est définitive dès réception du virement intégral dans ce délai. Attendez notre e-mail de confirmation avant de venir.',
-        included='Visite guidée avec dégustation incluse.',
-        example='Par exemple, la visite coûte 250 € au total pour 2 participants payants et 300 € pour 12.',
+        offer='Si le créneau et un guide sont disponibles, nous vous envoyons une offre avec le prix total et la date limite de paiement. Attendez notre e-mail de confirmation avant de venir.',
+        deadline='Pour le virement, fiez-vous à la date et à l’heure indiquées dans l’offre (heure de Bruxelles).',
+        payment='La réservation devient définitive si nous recevons le virement intégral dans ce délai.',
+        included='La visite guidée privée comprend une dégustation.',
     ),
     'nl': dict(
+        heading='Privérondleiding in de brouwerij',
+        visitTitle='Privérondleiding in de brouwerij in Durbuy',
         when='Op afspraak · 1,5 tot 2 uur',
-        intro='Het privédomein van het kasteel in hartje Durbuy opent zelden zijn poorten voor het publiek. U kunt de brouwerij op afspraak bezoeken.',
-        tour='Uw gids toont de brouwketels en legt uit hoe we bier brouwen.',
+        intro='Ontdek binnen de kasteelmuren in hartje Durbuy hoe we bier brouwen. De proeverij is inbegrepen. Alleen op afspraak.',
+        brewing='De poorten van het privédomein gaan zelden open. Binnen de kasteelmuren brouwen we nog steeds bier. Uw gids toont de brouwketels en beschrijft een brouwdag. Welke bieren u proeft, hangt af van de voorraad.',
+        extras='Eten en geschenken zijn niet inbegrepen.',
+        options='Wie geen alcohol drinkt, betaalt hetzelfde tarief. Voor een proeverij zonder rondleiding kunt u een apart schriftelijk aanbod vragen.',
+        arrival='De exacte afspraakplaats staat in uw bevestigingsmail. Hieronder staat ons postadres.',
+        tour='Uw gids laat de brouwketels zien en legt uit hoe we bier brouwen. De proeverij is inbegrepen.',
         private='Het kasteel is privé en niet toegankelijk voor bezoekers.',
-        exclusive='Na bevestiging reserveren we de gids en het tijdstip uitsluitend voor u, ook als u alleen komt.',
-        minimum='Minimaal € 250 per bezoek',
-        rate='€ 25 per persoon vanaf 2 jaar, inclusief btw. Kinderen jonger dan 2 jaar gaan gratis mee.',
-        examples='Voor 2 betalende bezoekers betaalt u samen € 250. Voor 12 is dat € 300.',
+        exclusive='De gids en het tijdstip zijn uitsluitend voor u en uw gezelschap gereserveerd.',
+        minimum='€ 250 in totaal voor 1 tot 10 betalende bezoekers',
+        rate='Vanaf de elfde betalende bezoeker komt er € 25 per persoon bij. Kinderen jonger dan 2 jaar gaan gratis mee. Inclusief btw.',
         guides='In het Nederlands, Frans of Engels, afhankelijk van de beschikbaarheid van de gids.',
         access='De route is niet rolstoeltoegankelijk. Er zijn geen toiletten ter plaatse.',
         plan='Details en bezoekaanvraag',
         request='Een datum voorstellen',
         mail='Een e-mail opstellen',
         details='Na uw aanvraag',
-        offer='Als het tijdstip en een gids beschikbaar zijn, mailen we u een aanbod met het totaalbedrag en de uiterste betaaldatum en -tijd (Brusselse tijd).',
-        payment='Uw boeking is definitief zodra we het volledige bedrag op tijd per overschrijving ontvangen. Wacht voor vertrek op onze bevestiging per e-mail.',
-        included='Rondleiding met proeverij inbegrepen.',
-        example='Voor 2 betalende bezoekers betaalt u bijvoorbeeld € 250 in totaal, voor 12 is dat € 300.',
+        offer='Zijn het tijdstip en een gids beschikbaar? Dan mailen we u een aanbod met de totaalprijs en de betalingstermijn. Wacht voor vertrek op onze bevestiging per e-mail.',
+        deadline='De uiterste betaaldatum en het tijdstip in het aanbod gelden volgens de Brusselse tijd.',
+        payment='Uw boeking is definitief zodra we het volledige bedrag op tijd per overschrijving ontvangen.',
+        included='De privérondleiding is inclusief proeverij.',
     ),
     'en': dict(
+        heading='Private guided brewery tour',
+        visitTitle='Private guided brewery tour in Durbuy',
         when='By appointment · 1½–2 hours',
-        intro='In the heart of Durbuy, the private château estate rarely opens its gates. Guided visits to the brewery are by appointment.',
-        tour='Your guide will show you the brewing vessels and explain how we brew our beer.',
+        intro='Step inside the château walls in the heart of Durbuy to see how we brew our beer. A tasting is included. Visits are by appointment only.',
+        brewing='The private estate rarely opens its gates. Today, we still brew beer within these walls. Your guide shows you the vessels and walks you through a brew day. The beers you taste depend on what’s in stock.',
+        extras='Food and gifts are excluded.',
+        options='Non-drinkers pay the same rate. For a tasting without the tour, ask for a separate written offer.',
+        arrival='Please go to the meeting point in your booking confirmation email. Our postal address is below.',
+        tour='We’ll show you the brewing vessels and how we make our beers. A tasting is included.',
         private='The château is private and closed to visitors.',
-        exclusive='Once we confirm your visit, the guide and time are reserved just for you, even if you come on your own.',
-        minimum='€250 minimum per visit',
-        rate='€25 per person aged 2 or over, including VAT. Children under 2 visit free.',
-        examples='For 2 paying visitors, the total is €250. For 12, it’s €300.',
+        exclusive='Your guide and time slot are reserved just for you and your guests.',
+        minimum='€250 total for 1–10 paying visitors',
+        rate='Beyond 10, add €25 for each extra visitor aged 2 or over. Children under 2 visit free. VAT included.',
         guides='Tours in French, Dutch or English, subject to guide availability.',
         access='The route is not wheelchair accessible. There are no toilets on site.',
         plan='Visit details and enquiries',
         request='Request a date',
         mail='Draft an email',
         details='What happens next?',
-        offer='If the time slot and a guide are available, we’ll email you an offer with the total price and payment deadline in Brussels time.',
-        payment='Your booking is binding once we receive the full bank transfer by that deadline. Please wait for our confirmation email before travelling.',
-        included='The guided tour includes a tasting.',
-        example='For example, the total is €250 for 2 paying guests and €300 for 12.',
+        offer='If the time slot and a guide are available, we’ll email an offer with the total price and payment deadline. Wait for our confirmation email before travelling.',
+        deadline='Check the exact date and time in your offer. The deadline is in Brussels time.',
+        payment='Your booking is binding once we receive the full bank transfer by that deadline.',
+        included='Your private guided tour includes a tasting.',
     ),
     'de': dict(
+        heading='Private Brauereiführung',
+        visitTitle='Private Brauereiführung in Durbuy',
         when='Nach Vereinbarung · 1,5 bis 2 Stunden',
-        intro='Mitten in Durbuy öffnet das private Schlossgelände nur selten seine Tore. Führungen durch die Brauerei finden nach Vereinbarung statt.',
-        tour='Ihr Guide zeigt Ihnen die Braukessel und erklärt, wie wir Bier brauen.',
+        intro='Entdecken Sie hinter den Schlossmauern im Herzen von Durbuy, wie wir Bier brauen. Mit Verkostung, nur nach Terminvereinbarung.',
+        brewing='Das private Schlossgelände öffnet nur selten seine Tore. Innerhalb der Schlossmauern brauen wir noch heute Bier. Ihr Guide zeigt die Braukessel und erklärt den Ablauf eines Brautags. Welche Biere Sie probieren, hängt vom Vorrat ab.',
+        extras='Speisen und Geschenke sind nicht enthalten.',
+        options='Wer keinen Alkohol trinkt, zahlt den gleichen Preis. Für eine Verkostung ohne Führung können Sie ein separates schriftliches Angebot anfordern.',
+        arrival='Den genauen Treffpunkt finden Sie in Ihrer Bestätigungs-E-Mail. Unten steht unsere Postanschrift.',
+        tour='Ihr Guide zeigt Ihnen die Braukessel und erklärt, wie wir Bier brauen. Die Verkostung ist inklusive.',
         private='Das Schloss ist privat und kann nicht besichtigt werden.',
-        exclusive='Nach der Bestätigung sind der Guide und der Termin ausschließlich für Sie reserviert, auch wenn Sie allein kommen.',
-        minimum='Mindestens 250 € pro Besuch',
-        rate='25 € pro Person ab 2 Jahren inkl. MwSt. Unter 2 Jahren kostenlos.',
-        examples='Für 2 zahlende Gäste sind es insgesamt 250 €, für 12 sind es 300 €.',
+        exclusive='Der Guide und der Termin sind ausschließlich für Sie und Ihre Gruppe reserviert.',
+        minimum='250 € insgesamt für 1 bis 10 zahlende Gäste',
+        rate='Ab dem 11. zahlenden Gast kommen jeweils 25 € hinzu. Kinder unter 2 Jahren sind kostenlos dabei. Inklusive MwSt.',
         guides='Auf Französisch, Niederländisch oder Englisch, je nach Verfügbarkeit der Guides.',
         access='Der Rundgang ist nicht mit dem Rollstuhl möglich. Vor Ort gibt es keine Toiletten.',
         plan='Besuchsdetails und Anfrage',
         request='Termin anfragen',
         mail='E-Mail entwerfen',
         details='Nach Ihrer Anfrage',
-        offer='Sind der Termin und ein Guide verfügbar, erhalten Sie per E-Mail ein Angebot mit dem Gesamtpreis und der genauen Zahlungsfrist (Brüsseler Zeit).',
-        payment='Ihre Buchung ist verbindlich, sobald der volle Betrag fristgerecht per Überweisung bei uns eingeht. Bitte warten Sie vor der Anreise auf unsere Bestätigung per E-Mail.',
-        included='Die Führung umfasst eine Verkostung.',
-        example='Für 2 zahlende Gäste kostet die Führung zum Beispiel insgesamt 250 €, für 12 sind es 300 €.',
+        offer='Sind der Termin und ein Guide verfügbar, erhalten Sie ein Angebot mit Gesamtpreis und Zahlungsfrist. Warten Sie vor der Anreise auf unsere Bestätigung per E-Mail.',
+        deadline='Für die Zahlung gelten das Datum und die Uhrzeit im Angebot (Brüsseler Zeit).',
+        payment='Ihre Buchung ist verbindlich, sobald der volle Betrag fristgerecht per Überweisung bei uns eingeht.',
+        included='Die private Führung umfasst eine Verkostung.',
     ),
 }
 
@@ -157,17 +177,15 @@ def _mail_template(tail, draft):
 def _summary(s, copy, route):
     start = s.index('<div class="visite-copy">', s.index('<section id="visite"'))
     end = s.index('</section>', start)
-    title = re.search(r'<h2>.*?</h2>', s[start:end], re.S).group()
     # Keep the legacy focus-return target, but no dialog trigger. New copy is
     # local to the route so setLang cannot restore the old invitation.
     block = f"""<div class="visite-copy">
         <p class="kicker">{copy['when']}</p>
-        {title}
-        <p>{copy['tour']} {copy['exclusive']}</p>
+        <h2>{copy['heading']}</h2>
+        <p>{copy['exclusive']} {copy['tour']}</p>
         <div class="tour-price">
           <p>{copy['minimum']}</p>
           <p>{copy['rate']}</p>
-          <p>{copy['examples']}</p>
         </div>
         <p>{copy['guides']}</p>
         <a class="visit-plan visit-cta" href="{route}">{copy['plan']} <span aria-hidden="true">→</span></a>
@@ -178,18 +196,28 @@ def _summary(s, copy, route):
 
 
 def _destination(s, copy, questions, draft):
-    # Describe the guided visit here. Tasting specifics stay under inclusions.
+    # Keep the estate and the included experience together above the price.
+    name = re.search(r'<h1>([^<]+)</h1>',s)[1]
+    s = s.replace(name, copy['visitTitle'])
     first=s.index('<p>',s.index('</h1>'))
-    s=s[:first]+'<p>'+copy['intro']+s[s.index('</p>',first):]
+    s=s[:first]+'<p class="tour-intro">'+copy['intro']+s[s.index('</p>',first):]
     marker = '<p class="terms">'
-    s = once(s, marker, f"<p>{copy['exclusive']}</p>\n          " + marker)
+    duration = re.search(r'<p class="terms"><span>[^<]+</span> <span>([^<]+)</span>',s)[1]
+    price = (f"<p>{copy['exclusive']}</p>\n          " + marker +
+             f"<span>{copy['minimum']}</span></p>" +
+             f"<p>{copy['rate']}</p>")
+    s = s[:s.index(marker)] + price + s[s.index('</p>',s.index(marker))+4:]
     actions = '<div class="actions">'
-    s = once(s, actions, f"<p>{copy['guides']}</p>\n          " + actions)
+    s = once(s, actions, f"<p>{duration} · {copy['guides']}</p>\n          " + actions)
+    s = replace_paragraph(s, 'included', 0, copy['brewing'])
+    s = replace_paragraph(s, 'included', 2, copy['extras'] + ' ' + copy['private'])
+    s = replace_paragraph(s, 'arrival', 0, copy['arrival'])
     start = s.index('<section id="included">')
-    stop = s.index('</section>', start)
-    s = s[:stop] + f"<p>{copy['private']}</p>\n        " + s[stop:]
+    # Close with the exclusions, after tasting-only information.
+    last = s.index('<p>' + esc(copy['extras']), start)
+    s = s[:last] + f'<p class="tour-options">{copy["options"]}</p>\n          ' + s[last:]
     action = s.index('<a class="hero-action" href="#request">')
-    s = s[:s.index('>', action)+1] + copy['request'] + s[s.index('</a>', action):]
+    s = s[:s.index('>', action)+1] + copy['request'] + ' <span aria-hidden="true">→</span>' + s[s.index('</a>', action):]
 
     # Keep the full offer and acceptance clauses in the linked V4.4 terms.
     # Preserve the enquiry, privacy and terms links and address fallback.
@@ -204,13 +232,13 @@ def _destination(s, copy, questions, draft):
     tail = _mail_template(tail, draft)
     opening = request[:request.index('<p>')]
     compact = f"""{opening}{ask}
-          <p class="tour-quote">{copy['included']} {copy['minimum']} · {copy['rate']}</p>
-          <p>{copy['example']}</p>
+          <p class="tour-reply">{copy['offer']}</p>
+          <p class="tour-quote">{copy['included']} {copy['minimum']}. {copy['rate']}</p>
           {access}
           {tail}</section>
         <section class="tour-details">
           <h2>{copy['details']}</h2>
-          <p>{copy['offer']}</p>
+          <p>{copy['deadline']}</p>
           <p>{copy['payment']}</p>
         """
     pair = s.rindex('<div class="pair">', 0, start)

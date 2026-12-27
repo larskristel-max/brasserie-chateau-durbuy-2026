@@ -50,7 +50,28 @@
 }
 #enquiry, #enquiry-trade { scroll-margin-block-start: 7rem; }
 
+/* Static arrivals receive a short marker instead of a frame around a whole chapter.
+   Explicit keyboard entry at the gate and interactive controls keep their rings. */
+#review-content :is(section,article,main,p,div)[tabindex="-1"]:focus {
+  outline: none;
+}
+#review-content :is(section,article,main,p,div)[tabindex="-1"]:focus-visible,
+#review-content h1[data-auto-heading]:focus-visible {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: left top;
+  background-size: 2rem 3px;
+}
+#age-entry .safety:lang(de), #review-content .safety:lang(de) {
+  padding-inline: .2em;
+  text-wrap: balance;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+}
+
 /* @home */
+body[data-check] #bieres .beer-label-image img { display: none; }
+#bieres .beer-label-image { aspect-ratio: 435 / 406; }
 /* Keep room for longer translations and large default fonts. */
 #nav {
   /* Swap ink and background together when jumping between light and dark sections. */
@@ -349,6 +370,44 @@ body.menu-open #nav #menuToggle { display: block; grid-column: 3; }
 }
 
 /* @visit */
+/* Match the paper, type and price grouping of the homepage invitation. */
+#review-content { -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; text-rendering:optimizeLegibility; }
+.hero-inner picture img { object-position:center 12%; }
+#content :is(h1,h2) { font-weight:400; letter-spacing:.005em; line-height:1.07; }
+#content h1 { font-size:clamp(2.4rem,4.7vw,4.25rem); }
+#content h2 { font-size:clamp(2rem,3vw,2.7rem); }
+#content { line-height:1.55; }
+#content p { text-wrap:pretty; }
+#content .hero { background:var(--paper); color:var(--ink); }
+.hero-inner { padding-inline-end:0; }
+.hero-copy { padding-block:clamp(1rem,2.5vw,2.5rem) clamp(2rem,4vw,4rem); min-width:0; }
+.hero-copy .crumbs { letter-spacing:.09em; text-transform:uppercase; font-size:.8125rem; color:#75461e; }
+.hero-copy .crumbs li+li::before { color:inherit; }
+.hero-copy p { max-width:55ch; }
+.hero-copy .terms, .hero-copy .terms + p { max-width:none; }
+.hero-copy .terms { border-top:1px solid var(--rule); padding-top:.95rem; margin-bottom:.45rem; }
+.hero-copy .terms span:first-child { color:var(--ink); margin:0; }
+.hero-copy .terms + p { padding-bottom:.95rem; border-bottom:1px solid var(--rule); }
+.hero-copy .hero-action { background:var(--char); color:var(--cream); padding:.8rem 1.2rem; gap:.8rem; }
+#review-content .hero-action:focus-visible { outline-color:var(--char); }
+.hero-copy .visit-jump { color:#70421e; }
+header.frame.bar { flex-wrap:wrap; }
+header.frame.bar .brand { font:400 .8125rem/1.5 Inter,system-ui,sans-serif; text-transform:uppercase; letter-spacing:.14em; }
+header.frame.bar .languages { gap:0 .2rem; }
+header.frame.bar .languages a { text-decoration:none; }
+header.frame.bar .languages :is(a:hover,[aria-current]) { background:transparent; text-decoration:underline; text-underline-offset:.4em; text-decoration-color:#75461e; }
+@media (min-width:47rem) {
+  .hero-inner { grid-template-columns:minmax(0,1.08fr) minmax(0,1fr); }
+}
+@media (max-width:46.999rem) {
+  .hero-inner { padding:0; }
+  .hero-copy { padding-inline:var(--space); padding-block: .6rem 1.6rem; }
+  .hero-copy .actions { column-gap:1rem; }
+  .hero-copy .hero-action { gap:.5rem; padding:.75rem .9rem; }
+  .hero-copy .crumbs { margin-bottom:.55rem; }
+  header.frame.bar { justify-content:center; text-align:center; gap:0 1rem; }
+  header.frame.bar .brand { font-size:.75rem; }
+}
 .frame.bar .brand, .frame.bar nav, .frame.bar .brand span { min-width: 0; max-width: 100%; }
 .frame.bar .brand span { overflow-wrap: anywhere; text-wrap: balance; }
 .frame.bar .languages { font-size: .875rem; }

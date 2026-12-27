@@ -149,3 +149,17 @@
   #bieres .beer-label-image {width:min(9rem,65%);justify-self:center}
   #bieres .beer-label figcaption {text-align:center}
 }
+
+/* The historical note links to the Journal rather than describing the photograph. */
+#brasserie .brasserie-line {
+  max-width: 40ch;
+  padding-inline: min(5vw, 2rem);
+  font-weight: 400;
+  color: #dec19a;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+#domaine .inline-link, #brasserie .brasserie-line .inline-link {
+  text-decoration-color: currentColor;
+  text-underline-offset: .18em;
+}

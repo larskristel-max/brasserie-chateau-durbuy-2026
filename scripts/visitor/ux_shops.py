@@ -30,7 +30,7 @@ def apply(s,l,path):
         actions='<span class="shop-links">'+directions(name,addr.replace('<br>',', '))+link+'</span>'
         if path==visit:return f'<address><strong>{name}</strong><br>{addr}{actions}</address>'
         area=t('Vieux Durbuy','Oude stad','Old Town','Altstadt') if 'Barvaux' not in addr else 'Barvaux'
-        return f'<h3>{name}<span class="shop-area">{area}</span></h3><address>{addr}{actions}</address>'
+        return f'<h3>{name} <span class="shop-area">— {area}</span></h3><address>{addr}{actions}</address>'
     home_pattern=r'<h3>(?P<name>[^<]+)</h3>\s*<address[^>]*><a class="inline-link" (?P<href>[^>]+)>(?P<addr>.*?)</a></address>'
     visit_pattern=r'<address><a class="inline-link" (?P<href>[^>]+)>(?P<name>[^<]+)</a><br>(?P<addr>.*?)</address>'
     s,n=re.subn(visit_pattern if path==visit else home_pattern,shop,s)
@@ -75,9 +75,13 @@ def apply(s,l,path):
            'Three shops in Durbuy’s Old Town and one in Barvaux sell our beers.',
            'Drei Geschäfte in der Altstadt von Durbuy und eines in Barvaux führen unsere Biere.')
     article=t('Une bière d’ici','Een bier van hier','A Beer from Here','Ein Bier von hier')
-    s,n=re.subn(r' data-i18n="points\.lead">[^<]*(<a class="inline-link" href="[^"]+">)[^<]*</a>\.</p>',
-                lambda m:'>'+lead+' '+m[1]+article+'</a></p>',s)
-    assert n==1 and s.count('class="shop-area">Barvaux</span>')==1,path
+    intro=re.search(r' data-i18n="points\.lead">[^<]*(<a class="inline-link" href="[^"]+">)[^<]*</a>\.</p>',s)
+    assert intro and s.count('class="shop-area">— Barvaux</span>')==1,path
+    s=once(s,intro[0],'>'+lead+'</p>')
+    journal=t('Carnet','Journaal','Journal','Notizen')
+    reading=f'<p class="shop-reading">{journal} · {intro[1]}{article}</a></p>'
+    enquiry='<div class="order-request" id="enquiry">'
+    s=once(s,enquiry,reading+'\n          '+enquiry)
     s=re.sub(r"^ +'points\.lead': .*$",'',s,flags=re.M)
     if l in ('en','nl'):
         label('lieu.heading','The Estate' if l=='en' else 'Het domein')
@@ -95,23 +99,54 @@ def apply(s,l,path):
     label('footer.request',beer)
     s=once(s,'href="#enquiry">'+beer+'</a></p>',f'href="#enquiry">{beer}</a></p><p><a href="{visit}#request">{tour}</a></p>')
     details=t('Préparer la visite','Plan uw bezoek','Plan a visit','Besuch planen')
-    answer=t('Oui, sur rendez-vous, seul ou en groupe. La visite guidée avec dégustation dure 1 h 30 à 2 h. Le tarif est de 25 € par personne dès 2 ans, avec un minimum de 250 € par visite, TVA comprise.',
-             'Ja, op afspraak, alleen of in groep. De rondleiding met proeverij duurt 1½ tot 2 uur. U betaalt € 25 per persoon vanaf 2 jaar, met een minimum van € 250 per bezoek, inclusief btw.',
-             'Yes, by appointment, on your own or with a group. The guided tour and tasting last 1½–2 hours. The price is €25 per person aged 2 or over, with a €250 minimum per visit, including VAT.',
-             'Ja, nach Vereinbarung, allein oder in der Gruppe. Die Führung mit Verkostung dauert 1½ bis 2 Stunden. Sie zahlen 25 € pro Person ab 2 Jahren und mindestens 250 € pro Besuch, inklusive MwSt.')
+    answer=t('Oui, uniquement sur rendez-vous confirmé par e-mail. La visite guidée privée de la brasserie avec dégustation dure 1 h 30 à 2 h et vous est entièrement réservée. Comptez 250 € au total pour 1 à 10 visiteurs payants, puis 25 € par visiteur payant supplémentaire. La visite est payante dès 2 ans et gratuite avant 2 ans. TVA comprise.',
+             'Ja, alleen op afspraak na bevestiging per e-mail. De privérondleiding door de brouwerij met proeverij duurt 1½ tot 2 uur en is uitsluitend voor uw gezelschap. U betaalt in totaal € 250 voor 1 tot 10 betalende bezoekers. Per extra betalende bezoeker komt er € 25 bij. Bezoekers vanaf 2 jaar betalen mee. Kinderen onder de 2 jaar mogen gratis mee. Btw inbegrepen.',
+             'Yes, by appointment only, confirmed by email. The private guided brewery tour and tasting are just for your party and last 1½–2 hours. You pay €250 in total for 1–10 paying visitors. Each additional paying visitor costs €25. Everyone aged 2 or over counts towards the price. Children under 2 go free. VAT included.',
+             'Ja, nur mit einem per E-Mail bestätigten Termin. Die private Brauereiführung mit Verkostung dauert 1½ bis 2 Stunden und ist nur für Sie und Ihre Begleitung reserviert. Der Gesamtpreis für 1 bis 10 zahlende Gäste beträgt 250 €. Für jeden weiteren zahlenden Gast kommen 25 € hinzu. Gäste ab 2 Jahren zahlen, Kinder unter 2 Jahren sind kostenlos dabei. Alle Preise inklusive MwSt.')
+    postal=t('La brasserie se trouve sur le domaine privé du château de Durbuy. Notre adresse postale est le 2, rue du Comte Théodule d’Ursel, 6940 Durbuy, Belgique. Pour votre visite, rendez-vous au lieu indiqué dans notre e-mail de confirmation.',
+             'De brouwerij ligt op het privédomein van het kasteel van Durbuy. Ons postadres is Rue du Comte Théodule d’Ursel 2, 6940 Durbuy, België. In de bevestigingsmail leest u waar we precies afspreken.',
+             'The brewery is on the private grounds of Durbuy Castle. Our postal address is Rue du Comte Théodule d’Ursel 2, 6940 Durbuy, Belgium. For your visit, use the meeting point in your confirmation email.',
+             'Die Brauerei liegt auf dem privaten Schlossgelände in Durbuy. Unsere Postanschrift lautet Rue du Comte Théodule d’Ursel 2, 6940 Durbuy, Belgien. Den genauen Treffpunkt für Ihren Besuch finden Sie in unserer Bestätigungs-E-Mail.')
+    access=t('Non. Les visites se font uniquement sur rendez-vous. Attendez notre e-mail de confirmation avant de venir. Pour acheter nos bières, adressez-vous aux boutiques locales.',
+             'Nee. U kunt de brouwerij alleen op afspraak bezoeken. Wacht voor vertrek op onze bevestiging per e-mail. Onze bieren koopt u in de plaatselijke winkels.',
+             'No. Visits are by appointment only. Please wait for our confirmation email before travelling. To buy our beers, visit one of the local shops.',
+             'Nein. Besuche sind nur nach Vereinbarung möglich. Bitte warten Sie vor der Anreise auf unsere Bestätigung per E-Mail. Unsere Biere erhalten Sie in den Geschäften vor Ort.')
+    advice=re.search(r'<p class="stock-advice" data-i18n="points.stock">([^<]+)</p>',s)
+    assert advice,path
+    history=t('Philippe Marckloff brassait à Durbuy vers 1560. Nous ignorons quelles recettes il utilisait. Notre bière porte son nom en hommage à ce brasseur de Durbuy.',
+              'Philippe Marckloff brouwde rond 1560 bier in Durbuy. We kennen zijn recepten niet. Met de naam Marckloff eren we deze lokale brouwer.',
+              'Philippe Marckloff brewed beer in Durbuy around 1560. We named a beer after him. His recipes are unknown.',
+              'Philippe Marckloff braute um 1560 in Durbuy Bier. Seine Rezepte sind unbekannt. Mit dem Namen Marckloff erinnern wir an diesen Brauer aus Durbuy.')
+    copy={'a1':postal, 'a2':answer, 'a3':access, 'a5':history, 'a6':lead+' '+html.unescape(advice[1])}
+    if l=='nl':
+        copy.update(q2='Kunt u de brouwerij bezoeken?', q6='Waar vindt u de bieren?')
+    # Each locale has its own URL. Keep the validator's data-i18n markers,
+    # but retire superseded keys so setLang cannot restore older text.
+    routes={'a2':(visit,details), 'a3':('#points-de-vente',shopLabel), 'a6':('#points-de-vente',shopLabel)}
+    for key,value in copy.items():
+        tag='p' if key.startswith('a') else 'summary'
+        start=f'<{tag} data-i18n="faq.{key}">'
+        end=f'</{tag}>'
+        old=re.search(re.escape(start)+r'[^<]*'+end,s)
+        assert old,(path,key)
+        block=start+html.escape(value,quote=False)+end
+        if key in routes:
+            href,title=routes[key]
+            block+=f'<a class="faq-route" href="{href}">{title} <span aria-hidden="true">→</span></a>'
+        s=once(s,old[0],block)
+        s=re.sub(r"^ +'faq\."+key+r"': .*\n",'',s,flags=re.M)
+    # Language generation precedes this component. Use the same values for
+    # the final localized FAQ and the brewery's public access property.
     def faq(m):
         data=json.loads(m[2])
-        if data.get('@type')!='FAQPage':return m[0]
-        data['mainEntity'][1]['acceptedAnswer']['text']=answer
-        if l=='nl':
-            data['mainEntity'][1]['name']='Kunt u de brouwerij bezoeken?'
-            data['mainEntity'][5]['name']='Waar vindt u de bieren?'
+        if data.get('@type')=='FAQPage':
+            for key,value in copy.items():
+                item=data['mainEntity'][int(key[1:])-1]
+                if key.startswith('a'):item['acceptedAnswer']['text']=value
+                else:item['name']=value
+        elif 'Brewery' in data.get('@type',[]):
+            data['additionalProperty'][0]['value']=answer
+        else:return m[0]
         return m[1]+json.dumps(data,ensure_ascii=False,indent=2)+m[3]
     s=re.sub(r'(<script type="application/ld\+json">)(.*?)(</script>)',faq,s,flags=re.S)
-    # Localized markup is complete before JavaScript runs.
-    s=s.replace("if (dict[key] != null) el.innerHTML", "if (['faq.a2','faq.q2','faq.q6'].includes(key)) return;\n          if (dict[key] != null) el.innerHTML")
-    s=re.sub(r'(<p data-i18n="faq.a2">).*?</p>',r'\g<1>'+answer+'</p><a class="faq-route" href="'+visit+'">'+details+' →</a>',s)
-    s=re.sub(r'(<p data-i18n="faq.a6">.*?</p>)',r'\g<1><a class="faq-route" href="#points-de-vente">'+shopLabel+' →</a>',s)
-    if l=='nl':
-        s=s.replace('Kun je de brouwerij bezoeken?', 'Kunt u de brouwerij bezoeken?').replace('Waar vind je de bieren?', 'Waar vindt u de bieren?')
     return s

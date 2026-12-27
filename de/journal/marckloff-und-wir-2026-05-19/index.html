@@ -537,6 +537,25 @@ body:not([data-check]):has(#nav .mobile-nav[open]) {overflow:auto}
   outline-offset: .15em;
 }
 #enquiry, #enquiry-trade { scroll-margin-block-start: 7rem; }
+
+/* Static arrivals receive a short marker instead of a frame around a whole chapter.
+   Explicit keyboard entry at the gate and interactive controls keep their rings. */
+#review-content :is(section,article,main,p,div)[tabindex="-1"]:focus {
+  outline: none;
+}
+#review-content :is(section,article,main,p,div)[tabindex="-1"]:focus-visible,
+#review-content h1[data-auto-heading]:focus-visible {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: left top;
+  background-size: 2rem 3px;
+}
+#age-entry .safety:lang(de), #review-content .safety:lang(de) {
+  padding-inline: .2em;
+  text-wrap: balance;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+}
 </style></head>
 <body>
   <!-- generated-journal-article -->

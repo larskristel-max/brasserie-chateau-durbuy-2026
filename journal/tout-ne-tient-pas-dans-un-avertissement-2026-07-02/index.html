@@ -538,6 +538,25 @@ body:not([data-check]):has(#nav .mobile-nav[open]) {overflow:auto}
 }
 #enquiry, #enquiry-trade { scroll-margin-block-start: 7rem; }
 
+/* Static arrivals receive a short marker instead of a frame around a whole chapter.
+   Explicit keyboard entry at the gate and interactive controls keep their rings. */
+#review-content :is(section,article,main,p,div)[tabindex="-1"]:focus {
+  outline: none;
+}
+#review-content :is(section,article,main,p,div)[tabindex="-1"]:focus-visible,
+#review-content h1[data-auto-heading]:focus-visible {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: left top;
+  background-size: 2rem 3px;
+}
+#age-entry .safety:lang(de), #review-content .safety:lang(de) {
+  padding-inline: .2em;
+  text-wrap: balance;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+}
+
 #age-entry .neutral-link{display:inline-flex;align-items:center;min-height:44px;font-size:.94rem;color:inherit;text-underline-offset:.2em}</style></head>
 <body data-check><div id="age-entry" role="dialog" aria-modal="true" tabindex="-1" aria-labelledby="age-title" aria-describedby="age-note"><div class="entry-wrap">
  <div class="locales"><span aria-current="page">FR</span><a lang="nl" hreflang="nl" href="/nl/journal/niet-alles-past-op-een-waarschuwing-2026-07-02/">NL</a><a lang="en" hreflang="en" href="/en/journal/not-everything-fits-on-a-warning-2026-07-02/">EN</a><a lang="de" hreflang="de" href="/de/journal/nicht-alles-passt-in-einen-warnhinweis-2026-07-02/">DE</a></div>
