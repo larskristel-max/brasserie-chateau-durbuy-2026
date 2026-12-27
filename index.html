@@ -3423,7 +3423,6 @@
       };
 
       const supportedLangs = ['fr', 'nl', 'en', 'de'];
-      const STORAGE_KEY = 'brasserie-lang';
 
       function getInitialLang() {
         const pathLang = window.location.pathname.split('/').filter(Boolean)[0];
@@ -3449,7 +3448,6 @@
           el.setAttribute('href', articlePrefix + slug + '/');
         });
         document.documentElement.setAttribute('lang', lang);
-        try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) { /* noop */ }
       }
 
       setLang(getInitialLang());

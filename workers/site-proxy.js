@@ -187,20 +187,16 @@ async function serve(request, url, env) {
 }
 
 // Fixed against the reviewed static templates, never derived from a response.
-// Review template changes before updating hashes. Only the public HTML
-// documents receive the Cloudflare Web Analytics allowances. The edge
-// appends a version segment to the beacon URL after the Worker responds.
-const BEACON = 'https://static.cloudflareinsights.com/beacon.min.js';
 const ENQUIRY = 'https://brasserie-reservations.brasseurduchateau.workers.dev/api/order-request';
 const LOCKED = "default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'";
 function publicPolicy(path, status) {
   const page = path.replace(/index\.html$/, '');
   if (status !== 200 || !PUBLIC_PAGES.has(page)) return LOCKED;
   const route = page.replace(/^\/(nl|en|de)\//, '/');
-  const connect = ['https://' + CANONICAL_HOST + '/cdn-cgi/rum'];
+  const connect = [];
   let script, style;
   if (route === '/') {
-    script = '4Jhym9Dh8DCVhmuUjeS6b23BMoVVdufdhIAYhq/X2SY=';
+    script = 'Tg284pyIcbl+fsuNRxga/tPdfmBqHIxuLUQVSmRKZdw=';
     style = page === '/' ? 'JBbZH/BLmLkWpMUyFkuaDn8fH4z00S3EkJxkS4nKZA4='
       : 'uqfxtALSq8rS1V6FTVTzCT4jlqoLUyCjfV/r59q32FQ=';
     connect.push(ENQUIRY);
@@ -215,10 +211,10 @@ function publicPolicy(path, status) {
   // The enquiry uses fetch. Native form submissions must never put the
   // guest's details into a URL if the page script fails to run.
   return [
-    LOCKED, 'script-src ' + (script ? hash(script) + ' ' : '') + BEACON + ' ' + BEACON + '/',
+    LOCKED, 'script-src ' + (script ? hash(script) : "'none'"),
     'style-src ' + (style ? hash(style) : ["/visiter-la-brasserie/","/nl/brouwerij-bezoeken/","/en/visit-the-brewery/","/de/brauerei-besuchen/"].includes(page) ? 'https://brasseriechateaudurbuy.be/src/assets/visit.css' : "'none'"),
     "script-src-attr 'none'", "style-src-attr 'none'",
-    "img-src 'self'", "font-src 'self'", 'connect-src ' + connect.join(' '),
+    "img-src 'self'", "font-src 'self'", 'connect-src ' + (connect.length ? connect.join(' ') : "'none'"),
     "frame-src 'none'", "object-src 'none'", "worker-src 'none'",
   ].join('; ');
 }

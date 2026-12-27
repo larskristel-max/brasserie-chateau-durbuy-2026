@@ -9,7 +9,6 @@ import pages from '../workers/public-paths.json' with { type: 'json' };
 const host = 'brasseriechateaudurbuy.be';
 const visits = ['/visiter-la-brasserie/', '/nl/brouwerij-bezoeken/', '/en/visit-the-brewery/', '/de/brauerei-besuchen/'];
 const locked = "default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'";
-const beacon = 'https://static.cloudflareinsights.com/beacon.min.js';
 const enquiry = 'https://brasserie-reservations.brasseurduchateau.workers.dev/api/order-request';
 const sha = 'a1'.repeat(20);
 const env = { PUBLIC_RELEASE_SHA: sha };
@@ -67,10 +66,10 @@ test('enforced policy matches reviewed local documents independently of upstream
     assert.deepEqual(links.map(match => match[1]), visit ? ['/src/assets/visit.css'] : [], page);
     const expected = [
       locked,
-      'script-src ' + (home ? hash(scripts[0][2]) + ' ' : '') + beacon + ' ' + beacon + '/',
+      'script-src ' + (home ? hash(scripts[0][2]) : "'none'"),
       'style-src ' + (visit ? `https://${host}/src/assets/visit.css` : hash(styles[0][1])),
       "script-src-attr 'none'", "style-src-attr 'none'", "img-src 'self'", "font-src 'self'",
-      `connect-src https://${host}/cdn-cgi/rum` + (home ? ' ' + enquiry : ''),
+      'connect-src ' + (home ? enquiry : "'none'"),
       "frame-src 'none'", "object-src 'none'", "worker-src 'none'",
     ].join('; ');
     for (const path of [page, page + 'index.html']) {
