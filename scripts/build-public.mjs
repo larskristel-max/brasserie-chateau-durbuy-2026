@@ -68,9 +68,9 @@ function safeFile(from, name) {
   return file;
 }
 
-function copyFile(from, to, name) {
+function copyFile(from, to, name, output = name) {
   const file = safeFile(from, name);
-  const target = join(to, name);
+  const target = join(to, output);
   mkdirSync(dirname(target), { recursive: true });
   copyFileSync(file, target, constants.COPYFILE_EXCL);
 }
@@ -83,7 +83,7 @@ function assertPublicPath(name) {
     /^(?:(?:de|en|nl)\/)?journal\/published-articles-2026-05-27\.json$/,
     /^src\/assets\/(?:fonts\/[a-z0-9-]+\.woff2|(?:journal\/)?[a-z0-9-]+\.(?:ico|png|jpg|webp))$/,
   ];
-  if (!visitPages.includes(name) && name !== 'src/assets/visit.css' && !allowed.some(pattern => pattern.test(name))) throw new Error('Unapproved release path');
+  if (!["mentions-legales/index.html", "confidentialite/index.html", "conditions-visites/index.html", "nl/wettelijke-informatie/index.html", "nl/privacy/index.html", "nl/bezoekvoorwaarden/index.html", "en/legal/index.html", "en/privacy/index.html", "en/visit-terms/index.html", "de/impressum/index.html", "de/datenschutz/index.html", "de/besuchsbedingungen/index.html", "src/assets/fonts/open-sans.ttf", "src/assets/fonts/OFL.txt"].includes(name) && !visitPages.includes(name) && name !== 'src/assets/visit.css' && !allowed.some(pattern => pattern.test(name))) throw new Error('Unapproved release path');
 }
 
 function checkSitemap(work) {
@@ -119,14 +119,17 @@ function build() {
   const out = join(scratch, 'out');
   try {
     // Rebuild without pre-existing localized pages, stale feeds or old redirects.
-    for (const name of [source, ...generators, ...visitPages, 'index.html', 'journal/index.html',
-      'fiche-officielle/index.html', 'data/beers.json', 'llms.txt', 'robots.txt']) {
-      copyFile(root, work, name);
+    const inputs = ["generate.py", "share.py", "visitor.py", "promotion.json", "arrival.json", "terms.json", "notices.json", "alcohol.json", "entry.js", "price-copy.json", "review.css"];
+    for (const name of [source, ...generators, 'data/beers.json', 'llms.txt', 'robots.txt',
+      ...inputs.map(name => 'scripts/visitor/' + name)]) copyFile(root, work, name);
+    for (const name of ['index.html', 'journal/index.html', 'fiche-officielle/index.html', ...visitPages]) {
+      copyFile(root, work, 'scripts/visitor/templates/' + name, name);
     }
     const ids = checkArticles(join(work, source));
     for (const script of generators) {
       execFileSync(process.execPath, [script], { cwd: work, stdio: 'inherit' });
     }
+    execFileSync('python3', ['-B', 'scripts/visitor/generate.py'], { cwd: work, stdio: 'inherit' });
     for (const name of publicReleasePaths({ includeRedirects: true })) {
       assertPublicPath(name);
       if (!routes.has(name)) {
@@ -150,7 +153,7 @@ function build() {
           }
         }
       }
-      for (const [asset] of text.matchAll(/\bsrc\/assets\/[\w./-]+\.(?:webp|png|jpe?g|ico|woff2?|svg|avif|gif|css)\b/gi)) {
+      for (const [asset] of text.matchAll(/\bsrc\/assets\/[\w./-]+\.(?:webp|png|jpe?g|ico|woff2?|ttf|svg|avif|gif|css)\b/gi)) {
         if (!routes.has(asset)) throw new Error('Unlisted asset referenced by ' + name);
       }
     }

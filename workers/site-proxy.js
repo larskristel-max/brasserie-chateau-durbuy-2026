@@ -83,6 +83,8 @@ export const LEGACY_REDIRECTS = {
 // through to the raw tree for guessed files, editor data or new page families.
 const PUBLIC_PAGES = new Set(pagePaths);
 const PUBLIC_FILES = new Set([
+  '/src/assets/fonts/open-sans.ttf',
+  '/src/assets/fonts/OFL.txt',
   '/src/assets/visit.css',
   '/robots.txt', '/llms.txt', '/sitemap.xml', '/data/beers.json',
   ...['', '/nl', '/en', '/de'].map(prefix => `${prefix}/journal/published-articles-2026-05-27.json`),
@@ -118,6 +120,7 @@ const CONTENT_TYPES = {
   png: 'image/png',
   txt: 'text/plain; charset=utf-8',
   webp: 'image/webp',
+  ttf: 'font/ttf',
   woff2: 'font/woff2',
   xml: 'application/xml; charset=utf-8',
 };
@@ -186,41 +189,89 @@ async function serve(request, url, env) {
   });
 }
 
-// Fixed against the reviewed static templates, never derived from a response.
-// Review template changes before updating hashes. Only the public HTML
-// documents receive the Cloudflare Web Analytics allowances. The edge
-// appends a version segment to the beacon URL after the Worker responds.
-const BEACON = 'https://static.cloudflareinsights.com/beacon.min.js';
-const ENQUIRY = 'https://brasserie-reservations.brasseurduchateau.workers.dev/api/order-request';
+// Allow only hashes from the reviewed build, independent of upstream bytes.
 const LOCKED = "default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'";
+const FIXED_POLICIES = [
+  "default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-wxs6P1m/65vXW0mROFpFSjk6xDjURfaSY4NDo+ziUT4=' 'sha256-yZuLH5w7rpKaDoOS1MkvlFtlBabJiLA2w/nImBb/304='; style-src 'sha256-/nwuDjYmHytDDsA7khj+9gX2ATrmZzeuEca3QdU6O/I=' 'sha256-cu/Ws4RAENRg4y8ZC0wuedB94tsZzS6HtfBPbka1E+g='; script-src-attr 'none'; style-src-attr 'none'; img-src 'self'; font-src 'self'; connect-src https://brasserie-reservations.brasseurduchateau.workers.dev/api/order-request; frame-src 'none'; object-src 'none'; worker-src 'none'",
+  "default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-wxs6P1m/65vXW0mROFpFSjk6xDjURfaSY4NDo+ziUT4=' 'sha256-yZuLH5w7rpKaDoOS1MkvlFtlBabJiLA2w/nImBb/304='; style-src 'sha256-fQAylyE8FZ0U5S+YcLwuBX3uJXvZEeVZoZmnOGFEP/Y=' 'sha256-cu/Ws4RAENRg4y8ZC0wuedB94tsZzS6HtfBPbka1E+g='; script-src-attr 'none'; style-src-attr 'none'; img-src 'self'; font-src 'self'; connect-src https://brasserie-reservations.brasseurduchateau.workers.dev/api/order-request; frame-src 'none'; object-src 'none'; worker-src 'none'",
+  "default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'; script-src 'none'; style-src 'sha256-6/sdeEaY930bkN/wACg2RHTCDseGjGpz7BkoLyKlaAk=' 'sha256-cu/Ws4RAENRg4y8ZC0wuedB94tsZzS6HtfBPbka1E+g='; script-src-attr 'none'; style-src-attr 'none'; img-src 'self'; font-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; worker-src 'none'",
+  "default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-yZuLH5w7rpKaDoOS1MkvlFtlBabJiLA2w/nImBb/304='; style-src 'sha256-qz2Hpk3j0s8aZ44sNuhy8QMFDvtOZUiv/e9rmNjp+Bc=' 'sha256-cu/Ws4RAENRg4y8ZC0wuedB94tsZzS6HtfBPbka1E+g='; script-src-attr 'none'; style-src-attr 'none'; img-src 'self'; font-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; worker-src 'none'",
+  "default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-yZuLH5w7rpKaDoOS1MkvlFtlBabJiLA2w/nImBb/304='; style-src 'sha256-AXiJbjfoBNRssA7x96X3rA8O0gpas2D89IRVWSLwHVQ=' 'sha256-cu/Ws4RAENRg4y8ZC0wuedB94tsZzS6HtfBPbka1E+g='; script-src-attr 'none'; style-src-attr 'none'; img-src 'self'; font-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; worker-src 'none'",
+  "default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'; script-src 'none'; style-src 'sha256-AXiJbjfoBNRssA7x96X3rA8O0gpas2D89IRVWSLwHVQ=' 'sha256-cu/Ws4RAENRg4y8ZC0wuedB94tsZzS6HtfBPbka1E+g='; script-src-attr 'none'; style-src-attr 'none'; img-src 'self'; font-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; worker-src 'none'",
+  "default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-yZuLH5w7rpKaDoOS1MkvlFtlBabJiLA2w/nImBb/304='; style-src 'sha256-cu/Ws4RAENRg4y8ZC0wuedB94tsZzS6HtfBPbka1E+g=' https://brasseriechateaudurbuy.be/src/assets/visit.css; script-src-attr 'none'; style-src-attr 'none'; img-src 'self'; font-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; worker-src 'none'",
+  "default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-2AtAe6/mNGRsb8wjSwg4pu8d1d94K6TE7cT65RGAwTY='; style-src 'sha256-a+bsY2QfVNGHoUUyJ9Cf0ajz//3mPBRONRabjbUYQjw=' 'sha256-cu/Ws4RAENRg4y8ZC0wuedB94tsZzS6HtfBPbka1E+g='; script-src-attr 'none'; style-src-attr 'none'; img-src 'self'; font-src 'self'; connect-src https://brasserie-reservations.brasseurduchateau.workers.dev/api/order-request; frame-src 'none'; object-src 'none'; worker-src 'none'",
+  "default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'; script-src 'none'; style-src 'sha256-cu/Ws4RAENRg4y8ZC0wuedB94tsZzS6HtfBPbka1E+g='; script-src-attr 'none'; style-src-attr 'none'; img-src 'self'; font-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; worker-src 'none'",
+  "default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-/nwioFufIS8LdDS+74MSpuNgJPvtYXffKV2qT7i+uqA='; style-src 'sha256-a+bsY2QfVNGHoUUyJ9Cf0ajz//3mPBRONRabjbUYQjw=' 'sha256-cu/Ws4RAENRg4y8ZC0wuedB94tsZzS6HtfBPbka1E+g='; script-src-attr 'none'; style-src-attr 'none'; img-src 'self'; font-src 'self'; connect-src https://brasserie-reservations.brasseurduchateau.workers.dev/api/order-request; frame-src 'none'; object-src 'none'; worker-src 'none'",
+  "default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-KOz2KUysVRaA3d9/+6sAhIMmCq08tJoDaj1ZHKDpDxg='; style-src 'sha256-a+bsY2QfVNGHoUUyJ9Cf0ajz//3mPBRONRabjbUYQjw=' 'sha256-cu/Ws4RAENRg4y8ZC0wuedB94tsZzS6HtfBPbka1E+g='; script-src-attr 'none'; style-src-attr 'none'; img-src 'self'; font-src 'self'; connect-src https://brasserie-reservations.brasseurduchateau.workers.dev/api/order-request; frame-src 'none'; object-src 'none'; worker-src 'none'",
+  "default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-Zn4rFQeDm9K/1wqaUHwkZbjwGrtj+NsjSzBgRJvfVXE='; style-src 'sha256-a+bsY2QfVNGHoUUyJ9Cf0ajz//3mPBRONRabjbUYQjw=' 'sha256-cu/Ws4RAENRg4y8ZC0wuedB94tsZzS6HtfBPbka1E+g='; script-src-attr 'none'; style-src-attr 'none'; img-src 'self'; font-src 'self'; connect-src https://brasserie-reservations.brasseurduchateau.workers.dev/api/order-request; frame-src 'none'; object-src 'none'; worker-src 'none'"
+];
+const INDEX = {
+  "/": 0,
+  "/nl/": 1,
+  "/en/": 1,
+  "/de/": 1,
+  "/fiche-officielle/": 2,
+  "/journal/": 3,
+  "/nl/journal/": 3,
+  "/en/journal/": 3,
+  "/de/journal/": 3,
+  "/journal/il-pleut-de-nouveau-2026-08-18/": 4,
+  "/journal/lancement-gamme-chateau-durbuy-2026-07-30/": 4,
+  "/journal/tout-ne-tient-pas-dans-un-avertissement-2026-07-02/": 4,
+  "/journal/le-houblon-et-nous-2026-06-03/": 5,
+  "/journal/quand-le-grain-manque-2026-05-26/": 5,
+  "/journal/avant-letiquette-finale-2026-05-20/": 5,
+  "/journal/marckloff-et-nous-2026-05-19/": 5,
+  "/journal/les-anciennes-ecuries-2026-05-18/": 5,
+  "/journal/une-biere-dici-2026-05-17/": 4,
+  "/nl/journal/het-regent-weer-2026-08-18/": 4,
+  "/nl/journal/lancering-bieren-chateau-durbuy-2026-07-30/": 4,
+  "/nl/journal/niet-alles-past-op-een-waarschuwing-2026-07-02/": 4,
+  "/nl/journal/hop-en-wij-2026-06-03/": 5,
+  "/nl/journal/wanneer-graan-schaars-wordt-2026-05-26/": 5,
+  "/nl/journal/nog-voor-het-definitieve-etiket-2026-05-20/": 5,
+  "/nl/journal/marckloff-en-wij-2026-05-19/": 5,
+  "/nl/journal/de-voormalige-stallen-2026-05-18/": 5,
+  "/nl/journal/een-bier-van-hier-2026-05-17/": 4,
+  "/en/journal/its-raining-again-2026-08-18/": 4,
+  "/en/journal/chateau-beers-launched-2026-07-30/": 4,
+  "/en/journal/not-everything-fits-on-a-warning-2026-07-02/": 4,
+  "/en/journal/hops-and-us-2026-06-03/": 5,
+  "/en/journal/when-grain-is-scarce-2026-05-26/": 5,
+  "/en/journal/before-the-label-is-final-2026-05-20/": 5,
+  "/en/journal/marckloff-and-us-2026-05-19/": 5,
+  "/en/journal/the-former-stables-2026-05-18/": 5,
+  "/en/journal/a-beer-from-here-2026-05-17/": 4,
+  "/de/journal/es-regnet-wieder-2026-08-18/": 4,
+  "/de/journal/biere-des-schlosses-lanciert-2026-07-30/": 4,
+  "/de/journal/nicht-alles-passt-in-einen-warnhinweis-2026-07-02/": 4,
+  "/de/journal/der-hopfen-und-wir-2026-06-03/": 5,
+  "/de/journal/wenn-das-getreide-knapp-wird-2026-05-26/": 5,
+  "/de/journal/bevor-das-etikett-endgueltig-ist-2026-05-20/": 5,
+  "/de/journal/marckloff-und-wir-2026-05-19/": 5,
+  "/de/journal/die-frueheren-stallungen-2026-05-18/": 5,
+  "/de/journal/ein-bier-von-hier-2026-05-17/": 4,
+  "/visiter-la-brasserie/": 6,
+  "/nl/brouwerij-bezoeken/": 6,
+  "/en/visit-the-brewery/": 6,
+  "/de/brauerei-besuchen/": 6,
+  "/mentions-legales/": 7,
+  "/confidentialite/": 8,
+  "/conditions-visites/": 8,
+  "/nl/wettelijke-informatie/": 9,
+  "/nl/privacy/": 8,
+  "/nl/bezoekvoorwaarden/": 8,
+  "/en/legal/": 10,
+  "/en/privacy/": 8,
+  "/en/visit-terms/": 8,
+  "/de/impressum/": 11,
+  "/de/datenschutz/": 8,
+  "/de/besuchsbedingungen/": 8
+};
 function publicPolicy(path, status) {
-  const page = path.replace(/index\.html$/, '');
+  const page = path.replace(/index[.]html$/, '');
   if (status !== 200 || !PUBLIC_PAGES.has(page)) return LOCKED;
-  const route = page.replace(/^\/(nl|en|de)\//, '/');
-  const connect = ['https://' + CANONICAL_HOST + '/cdn-cgi/rum'];
-  let script, style;
-  if (route === '/') {
-    script = '4Jhym9Dh8DCVhmuUjeS6b23BMoVVdufdhIAYhq/X2SY=';
-    style = page === '/' ? 'JBbZH/BLmLkWpMUyFkuaDn8fH4z00S3EkJxkS4nKZA4='
-      : 'uqfxtALSq8rS1V6FTVTzCT4jlqoLUyCjfV/r59q32FQ=';
-    connect.push(ENQUIRY);
-  } else if (route === '/journal/') {
-    style = 'qz2Hpk3j0s8aZ44sNuhy8QMFDvtOZUiv/e9rmNjp+Bc=';
-  } else if (route.startsWith('/journal/')) {
-    style = 'AXiJbjfoBNRssA7x96X3rA8O0gpas2D89IRVWSLwHVQ=';
-  } else if (route === '/fiche-officielle/') {
-    style = '6/sdeEaY930bkN/wACg2RHTCDseGjGpz7BkoLyKlaAk=';
-  }
-  const hash = digest => "'sha256-" + digest + "'";
-  // The enquiry uses fetch. Native form submissions must never put the
-  // guest's details into a URL if the page script fails to run.
-  return [
-    LOCKED, 'script-src ' + (script ? hash(script) + ' ' : '') + BEACON + ' ' + BEACON + '/',
-    'style-src ' + (style ? hash(style) : ["/visiter-la-brasserie/","/nl/brouwerij-bezoeken/","/en/visit-the-brewery/","/de/brauerei-besuchen/"].includes(page) ? 'https://brasseriechateaudurbuy.be/src/assets/visit.css' : "'none'"),
-    "script-src-attr 'none'", "style-src-attr 'none'",
-    "img-src 'self'", "font-src 'self'", 'connect-src ' + connect.join(' '),
-    "frame-src 'none'", "object-src 'none'", "worker-src 'none'",
-  ].join('; ');
+  return FIXED_POLICIES[INDEX[page]] || LOCKED;
 }
 
 export default {

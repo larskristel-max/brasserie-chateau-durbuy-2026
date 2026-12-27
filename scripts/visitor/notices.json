@@ -1,0 +1,318 @@
+{
+  "fr": {
+    "legalTitle": "Mentions légales",
+    "privacyTitle": "Politique de confidentialité",
+    "legal": [
+      [
+        "Éditeur du site",
+        "La Brasserie du Château de Durbuy, société à responsabilité limitée (SRL), édite le site brasseriechateaudurbuy.be.",
+        "Siège social et établissement · Rue du Comte Théodule d’Ursel 2, 6940 Durbuy, Belgique.",
+        "Numéro d’entreprise (BCE) 0553.910.976",
+        "RPM Tribunal de l’entreprise de Liège, division Marche-en-Famenne",
+        "TVA BE 0553.910.976",
+        "Sécurité alimentaire · Agence fédérale pour la sécurité de la chaîne alimentaire (AFSCA) · pointdecontact@favv-afsca.be"
+      ],
+      [
+        "Questions et réclamations",
+        "Pour connaître nos prix ou nos disponibilités, poser une autre question ou déposer une réclamation, écrivez à info@brasseriechateaudurbuy.be.",
+        "Vous pouvez aussi nous écrire par courrier à La Brasserie du Château de Durbuy SRL, Rue du Comte Théodule d’Ursel 2, 6940 Durbuy, Belgique. Vous n’avez pas à confirmer votre âge pour nous contacter par e-mail ou par courrier."
+      ],
+      [
+        "Visiter la brasserie",
+        "Les visites se font sur rendez-vous. Une demande par e-mail ne réserve pas de place. Attendez la confirmation écrite et suivez les indications reçues pour rejoindre le groupe. Le château est privé."
+      ]
+    ],
+    "privacy": [
+      [
+        "Qui est responsable de vos données ?",
+        "La Brasserie du Château de Durbuy SRL est responsable du traitement de vos données lorsque vous consultez ce site ou nous contactez. Pour toute question ou pour exercer vos droits, écrivez à info@brasseriechateaudurbuy.be ou à La Brasserie du Château de Durbuy SRL, Rue du Comte Théodule d’Ursel 2, 6940 Durbuy, Belgique."
+      ],
+      [
+        "Questions et demandes de prix",
+        "Nous utilisons vos coordonnées et votre message pour vous répondre. Sans votre nom, votre adresse e-mail et votre message, le formulaire ne peut pas être envoyé. Il transmet aussi la langue du site et le type de demande. Le téléphone est facultatif. Pour une demande professionnelle, le numéro de TVA est facultatif aussi. Si ce numéro est nécessaire pour la facture, nous pourrons vous le demander plus tard.",
+        "Si nous ne pouvons pas confirmer la réception de votre demande, nous vous proposerons de nous l’envoyer directement depuis votre messagerie."
+      ],
+      [
+        "Demandes de visite par e-mail",
+        "Pour vérifier les disponibilités et vous répondre, nous vous demandons uniquement le nom et l’adresse e-mail de la personne qui organise la visite, la date souhaitée, le nombre de personnes et la langue souhaitée pour la visite. S’il manque une précision, nous devrons peut-être vous recontacter.",
+        "Vous pouvez nous poser vos questions sur l’accessibilité ou les allergènes. Merci de ne pas envoyer de noms de participants ni de données médicales."
+      ],
+      [
+        "Pourquoi pouvons-nous utiliser ces données ?",
+        "Si vous nous demandez un devis ou une visite pour votre propre compte, nous utilisons les données nécessaires pour préparer le contrat à votre demande puis, si vous le concluez, pour l’exécuter (art. 6, § 1, b du RGPD).",
+        "Pour les questions générales ou si vous représentez un groupe ou une entreprise, notre intérêt légitime est de vous répondre et de coordonner le suivi. Si un organisateur vous désigne comme personne de contact, nous utilisons à cette fin le nom et les coordonnées qu’il nous communique (art. 6, § 1, f).",
+        "Nous traitons les justificatifs exigés par nos obligations comptables et fiscales (art. 6, § 1, c). En cas de litige, nous avons un intérêt légitime à conserver les éléments utiles à la défense de nos droits (art. 6, § 1, f).",
+        "Nous traitons votre demande d’exercice de droits et notre réponse pour respecter nos obligations en matière de protection des données et documenter le suivi de votre demande (article 6, paragraphe 1, point c du RGPD)."
+      ],
+      [
+        "Fonctionnement du site et stockage dans le navigateur",
+        "Nous avons un intérêt légitime à afficher les pages, à prévenir les abus et à résoudre les incidents (art. 6, § 1, f). Nous utilisons notamment l’adresse IP, la page demandée et les informations techniques du navigateur. Les contrôles automatiques peuvent bloquer des envois répétés. Vous pouvez alors nous écrire par e-mail.",
+        "La langue dépend de l’adresse de la page. Nous n’enregistrons pas automatiquement votre préférence de langue sur votre appareil et n’utilisons pas d’outil facultatif de mesure d’audience dans votre navigateur.",
+        "Si vous déclarez avoir au moins 18 ans, votre navigateur mémorise uniquement cette réponse positive pour la session en cours dans cet onglet, même si vous rechargez la page. Cela évite de vous reposer la question sur les pages publicitaires. Si le stockage est bloqué, la question peut réapparaître.",
+        "Cette déclaration ne vérifie pas votre âge. Nous ne demandons ni date de naissance ni pièce d’identité sur le site. Vous pouvez consulter les coordonnées, les mentions légales et cette politique sans répondre."
+      ],
+      [
+        "Qui reçoit vos données ?",
+        "Selon votre demande, les personnes chargées des ventes, des visites ou de la comptabilité ont accès aux données utiles. Cloudflare assure la diffusion et la protection du site et traite les envois du formulaire. Nous utilisons Resend pour envoyer ces messages par e-mail.",
+        "Si vous écrivez directement à info@brasseriechateaudurbuy.be, votre message passe par votre service de messagerie et par Cloudflare Email Routing, qui le redirige vers notre boîte de réception.",
+        "Nous recevons les demandes dans Gmail, le service de messagerie de Google. Google indique que les données peuvent être traitées en dehors de l’Espace économique européen, notamment aux États-Unis. Pour les transferts concernés, Google indique s’appuyer sur le cadre de protection des données UE–États-Unis ou sur des clauses contractuelles types.",
+        "Resend indique stocker les messages envoyés par son service et les journaux d’envoi aux États-Unis, hors de l’Espace économique européen. Ses conditions prévoient les clauses contractuelles types de la Commission européenne. Cloudflare prévoit le cadre de protection des données UE–États-Unis pour les transferts couverts par la décision d’adéquation et des clauses types pour les autres transferts concernés. Vous pouvez nous demander une copie des garanties applicables."
+      ],
+      [
+        "Combien de temps conservons-nous vos données ?",
+        "Pour les courriels concernant une demande générale, nous comptons six mois à partir de la fin des échanges, lorsqu’aucun suivi n’est plus nécessaire. Pour les demandes de visite et les devis sans suite, nous comptons six mois à partir de la clôture du dossier, après vérification des éventuels paiements. Pour les visites effectuées, nous comptons trois ans à partir de la date de la visite.",
+        "Au début du mois qui suit l’échéance, nous examinons les messages un par un et supprimons ceux que nous n’avons plus à conserver. Cela peut ajouter environ un mois. Après leur suppression, les messages peuvent encore être récupérés dans la corbeille de Gmail pendant 30 jours au maximum.",
+        "Nous conservons les factures et les pièces comptables pendant les délais légaux. En cas de litige ou de remboursement en attente, nous conservons les seuls éléments nécessaires jusqu’au règlement du dossier et à l’expiration des délais applicables. Nous examinons séparément les annulations, les absences le jour de la visite, les réclamations, les demandes d’exercice de vos droits et les incidents."
+      ],
+      [
+        "Votre droit d’opposition",
+        "Vous pouvez vous opposer à un traitement fondé sur notre intérêt légitime pour des raisons liées à votre situation particulière. Écrivez à info@brasseriechateaudurbuy.be. Nous examinerons votre opposition et vous répondrons."
+      ],
+      [
+        "Vos autres droits",
+        "Vous pouvez demander l’accès à vos données, une copie et la correction des erreurs. Selon les conditions prévues par le RGPD, vous pouvez aussi demander l’effacement, la limitation du traitement ou la portabilité de vos données. Si un traitement repose sur votre consentement, vous pouvez le retirer à tout moment sans remettre en cause la licéité du traitement antérieur.",
+        "Adressez vos demandes ou réclamations concernant vos données à info@brasseriechateaudurbuy.be. Si nécessaire, nous vérifierons votre identité avant de communiquer ou d’effacer des données. Nous gardons une trace succincte de la demande et de la suite donnée.",
+        "Vous pouvez introduire une réclamation auprès de l’Autorité de protection des données belge (www.autoriteprotectiondonnees.be) ou de l’autorité compétente, notamment dans le pays de l’Union européenne où vous résidez, travaillez ou estimez qu’une infraction a eu lieu."
+      ]
+    ],
+    "short": "La Brasserie du Château de Durbuy SRL utilise vos coordonnées et votre message pour vous répondre. Le téléphone et, pour les professionnels, le numéro de TVA sont facultatifs.",
+    "mailShort": "La Brasserie du Château de Durbuy SRL utilise les coordonnées de l’organisateur et les détails de la visite pour vérifier les disponibilités et vous répondre. Indiquez le nombre de personnes sans joindre de liste de noms ni de données médicales."
+  },
+  "nl": {
+    "legalTitle": "Wettelijke informatie",
+    "privacyTitle": "Privacyverklaring",
+    "legal": [
+      [
+        "Uitgever van deze website",
+        "La Brasserie du Château de Durbuy, een Belgische besloten vennootschap (SRL), beheert brasseriechateaudurbuy.be.",
+        "Maatschappelijke zetel en vestiging · Rue du Comte Théodule d’Ursel 2, 6940 Durbuy, België.",
+        "Ondernemingsnummer (KBO) 0553.910.976",
+        "RPR Tribunal de l’entreprise de Liège, division Marche-en-Famenne",
+        "Btw BE 0553.910.976",
+        "Voedselveiligheid · Federaal Agentschap voor de Veiligheid van de Voedselketen (FAVV) · pointdecontact@favv-afsca.be"
+      ],
+      [
+        "Vragen en klachten",
+        "Hebt u een vraag over prijzen of beschikbaarheid, een andere vraag of een klacht? Mail dan naar info@brasseriechateaudurbuy.be.",
+        "U kunt ook een brief sturen naar La Brasserie du Château de Durbuy SRL, Rue du Comte Théodule d’Ursel 2, 6940 Durbuy, België. U hoeft uw leeftijd niet te bevestigen om ons per e-mail of per post te bereiken."
+      ],
+      [
+        "De brouwerij bezoeken",
+        "Een bezoek kan alleen op afspraak. Met een aanvraag per e-mail hebt u nog geen plaats gereserveerd. Wacht op de schriftelijke bevestiging en volg de aanwijzingen voor het ontmoetingspunt. Het kasteel is privé."
+      ]
+    ],
+    "privacy": [
+      [
+        "Wie is verantwoordelijk voor uw gegevens?",
+        "La Brasserie du Château de Durbuy SRL is de verwerkingsverantwoordelijke wanneer u deze website bezoekt of contact met ons opneemt. Hebt u vragen of wilt u uw rechten uitoefenen? Mail dan naar info@brasseriechateaudurbuy.be of schrijf naar La Brasserie du Château de Durbuy SRL, Rue du Comte Théodule d’Ursel 2, 6940 Durbuy, België."
+      ],
+      [
+        "Vragen en offertes",
+        "We gebruiken uw contactgegevens en bericht om u te antwoorden. Zonder uw naam, e-mailadres en bericht kunt u het formulier niet verzenden. Het formulier stuurt ook de taal van de website en het soort aanvraag mee. U kiest zelf of u uw telefoonnummer opgeeft. Bij een zakelijke aanvraag is ook uw btw-nummer optioneel. Als we het nummer voor de factuur nodig hebben, kunnen we het later opvragen.",
+        "Als we niet kunnen bevestigen dat we uw aanvraag hebben ontvangen, bieden we u de mogelijkheid om ze rechtstreeks via uw e-mailprogramma te versturen."
+      ],
+      [
+        "Een bezoek aanvragen per e-mail",
+        "Om de beschikbaarheid te controleren en u te antwoorden, vragen we alleen de naam en het e-mailadres van de organisator, de gewenste datum, het aantal personen en de gewenste taal van de rondleiding. Ontbreken er gegevens, dan moeten we misschien eerst meer informatie vragen.",
+        "Stel gerust vragen over toegankelijkheid of allergenen. Stuur geen namen van deelnemers of medische gegevens mee."
+      ],
+      [
+        "Waarom mogen we uw gegevens gebruiken?",
+        "Vraagt u voor uzelf een offerte of een bezoek aan, dan gebruiken we de nodige gegevens om op uw verzoek een overeenkomst voor te bereiden. Sluit u die overeenkomst, dan gebruiken we de gegevens om ze uit te voeren (art. 6, lid 1, b AVG).",
+        "Bij algemene vragen en contact met vertegenwoordigers van een groep of bedrijf hebben we een gerechtvaardigd belang om de aanvraag te beantwoorden en op te volgen. Duidt een organisator u aan als contactpersoon, dan gebruiken we daarvoor de naam en contactgegevens die we van die organisator krijgen (art. 6, lid 1, f).",
+        "We verwerken de bewijsstukken die onze boekhoudkundige en fiscale verplichtingen vereisen (art. 6, lid 1, c). Bij een geschil hebben we een gerechtvaardigd belang om het nodige bewijs te bewaren om onze rechten te verdedigen (art. 6, lid 1, f).",
+        "We verwerken uw verzoek om uw rechten uit te oefenen en ons antwoord om onze verplichtingen inzake gegevensbescherming na te komen en de behandeling van uw verzoek te documenteren (artikel 6, lid 1, punt c AVG)."
+      ],
+      [
+        "Werking van de website en opslag in uw browser",
+        "We hebben een gerechtvaardigd belang om de website beschikbaar te houden, misbruik te voorkomen en storingen te verhelpen (art. 6, lid 1, f). Daarvoor gebruiken we onder meer uw IP-adres, de opgevraagde pagina en technische browsergegevens. Automatische controles kunnen herhaalde inzendingen blokkeren. U kunt ons dan mailen.",
+        "Het webadres bepaalt de taal van de pagina. We slaan uw taalvoorkeur niet automatisch op uw apparaat op en gebruiken in uw browser geen optionele hulpmiddelen om bezoekersstatistieken te verzamelen.",
+        "Als u verklaart dat u minstens 18 jaar bent, onthoudt uw browser alleen dat bevestigende antwoord voor de duur van de sessie in dit tabblad, ook als u de pagina vernieuwt. Zo hoeft u de vraag op andere pagina’s met reclame niet opnieuw te beantwoorden. Als uw browser de opslag blokkeert, kan de vraag opnieuw verschijnen.",
+        "Met deze verklaring kunnen we uw leeftijd niet controleren. Op de website vragen we geen geboortedatum of identiteitsbewijs. U kunt de contactgegevens, de wettelijke informatie en deze privacyverklaring zonder antwoord bekijken."
+      ],
+      [
+        "Wie ontvangt uw gegevens?",
+        "Afhankelijk van uw vraag krijgen de medewerkers die instaan voor de verkoop, bezoeken of boekhouding toegang tot de nodige gegevens. Cloudflare levert en beveiligt de website en verwerkt de formulieren. We gebruiken Resend om de berichten uit het formulier per e-mail te versturen.",
+        "Als u rechtstreeks naar info@brasseriechateaudurbuy.be mailt, gaat uw bericht via uw eigen e-maildienst naar Cloudflare Email Routing. Die dienst stuurt het door naar onze mailbox.",
+        "We ontvangen aanvragen via Gmail, de e-maildienst van Google. Volgens Google kunnen gegevens buiten de Europese Economische Ruimte worden verwerkt, ook in de Verenigde Staten. Google vermeldt voor de betrokken doorgiften het EU-VS-kader voor gegevensbescherming of standaardcontractbepalingen.",
+        "Volgens Resend worden berichten die via die dienst worden verzonden en de bijbehorende verzendlogboeken opgeslagen in de Verenigde Staten, buiten de Europese Economische Ruimte. De voorwaarden van Resend bevatten de standaardcontractbepalingen van de Europese Commissie. Voor doorgiften die onder het adequaatheidsbesluit vallen, voorziet Cloudflare in het EU-VS-kader voor gegevensbescherming. Voor andere relevante doorgiften voorziet Cloudflare in standaardcontractbepalingen. U kunt ons een kopie van de toepasselijke waarborgen vragen."
+      ],
+      [
+        "Hoe lang bewaren we uw gegevens?",
+        "Voor e-mails over algemene vragen rekenen we zes maanden vanaf het einde van de correspondentie, zodra er geen opvolging meer nodig is. Voor bezoekaanvragen en offertes zonder vervolg rekenen we zes maanden vanaf de afsluiting van het dossier, na controle van eventuele betalingen. Voor bezoeken die hebben plaatsgevonden, rekenen we drie jaar vanaf de bezoekdatum.",
+        "Aan het begin van de maand die volgt op het verstrijken van de termijn, beoordelen we de berichten een voor een en verwijderen we de berichten die we niet meer hoeven te bewaren. Dat kan ongeveer een maand extra duren. Na verwijdering kunnen de berichten nog maximaal 30 dagen uit de prullenbak van Gmail worden teruggehaald.",
+        "We bewaren facturen en boekhoudkundige stukken gedurende de wettelijke termijnen. Bij een geschil of een openstaande terugbetaling bewaren we alleen de nodige stukken tot de zaak is afgehandeld en de toepasselijke termijnen zijn verstreken. We beoordelen annuleringen, gevallen waarin bezoekers niet komen opdagen, klachten, verzoeken om uw rechten uit te oefenen en incidenten afzonderlijk."
+      ],
+      [
+        "Uw recht van bezwaar",
+        "Om redenen die verband houden met uw specifieke situatie kunt u bezwaar maken tegen een verwerking op grond van ons gerechtvaardigd belang. Mail naar info@brasseriechateaudurbuy.be. We beoordelen uw bezwaar en antwoorden u."
+      ],
+      [
+        "Uw andere rechten",
+        "U kunt inzage in uw gegevens, een kopie en verbetering van fouten vragen. Onder de voorwaarden van de AVG kunt u ook vragen om gegevenswissing, beperking van de verwerking of overdraagbaarheid van uw gegevens. Berust een verwerking op uw toestemming, dan kunt u die op elk moment intrekken. De verwerking vóór de intrekking blijft rechtmatig.",
+        "Stuur privacyverzoeken of klachten naar info@brasseriechateaudurbuy.be. Zo nodig controleren we uw identiteit voordat we gegevens verstrekken of wissen. We houden kort bij wat u vroeg en hoe we uw verzoek hebben afgehandeld.",
+        "U kunt een klacht indienen bij de Belgische Gegevensbeschermingsautoriteit (www.gegevensbeschermingsautoriteit.be) of bij een bevoegde toezichthouder, bijvoorbeeld in het EU-land waar u woont, werkt of waar de vermeende inbreuk plaatsvond."
+      ]
+    ],
+    "short": "La Brasserie du Château de Durbuy SRL gebruikt uw contactgegevens en bericht om u te antwoorden. Uw telefoonnummer en, bij zakelijke aanvragen, uw btw-nummer zijn optioneel.",
+    "mailShort": "La Brasserie du Château de Durbuy SRL gebruikt de contactgegevens van de organisator en de details van het bezoek om de beschikbaarheid te controleren en u te antwoorden. Vermeld het aantal personen zonder namenlijst of medische gegevens."
+  },
+  "en": {
+    "legalTitle": "Legal notice",
+    "privacyTitle": "Privacy policy",
+    "legal": [
+      [
+        "Website operator",
+        "La Brasserie du Château de Durbuy, a Belgian private limited company (SRL), operates brasseriechateaudurbuy.be.",
+        "Registered office and business address · Rue du Comte Théodule d’Ursel 2, 6940 Durbuy, Belgium.",
+        "Enterprise number (BCE) 0553.910.976",
+        "Register of legal entities · RPM Tribunal de l’entreprise de Liège, division Marche-en-Famenne",
+        "VAT BE 0553.910.976",
+        "Food safety · Federal Agency for the Safety of the Food Chain (AFSCA) · pointdecontact@favv-afsca.be"
+      ],
+      [
+        "Questions and complaints",
+        "For prices, availability, other questions or complaints, email info@brasseriechateaudurbuy.be.",
+        "You can also write to La Brasserie du Château de Durbuy SRL, Rue du Comte Théodule d’Ursel 2, 6940 Durbuy, Belgium. You do not need to confirm your age to contact us by email or post."
+      ],
+      [
+        "Visiting the brewery",
+        "Visits are by appointment. An email enquiry does not reserve a place. Please wait for written confirmation and follow the meeting instructions you receive. The castle is private."
+      ]
+    ],
+    "privacy": [
+      [
+        "Who is responsible for your data?",
+        "La Brasserie du Château de Durbuy SRL is the data controller when you visit this website or contact us. For questions or to exercise your rights, email info@brasseriechateaudurbuy.be or write to La Brasserie du Château de Durbuy SRL, Rue du Comte Théodule d’Ursel 2, 6940 Durbuy, Belgium."
+      ],
+      [
+        "Questions and quotes",
+        "We use your contact details and message to reply. You need to enter your name, email address and message to submit the form. It also sends the page language and type of enquiry. Your phone number is optional. For trade enquiries, your VAT number is also optional. If we need it for invoicing, we can ask for it later.",
+        "If we cannot confirm delivery of your enquiry, we’ll offer you the option to send it directly through your email application."
+      ],
+      [
+        "Visit enquiries by email",
+        "To check availability and reply, we ask only for the organiser’s name and email address, preferred date, group size and preferred tour language. If any of these details are missing, we may need to ask you for them first.",
+        "We welcome questions about accessibility and allergens. Please leave out guest names and medical information."
+      ],
+      [
+        "Our legal grounds",
+        "If you request a quote or a visit for yourself, we use the details needed to take steps at your request before entering into a contract and to perform it if you go ahead (GDPR Article 6(1)(b)).",
+        "For general enquiries and contacts representing groups or businesses, we have a legitimate interest in answering questions and coordinating follow-up. If an organiser names you as the contact, we use the name and contact details they give us for this purpose (Article 6(1)(f)).",
+        "We process records required by accounting and tax law (Article 6(1)(c)). In a dispute, we have a legitimate interest in retaining relevant evidence to defend our rights (Article 6(1)(f)).",
+        "We use your request to exercise your rights and our response to comply with our data protection obligations and to document how we handled your request (GDPR Article 6(1)(c))."
+      ],
+      [
+        "Site operation and browser storage",
+        "We have a legitimate interest in delivering pages, preventing misuse and resolving incidents (Article 6(1)(f)). We use information such as your IP address, the page requested and technical details about your browser. Automated checks may block repeated submissions. You can email us instead.",
+        "The page address determines the language. We do not automatically save your language preference on your device or run optional audience analytics in your browser.",
+        "If you declare that you are 18 or over, your browser remembers only that positive answer for the current tab’s session, including when you reload the page. This avoids repeating the question on pages with advertising. If your browser blocks storage, the question may appear again.",
+        "The declaration does not verify your age. We ask for neither your date of birth nor an identity document on the website. You can read our contact details, legal notice and privacy policy without answering."
+      ],
+      [
+        "Who receives your data?",
+        "Depending on your enquiry, staff handling sales, visits or accounts can access relevant information. Cloudflare delivers and protects the website and processes form submissions. We use Resend to send form messages by email.",
+        "When you email info@brasseriechateaudurbuy.be directly, your email provider sends the message to Cloudflare Email Routing, which forwards it to our mailbox.",
+        "We receive enquiries in Gmail, Google’s email service. Google says it may process data outside the European Economic Area, including in the United States. For relevant transfers, Google describes using the EU–US Data Privacy Framework or standard contractual clauses.",
+        "Resend says it stores messages sent through its service and their delivery logs in the United States, outside the European Economic Area. Its terms include the European Commission’s standard contractual clauses. Cloudflare’s terms provide for the EU–US Data Privacy Framework where the adequacy decision covers the transfer and standard clauses for other restricted transfers. You can ask us for a copy of the applicable safeguards."
+      ],
+      [
+        "How long do we keep your data?",
+        "For emails about general enquiries, we count six months from the end of the conversation, when no further action is due. For unsuccessful visit enquiries and quotes, we count six months from the date we close the case after checking any payments. For completed visits, we count three years from the actual visit date.",
+        "At the start of the month after each period ends, we review messages individually and delete those we no longer need to keep. This can add about a month. Messages can still be recovered from Gmail’s Trash for up to 30 days after deletion.",
+        "We keep invoices and accounting records for the periods required by law. For a dispute or an outstanding refund, we keep only the necessary records until the matter is resolved and the applicable deadlines have passed. We review cancellations, no-shows, complaints, requests to exercise your rights and incidents separately."
+      ],
+      [
+        "Your right to object",
+        "You can object to processing based on our legitimate interests on grounds relating to your particular situation. Email info@brasseriechateaudurbuy.be. We will review your objection and reply."
+      ],
+      [
+        "Your other rights",
+        "You can request access to your data, a copy and correction of any errors. Where the GDPR allows, you can also request erasure, restriction of processing or data portability. If processing relies on consent, you can withdraw it at any time without affecting the lawfulness of earlier processing.",
+        "Send privacy requests or complaints to info@brasseriechateaudurbuy.be. If necessary, we will verify your identity before disclosing or deleting data. We keep a brief record of the request and its outcome.",
+        "You can lodge a complaint with the Belgian Data Protection Authority (www.autoriteprotectiondonnees.be) or another competent authority, including in the EU country where you live, work or believe a breach occurred."
+      ]
+    ],
+    "short": "La Brasserie du Château de Durbuy SRL uses your contact details and message to reply. Your phone number and, for trade enquiries, your VAT number are optional.",
+    "mailShort": "La Brasserie du Château de Durbuy SRL uses the organiser’s contact details and visit details to check availability and reply. Please send the group size without guest names or medical information."
+  },
+  "de": {
+    "legalTitle": "Impressum",
+    "privacyTitle": "Datenschutzerklärung",
+    "legal": [
+      [
+        "Betreiberin der Website",
+        "La Brasserie du Château de Durbuy, eine belgische Gesellschaft mit beschränkter Haftung (SRL), betreibt brasseriechateaudurbuy.be.",
+        "Gesellschaftssitz und Niederlassung · Rue du Comte Théodule d’Ursel 2, 6940 Durbuy, Belgien.",
+        "Unternehmensnummer (ZDU) 0553.910.976",
+        "Register der juristischen Personen · RPM Tribunal de l’entreprise de Liège, division Marche-en-Famenne",
+        "MwSt. BE 0553.910.976",
+        "Lebensmittelsicherheit · Föderalagentur für die Sicherheit der Nahrungsmittelkette (FASNK) · pointdecontact@favv-afsca.be"
+      ],
+      [
+        "Fragen und Beschwerden",
+        "Für Preisauskünfte, Fragen zur Verfügbarkeit, sonstige Anliegen oder Beschwerden schreiben Sie an info@brasseriechateaudurbuy.be.",
+        "Sie können auch per Post an La Brasserie du Château de Durbuy SRL, Rue du Comte Théodule d’Ursel 2, 6940 Durbuy, Belgien, schreiben. Für den Kontakt per E-Mail oder Post müssen Sie Ihr Alter nicht bestätigen."
+      ],
+      [
+        "Besuche in der Brauerei",
+        "Besuche sind nur nach Vereinbarung möglich. Mit einer Anfrage per E-Mail reservieren Sie noch keinen Platz. Bitte warten Sie auf die schriftliche Bestätigung und beachten Sie die Hinweise zum Treffpunkt. Das Schloss ist privat."
+      ]
+    ],
+    "privacy": [
+      [
+        "Wer ist für Ihre Daten verantwortlich?",
+        "La Brasserie du Château de Durbuy SRL ist für die Verarbeitung Ihrer Daten verantwortlich, wenn Sie diese Website besuchen oder uns kontaktieren. Bei Fragen oder zur Ausübung Ihrer Rechte schreiben Sie an info@brasseriechateaudurbuy.be oder an La Brasserie du Château de Durbuy SRL, Rue du Comte Théodule d’Ursel 2, 6940 Durbuy, Belgien."
+      ],
+      [
+        "Fragen und Angebote",
+        "Wir verwenden Ihre Kontaktdaten und Ihre Nachricht, um Ihnen zu antworten. Ohne Ihren Namen, Ihre E-Mail-Adresse und Ihre Nachricht lässt sich das Formular nicht absenden. Es übermittelt auch die Sprache der Seite und die Art der Anfrage. Ihre Telefonnummer ist freiwillig. Bei geschäftlichen Anfragen ist auch die Angabe der Mehrwertsteuernummer freiwillig. Falls wir die Nummer für die Rechnung benötigen, können wir später danach fragen.",
+        "Falls wir den Eingang Ihrer Anfrage nicht bestätigen können, bieten wir Ihnen an, sie direkt über Ihr E-Mail-Programm zu senden."
+      ],
+      [
+        "Besuche per E-Mail anfragen",
+        "Um die Verfügbarkeit zu prüfen und Ihnen zu antworten, fragen wir nur nach dem Namen und der E-Mail-Adresse der Person, die den Besuch organisiert, dem Wunschtermin, der Gruppengröße und der gewünschten Sprache der Führung. Fehlen Angaben, müssen wir gegebenenfalls nachfragen.",
+        "Fragen zur Barrierefreiheit oder zu Allergenen sind willkommen. Bitte senden Sie uns keine Namen der Teilnehmenden oder medizinischen Angaben."
+      ],
+      [
+        "Rechtsgrundlagen",
+        "Wenn Sie für sich selbst ein Angebot oder einen Besuch anfragen, verwenden wir die erforderlichen Daten, um auf Ihren Wunsch einen Vertrag vorzubereiten und ihn bei Abschluss zu erfüllen (Art. 6 Abs. 1 Buchst. b DSGVO).",
+        "Bei allgemeinen Fragen und im Kontakt mit Personen, die eine Gruppe oder ein Unternehmen vertreten, haben wir ein berechtigtes Interesse daran, Anfragen zu beantworten und weitere Schritte abzustimmen. Wenn die Gruppenleitung Sie als Ansprechperson nennt, verwenden wir dazu Ihren Namen und die Kontaktdaten, die wir von der Gruppenleitung erhalten (Art. 6 Abs. 1 Buchst. f).",
+        "Wir verarbeiten Belege, die wir aufgrund gesetzlicher Buchführungs- und Steuerpflichten benötigen (Art. 6 Abs. 1 Buchst. c). Bei Streitigkeiten haben wir ein berechtigtes Interesse daran, die nötigen Nachweise zur Verteidigung unserer Rechte aufzubewahren (Art. 6 Abs. 1 Buchst. f).",
+        "Wir verarbeiten Ihre Anfrage zur Ausübung Ihrer Rechte und unsere Antwort, um unsere Datenschutzpflichten zu erfüllen und die Bearbeitung Ihrer Anfrage zu dokumentieren (Art. 6 Abs. 1 Buchst. c DSGVO)."
+      ],
+      [
+        "Betrieb der Website und Speicherung im Browser",
+        "Wir haben ein berechtigtes Interesse daran, die Website bereitzustellen, Missbrauch zu verhindern und Störungen zu beheben (Art. 6 Abs. 1 Buchst. f). Dazu verwenden wir unter anderem Ihre IP-Adresse, die angeforderte Seite und technische Browserdaten. Automatische Prüfungen können wiederholte Übermittlungen blockieren. Sie erreichen uns dann per E-Mail.",
+        "Die Seitenadresse bestimmt die Sprache. Wir speichern Ihre Sprachwahl nicht automatisch auf Ihrem Gerät und setzen in Ihrem Browser keine optionalen Dienste zur Reichweitenmessung ein.",
+        "Wenn Sie erklären, dass Sie mindestens 18 Jahre alt sind, speichert Ihr Browser nur diese Bestätigung für die laufende Sitzung in diesem Tab. Sie bleibt auch beim Neuladen der Seite erhalten. So müssen Sie die Frage auf weiteren Seiten mit Werbung nicht erneut beantworten. Ist die Speicherung blockiert, kann die Frage wieder erscheinen.",
+        "Mit dieser Erklärung lässt sich Ihr Alter nicht überprüfen. Auf der Website fragen wir weder nach Ihrem Geburtsdatum noch nach einem Ausweis. Die Kontaktdaten, das Impressum und diese Datenschutzerklärung sind auch ohne Antwort zugänglich."
+      ],
+      [
+        "Wer erhält Ihre Daten?",
+        "Je nach Anfrage haben die zuständigen Personen für Vertrieb, Besuche oder Buchhaltung Zugriff auf die erforderlichen Angaben. Cloudflare stellt die Website bereit, schützt sie und verarbeitet die Formulareingaben. Wir nutzen Resend, um Nachrichten aus dem Formular per E-Mail zu versenden.",
+        "Wenn Sie direkt an info@brasseriechateaudurbuy.be schreiben, übermittelt Ihr E-Mail-Dienst die Nachricht an Cloudflare Email Routing. Dieser Dienst leitet sie an unser Postfach weiter.",
+        "Wir empfangen Anfragen über Gmail, den E-Mail-Dienst von Google. Nach Angaben von Google können Daten außerhalb des Europäischen Wirtschaftsraums verarbeitet werden, auch in den USA. Google verweist für entsprechende Übermittlungen auf den Datenschutzrahmen EU–USA oder auf Standardvertragsklauseln.",
+        "Resend speichert nach eigenen Angaben die über seinen Dienst versendeten Nachrichten und die zugehörigen Versandprotokolle in den USA, außerhalb des Europäischen Wirtschaftsraums. Die Vertragsbedingungen enthalten die Standardvertragsklauseln der Europäischen Kommission. Cloudflare sieht für Übermittlungen, die unter den Angemessenheitsbeschluss fallen, den Datenschutzrahmen EU–USA vor. Für andere Übermittlungen, die entsprechende Garantien erfordern, sieht Cloudflare Standardvertragsklauseln vor. Sie können bei uns eine Kopie der geltenden Garantien anfordern."
+      ],
+      [
+        "Wie lange speichern wir Ihre Daten?",
+        "Für E-Mails zu allgemeinen Anfragen rechnen wir sechs Monate ab dem Ende des Austauschs, wenn keine weiteren Schritte mehr ausstehen. Bei erfolglosen Besuchsanfragen und Angeboten rechnen wir sechs Monate ab Abschluss des Vorgangs, nachdem wir etwaige Zahlungen geprüft haben. Bei durchgeführten Besuchen rechnen wir drei Jahre ab dem tatsächlichen Besuchsdatum.",
+        "Zu Beginn des Monats nach Ablauf der jeweiligen Frist prüfen wir die Nachrichten einzeln und löschen diejenigen, die wir nicht mehr aufbewahren müssen. Dadurch kann sich die Frist um etwa einen Monat verlängern. Gelöschte Nachrichten lassen sich noch bis zu 30 Tage nach dem Löschen aus dem Gmail-Papierkorb wiederherstellen.",
+        "Rechnungen und Buchhaltungsunterlagen bewahren wir für die gesetzlich vorgeschriebenen Zeiträume auf. Bei Streitigkeiten oder ausstehenden Erstattungen bewahren wir nur die erforderlichen Unterlagen auf, bis die Angelegenheit geklärt ist und die geltenden Fristen abgelaufen sind. Stornierungen, Nichterscheinen, Beschwerden, Anträge zur Ausübung Ihrer Rechte und Vorfälle prüfen wir gesondert."
+      ],
+      [
+        "Ihr Widerspruchsrecht",
+        "Sie können einer Verarbeitung auf Grundlage unserer berechtigten Interessen aus Gründen widersprechen, die sich aus Ihrer besonderen Situation ergeben. Schreiben Sie an info@brasseriechateaudurbuy.be. Wir prüfen Ihren Widerspruch und antworten Ihnen."
+      ],
+      [
+        "Ihre weiteren Rechte",
+        "Sie können Auskunft über Ihre Daten, eine Kopie und die Berichtigung von Fehlern verlangen. Unter den Voraussetzungen der DSGVO können Sie auch die Löschung, die Einschränkung der Verarbeitung oder die Übertragung Ihrer Daten verlangen. Beruht die Verarbeitung auf Ihrer Einwilligung, können Sie diese jederzeit widerrufen. Die Rechtmäßigkeit der bisherigen Verarbeitung bleibt davon unberührt.",
+        "Anfragen oder Beschwerden zum Datenschutz richten Sie bitte an info@brasseriechateaudurbuy.be. Falls erforderlich, prüfen wir Ihre Identität, bevor wir Daten herausgeben oder löschen. Wir halten die Anfrage und das Ergebnis in einem kurzen Vermerk fest.",
+        "Sie können sich bei der belgischen Datenschutzbehörde (www.autoriteprotectiondonnees.be) oder einer anderen zuständigen Aufsichtsbehörde beschweren, insbesondere im EU-Land Ihres Wohnorts, Ihres Arbeitsplatzes oder des mutmaßlichen Verstoßes."
+      ]
+    ],
+    "short": "La Brasserie du Château de Durbuy SRL verwendet Ihre Kontaktdaten und Ihre Nachricht, um Ihnen zu antworten. Ihre Telefonnummer und bei geschäftlichen Anfragen auch Ihre Mehrwertsteuernummer sind freiwillige Angaben.",
+    "mailShort": "La Brasserie du Château de Durbuy SRL verwendet die Kontaktdaten der organisierenden Person und die Angaben zum Besuch, um die Verfügbarkeit zu prüfen und Ihnen zu antworten. Bitte geben Sie die Gruppengröße ohne Namensliste oder medizinische Angaben an."
+  }
+}

@@ -47,6 +47,12 @@ function fixture(t) {
     put(name, 'fixture input');
   }
 
+  for (const name of ["generate.py", "share.py", "visitor.py", "promotion.json", "arrival.json", "terms.json", "notices.json", "alcohol.json", "entry.js", "price-copy.json", "review.css", "templates/index.html", "templates/journal/index.html", "templates/fiche-officielle/index.html", "templates/visiter-la-brasserie/index.html", "templates/nl/brouwerij-bezoeken/index.html", "templates/en/visit-the-brewery/index.html", "templates/de/brauerei-besuchen/index.html"]) {
+    const key = 'scripts/visitor/' + name;
+    put(key, readFileSync(join(root, key)));
+  }
+  // The synthetic generator below already emits all HTML and sitemap entries.
+  put('scripts/visitor/generate.py', '# Synthetic pages already rendered');
   // Exercise the real staging logic and SEO validator with deterministic generators.
   const generated = {};
   for (const page of pages) {
@@ -75,6 +81,7 @@ test('new published translations require manifest review and regenerate static i
   const { cwd, run, put } = fixture(t);
   for (const name of ['scripts/generate-journal-pages.js', 'scripts/generate-language-pages.js',
     'index.html', 'journal/index.html', 'llms.txt']) put(name, readFileSync(join(root, name)));
+  put('scripts/visitor/generate.py', readFileSync(join(root, 'scripts/visitor/generate.py')));
   const articles = JSON.parse(readFileSync(join(root, source))).articles;
   const languages = ['fr', 'nl', 'en', 'de'];
   const story = {
@@ -98,7 +105,8 @@ test('new published translations require manifest review and regenerate static i
     const slug = 'new-story-' + lang;
     const index = read(path + 'index.html');
     assert.ok(index.includes(`href="./${slug}/">${title}</a>`));
-    assert.doesNotMatch(index, /<script>/);
+    assert.deepEqual([...index.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]),
+      [readFileSync(join(root, 'scripts/visitor/entry.js'), 'utf8')]);
     assert.equal(JSON.parse(read(path + 'published-articles-2026-05-27.json')).articles[0].title, title);
     const html = read(path + slug + '/index.html');
     assert.ok(html.includes('<h1>' + title + '</h1>'));
