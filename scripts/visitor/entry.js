@@ -50,7 +50,7 @@
       first.focus();
     }
   });
-  function reveal() {
+  function reveal(keyboard = false) {
     preserveFragment();
     panel.hidden = true;
     content.inert = false;
@@ -62,6 +62,11 @@
       content.querySelector('h1') || content.querySelector('main');
     if (target) {
       if (!target.matches('a,button,input,textarea,select,[tabindex]')) target.tabIndex = -1;
+      // A pointer arrival should not frame the whole display heading.
+      if (!fragment && target.matches('h1')) {
+        target.toggleAttribute('data-auto-heading', !keyboard);
+        target.addEventListener('blur', () => target.removeAttribute('data-auto-heading'), {once:true});
+      }
       target.focus({preventScroll:true});
     }
     if (!close && fragment) fragment.scrollIntoView({behavior:'instant'});
@@ -72,7 +77,7 @@
     if (!event.isTrusted || panel.hidden) return;
     try { window.sessionStorage.setItem(ageKey, 'yes'); }
     catch { /* The visitor can still enter this document. */ }
-    reveal();
+    reveal(event.detail === 0);
   });
   enter.hidden = false;
   function checkEntry() {

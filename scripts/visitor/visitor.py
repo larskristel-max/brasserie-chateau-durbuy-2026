@@ -193,13 +193,15 @@ def transform(s,l,path):
   s=once(s,'if (open) orderType.focus();',"""if (open) {
           orderType.focus({ preventScroll: true });
           orderType.scrollIntoView({ block: 'center', behavior: 'instant' });
+          updateNav();
         }""")
   s=once(s,'if (!orderPanel.hidden) field.focus();',"""if (!orderPanel.hidden) {
             field.focus({ preventScroll: true });
             field.scrollIntoView({ block: 'center', behavior: 'instant' });
+            updateNav();
           }""")
   # The original script snapshots the body when the parser reaches it.
-  s=once(s,'  <script>\n',end(l)+warn(l)+'\n  <script>\n')
+  s=once(s,'  <script>\n',end(l)+'\n  <script>\n')
  elif path in visits:
   sections=terms[l]['sections']
   s=replace_paragraph(s,'included',1,sections['children'][2])
@@ -231,31 +233,23 @@ def transform(s,l,path):
   request='<p>'+esc(sections['request'][1])+'</p>'
   s=once(s,request,request+'\n          <p>'+esc(sections['request'][2])+'</p>\n          <p>'+esc(acceptance[l]+' '+payment[l])+'</p>')
   s=replace_paragraph(s,'arrival',0,load('arrival')[l])
-  s=once(s,'<a class="mail"',collection(l,True)+'<a class="mail"')
+  s=once(s,'<a class="mail"','<div class="collection">'+links(l,(1,2))+'</div><a class="mail"')
   s=re.sub(r'(<footer>.*?</a>)<p>[^<]+</p>',r'\1',s)
  elif path=='/fiche-officielle/':
   s=once(s,'info@brasseriechateaudurbuy.be</a></li>','info@brasseriechateaudurbuy.be</a> · '+link(l,1)+'</li>')
- # Keep the footer warning and put a full-width band at the end of the
- # relevant offer too. No fixed layer over links, zoomed text or controls.
+ # Visit information uses the page's full-width footer warning.
+ # Keep the beer range notice. The Journal index has a single footer below its excerpts.
  if path in home.values():
-  for section in ('bieres','visite'):
-   after=s.index('</section>',s.index('<section id="'+section+'"'))+len('</section>')
-   s=s[:after]+warn(l)+s[after:]
- elif path in visits:
-  s=once(s,'<div class="frame sections">',warn(l)+'<div class="frame sections">')
- elif path.endswith('/journal/'):
-  # Each promoted article carries its own lower warning within the feed.
-  def promoted_article(m):
-   article=m[0]
-   slug=re.search(r'<h2 class="article-title"><a href="\./([^"]+/)"',article)
-   if not slug:raise ValueError('Unclassified journal article')
-   if scope.get(path+slug[1])=='promotional':return article+warn(l)
-   return article
-  s=re.sub(r'<article class="journal-article".*?</article>',promoted_article,s,flags=re.S)
+  after=s.index('</section>',s.index('<section id="bieres"'))+len('</section>')
+  s=s[:after]+warn(l)+s[after:]
  extra='' if path in home.values() else end(l)
  if scope[path]=='promotional':
   s=once(s,'<body>','<body data-check>'+entry(l,path)+'<div id="review-content" inert>')
-  if path not in home.values():extra+=warn(l)
+  if path in home.values() or path in visits or path.endswith('/journal/'):
+   # Start the footer with the notice, before contact and utility links.
+   s=once(s,'<footer',warn(l)+'\n  <footer')
+  else:
+   extra+=warn(l)
   extra+='</div><script>'+read('entry.js')+'</script>'
  return neutral_share(once(s,'</body>',extra+'</body>'),l,path)
 

@@ -679,7 +679,168 @@ body.nav-cream #nav.scrolled {background-color:rgba(242,235,221,.96)}
 #review-content .journal-feed {max-width:none;padding-inline:0}
 #review-content .journal-feed > .journal-article {box-sizing:border-box;max-width:38rem;margin-inline:auto;padding-inline:var(--gutter)}
 #review-content .journal-feed > .safety {margin-block-start:2rem}
-</style></head>
+
+/* Journal. Let the menu expand in the page so large text can use the full height. */
+#review-content #nav {
+  position:relative; container-type:inline-size; flex-wrap:wrap; justify-content:space-between;
+  background:var(--cream); color:var(--ink); gap:0 1rem; padding:1rem 5vw;
+  min-height:calc(44px + 2rem); line-height:1.45; font-size:.8125rem;
+  font-weight:500; letter-spacing:.08em;
+}
+#nav .nav-mark {
+  font:500 .75rem/1.45 var(--sans); letter-spacing:.1em;
+  max-width:calc(100% - 56px); overflow-wrap:anywhere;
+}
+#nav .nav-mark-mobile, #nav .nav-links, #nav .lang-switcher, #nav .nav-cta {display:none}
+#nav .nav-mark-text {display:block}
+#nav .mobile-nav {display:block; position:static; flex:0 0 100%; min-width:0; pointer-events:auto}
+#nav .menu-toggle {
+  position:absolute; top:1rem; right:5vw; width:44px; height:44px;
+  transform:none; align-items:center;
+}
+#nav .mobile-menu {position:static; height:auto; padding:1rem 0 0; overflow:visible}
+#nav .mobile-menu nav {font-size:1.5rem; font-weight:400; line-height:1.3; gap:.45rem; overflow-wrap:anywhere}
+#nav .mobile-menu nav > a {min-height:44px; min-width:0}
+#nav .mobile-cta {letter-spacing:.08em; margin-top:.5rem; padding-inline:.5rem}
+body:not([data-check]):has(#nav .mobile-nav[open]) {overflow:auto}
+#nav:has(.mobile-nav[open]) ~ * {visibility:visible}
+#nav :is(.lang-switcher,.mobile-lang-switcher), .story-languages {
+  flex-wrap:wrap; gap:.15rem; justify-content:center;
+  font:400 .875rem/1.4 var(--sans); letter-spacing:.04em;
+}
+#nav .sep {display:none}
+#nav :is(.lang-switcher,.mobile-lang-switcher) a, .story-languages a {
+  display:inline-flex; align-items:center; justify-content:center;
+  min-width:44px; min-height:44px; padding:.25em; color:var(--ink);
+}
+#nav .nav-links a {opacity:1; padding-block:.7rem; color:var(--ink)}
+#nav .nav-cta {font-size:inherit; letter-spacing:inherit; padding:.75rem 1rem}
+/* Allow all six labels, four language targets and Contact to fit before expanding. */
+@container (min-width: 71rem) {
+  #nav .mobile-nav {display:none}
+  #nav .nav-links {display:flex; flex-wrap:wrap; gap:.25rem clamp(1rem,1.4cqi,1.15rem); margin-inline:auto}
+  #nav .lang-switcher {display:flex}
+  #nav .nav-cta {display:inline-block}
+}
+#nav :is(a,summary):focus-visible,.article-page a:focus-visible,.journal-article a:focus-visible {
+  outline:3px solid currentColor; outline-offset:3px;
+}
+
+/* Index. Only the editorial introduction is italic. */
+.journal-hero,.article-page,.journal-article,.footer {overflow-wrap:anywhere}
+.journal-hero {max-width:49rem; padding:clamp(2rem,5vw,4rem) 5vw 0}
+.journal-hero .chapter {font-size:1.125rem; line-height:1.45; margin-bottom:.75rem; color:#72461f}
+.journal-hero .lede {font-size:1.25rem; line-height:1.45; color:#453c33}
+.journal-hero .hairline {height:1.5rem; margin-top:1.5rem}
+.journal-hero h1,.article-page h1,.journal-article .article-title,.article-pager strong {
+  font:400 clamp(2.15rem,1.65rem + 2.45vw,4rem)/1.1 var(--serif);
+  letter-spacing:.005em; text-wrap:balance; hyphens:manual;
+}
+.journal-feed {padding-bottom:2rem}
+#review-content .journal-feed > .journal-article {
+  width:90%; max-width:43rem; padding:clamp(1.35rem,3vw,2.1rem) 0;
+  scroll-margin-block-start:1rem;
+}
+.journal-article + .journal-article {border-color:var(--line)}
+.journal-article .article-title {
+  text-align:left; font-size:clamp(1.75rem,1.5rem + 1vw,2.45rem); margin:.4rem 0 .65rem;
+}
+.article-title a,.article-visit a,.article-source a,.article-nav a,.article-related a,.footer-links a {
+  text-decoration:underline; text-decoration-color:#8c5e33; text-underline-offset:.18em;
+  text-decoration-thickness:1px; border:0;
+}
+.article-title a:hover,.article-page a:hover {color:#72461f; text-decoration-thickness:2px}
+.journal-article .article-source {margin:.6rem 0 0; font-size:.9375rem; color:#624020}
+.footer p,.footer-links {font-size:.875rem; line-height:1.6; letter-spacing:.04em; font-weight:400}
+.footer-links a {font-size:.9375rem; color:var(--cream); text-decoration-color:currentColor}
+
+/* Reading pages. Navigation and related stories reflow as the root text grows. */
+.article-page {width:min(90%,43rem); padding:1rem 0 3rem}
+.story-tools,.article-nav,.story-languages {display:flex; align-items:center; flex-wrap:wrap; min-width:0}
+.story-tools {
+  justify-content:space-between; gap:.35rem 1rem; padding-bottom:.8rem;
+  border-bottom:1px solid var(--line); margin-bottom:clamp(1.6rem,4vw,3rem);
+}
+.article-nav {justify-content:flex-start; gap:.1rem clamp(.85rem,4vw,1.25rem); font:400 .9375rem/1.5 var(--sans); text-transform:none; letter-spacing:normal; margin:0}
+.article-nav a,.article-related a,.article-visit a {padding-block:.6rem; min-height:44px; display:flex; align-items:center}
+.story-languages a[aria-current] {background:#e2d5bf; text-decoration:underline; text-underline-offset:.25em}
+.article-page h1 {margin:.7rem 0 1rem}
+.article-page .article-date,.journal-article .article-date,.article-pager small,.article-related p {
+  margin:0; text-align:left; color:#72461f; letter-spacing:.045em;
+  text-transform:none; font:500 .875rem/1.5 var(--sans);
+}
+.journal-article .article-lede,.article-page .article-lede,.article-page .article-body p {
+  color:#38312b; font:400 clamp(1.0625rem,1rem + .2vw,1.125rem)/1.65 var(--sans);
+  text-align:left; max-width:none; margin:0; letter-spacing:normal;
+}
+.article-page .article-lede,.article-image,.article-labels {margin-bottom:1.6rem}
+.article-page .article-body {padding-top:1.6rem}
+.article-page .article-body p {margin-bottom:1.35em}
+.article-page :is(.article-tags,.article-sign,.article-inline-image small,.article-image figcaption) {
+  font:400 .875rem/1.55 var(--sans); letter-spacing:normal; text-transform:none; color:#56483a;
+}
+.article-page .article-source a {color:#72461f}
+.article-tags,.article-pager,.article-related {margin-top:2rem; padding-top:1.25rem}
+.article-pager {grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr)); gap:.8rem}
+.article-pager strong {font-size:1.5rem; color:var(--ink)}
+.article-related {gap:.3rem}
+.article-related a {font:400 1rem/1.5 var(--sans); text-transform:none; letter-spacing:normal; color:var(--ink)}
+.article-page :is(nav a,.article-tags span) {min-width:0; max-width:100%}
+
+/* visitor-typography */
+#age-entry .entry-wrap {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+  /* The fading edge appears only while more choices are available below. */
+  background:
+    linear-gradient(to top,#f2ebdd 40%,transparent) 50% 100% / 100% 2rem no-repeat local,
+    linear-gradient(to top,rgba(64,46,22,.15),transparent) 50% 100% / 100% .8rem no-repeat scroll;
+}
+#age-entry .entry-title { text-wrap: balance; }
+#age-entry .estate-name {
+  font-size: .8125rem;
+  letter-spacing: .12em;
+}
+#age-entry .locales { gap: .25rem min(1rem, 3vw); }
+#age-entry .locales :is(a, span) { font-size: .875rem; }
+#age-entry .choices > * {
+  min-width: 0;
+  max-width: 100%;
+  padding-inline: min(1.3rem, 5vw);
+  white-space: normal;
+  text-wrap: balance;
+}
+
+/* Short screens keep the two choices at the same scroll position. */
+@media (max-height: 700px), (max-height: 42rem) {
+  #age-entry .entry-wrap { padding-block: .25rem .75rem; scrollbar-width: auto; }
+  #age-entry .entry-wrap img { width: 36px; height: 36px; margin: .4rem auto; }
+  #age-entry .entry-title { font-size: 1.75rem; margin: .5rem 0; }
+  #age-entry .entry-note { line-height: 1.4; margin-bottom: .6rem; }
+  #age-entry .choices { gap: .5rem; margin: .5rem auto; }
+  #age-entry .choices > * { padding: .5rem .7rem; }
+  #age-entry .info-links { padding-top: .5rem; }
+}
+@media (max-height: 36rem), (max-height: 576px) {
+  #age-entry .entry-wrap img { display: none; }
+  #age-entry .estate-name { margin-top: .35rem; letter-spacing: .08em; }
+  #age-entry .entry-wrap { padding-inline: max(1rem,env(safe-area-inset-left)) max(1rem,env(safe-area-inset-right)); }
+}
+@media (max-height: 26rem) {
+  #age-entry .estate-name { display: none; }
+}
+
+/* Let automatic heading focus stay quiet while preserving keyboard feedback. */
+#review-content h1[tabindex="-1"][data-auto-heading]:focus { outline: none; }
+#review-content h1[tabindex="-1"]:not([data-auto-heading]):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: .15em;
+}
+#enquiry, #enquiry-trade { scroll-margin-block-start: 7rem; }
+
+#age-entry .neutral-link{display:inline-flex;align-items:center;min-height:44px;font-size:.94rem;color:inherit;text-underline-offset:.2em}
+#review-content > .safety{background:#ded3bf;color:#514433;border-block:1px solid #baab94;text-wrap:balance}</style></head>
 <body data-check><div id="age-entry" role="dialog" aria-modal="true" tabindex="-1" aria-labelledby="age-title" aria-describedby="age-note"><div class="entry-wrap">
  <div class="locales"><a lang="fr" hreflang="fr" href="/journal/">FR</a><a lang="nl" hreflang="nl" href="/nl/journal/">NL</a><a lang="en" hreflang="en" href="/en/journal/">EN</a><span aria-current="page">DE</span></div>
  <img src="/src/assets/logo-crest.png" alt="" width="68" height="68">
@@ -688,7 +849,7 @@ body.nav-cream #nav.scrolled {background-color:rgba(242,235,221,.96)}
  <p class="entry-note" id="age-note">Diese Seite enthält Werbung für alkoholische Getränke und ist für Personen unter 18 Jahren nicht geeignet.</p>
  <div class="choices"><button type="button" id="age-enter" hidden>Ich bin mindestens 18 Jahre alt</button>
  <a href="/de/impressum/">Nein oder keine Angabe</a></div>
- <noscript><p>Aktivieren Sie JavaScript, um fortzufahren.</p></noscript>
+ <a class="neutral-link" href="/de/impressum/#enquiry-title">Kontakt ohne Altersbestätigung</a><noscript><p>Aktivieren Sie JavaScript, um fortzufahren.</p></noscript>
  <div class="info-links"><a href="/de/impressum/">Impressum</a><a href="/de/datenschutz/">Datenschutzerklärung</a></div></div><div class="safety" lang="de">Alkoholmissbrauch schadet der Gesundheit</div></div><div id="review-content" inert>
 
   <header class="nav" id="nav">
@@ -700,7 +861,8 @@ body.nav-cream #nav.scrolled {background-color:rgba(242,235,221,.96)}
       <a href="/de/#domaine" data-i18n="nav.domaine">Das Anwesen</a>
       <a href="/de/#brasserie" data-i18n="nav.brasserie">Brauerei</a>
       <a href="/de/#bieres" data-i18n="nav.bieres">Biere</a>
-      <a href="/de/#visite" data-i18n="nav.visite">Besuch</a>
+      <a href="/de/#points-de-vente">Verkaufsstellen</a>
+      <a href="/de/brauerei-besuchen/" data-i18n="nav.visite">Besuch</a>
       <a href="/de/journal/" data-i18n="nav.carnet" class="is-active" aria-current="page">Notizen</a>
     </nav>
     <div class="lang-switcher" role="group" aria-label="Sprachauswahl">
@@ -722,7 +884,8 @@ body.nav-cream #nav.scrolled {background-color:rgba(242,235,221,.96)}
           <a href="/de/#domaine" data-i18n="nav.domaine">Das Anwesen</a>
       <a href="/de/#brasserie" data-i18n="nav.brasserie">Brauerei</a>
       <a href="/de/#bieres" data-i18n="nav.bieres">Biere</a>
-      <a href="/de/#visite" data-i18n="nav.visite">Besuch</a>
+      <a href="/de/#points-de-vente">Verkaufsstellen</a>
+      <a href="/de/brauerei-besuchen/" data-i18n="nav.visite">Besuch</a>
       <a href="/de/journal/" data-i18n="nav.carnet" class="is-active" aria-current="page">Notizen</a>
           <a class="mobile-cta" href="/de/#contact" data-i18n="nav.contact">Kontakt</a>
           <div class="mobile-lang-switcher" role="group" aria-label="Sprachauswahl">
@@ -748,158 +911,56 @@ body.nav-cream #nav.scrolled {background-color:rgba(242,235,221,.96)}
 
   <main class="journal-feed" id="journal-feed">
     <!-- generated-journal-feed:start -->
-        <article class="journal-article" lang="de">
-          <p class="article-date">— 18. August 2026 —</p>
+        <article class="journal-article" lang="de" id="note-2026-08-18">
+          <p class="article-date"><time datetime="2026-08-18">— 18. August 2026 —</time></p>
           <h2 class="article-title"><a href="./es-regnet-wieder-2026-08-18/">Es regnet wieder</a></h2>
           <p class="article-lede">Es regnet wieder in Durbuy.</p>
-
-          <div class="article-body">
-            <p><span class="article-inline-image"><picture><source media="(max-width: 720px)" srcset="/src/assets/journal-rain-blonde-moody-720w.webp" /><img src="/src/assets/journal-rain-blonde-moody-1280w.webp" alt="Eine Flasche Blonde du Château auf regennassen, dunklen Steinen." width="1280" height="1707" loading="lazy" decoding="async" /></picture><small>Blonde du Château nach dem Regen, auf den Steinen in Durbuy.</small></span>Auf die Steine, auf die Blätter, auf die Wege, die staubig geworden sind. Nach Wochen ohne Regen klingt dieses Geräusch beinahe wie aus einer anderen Zeit. Wir hören anders hin. Als fiele der Regen nicht nur vom Himmel, sondern wäre gekommen, um uns an etwas zu erinnern.</p>
-            <p>Ein trockener Sommer verschwindet nicht mit einem einzigen Regenschauer. Die Erde trinkt langsam. Die Wiesen behalten die Farbe der Trockenheit. Die Wälder bleiben verletzlich. In ganz Wallonien wird immer häufiger zur Vorsicht gemahnt. Das Feuer, das man manchmal weit entfernt von hier wähnt, hat gezeigt, dass es auch unsere Landschaften erfassen kann.</p>
-            <p>Für eine Brauerei ist das keine abstrakte Frage. Bier beginnt draußen. Vor dem Kessel kommt das Wasser. Vor dem Sud kommt das Getreide. Vor der Bitterkeit kommt der Hopfen—eine Pflanze, die empfindlich auf die Jahreszeiten, die Sonne und Wassermangel reagiert.</p>
-            <p>Frühere Generationen wussten das ebenfalls, auch wenn sie anders darüber sprachen. Eine schlechte Saison traf die Ernten, die Mühlen, die Flüsse, die Ställe und die Tische. Schon 1921 hinterließ die große Dürre ihre Spuren in Belgien. Die Archive berichten von verbrannten Feldern, niedrigen Wasserständen und verlorenen Ernten. Selbst der Hopfen litt darunter.</p>
-            <p>Heute brauen wir in einem Nebengebäude des Château de Durbuy, mit präzisen Instrumenten, Arbeitsblättern, nummerierten Chargen und eingeübten Handgriffen. Doch all das trennt uns nicht wirklich von der Welt draußen.</p>
-            <p>Der Regen kehrt zurück. Er macht nicht alles wieder gut. Aber er erinnert uns daran, dass Bier immer an einem Ort, in einer Jahreszeit und auf einem Boden entsteht, der unsere Aufmerksamkeit braucht.</p>
-
-          </div>
-          <p class="article-tags"><span>Wetter in Durbuy</span><span>Bier und Landwirtschaft</span><span>Belgische Dürre von 1921</span></p>
-          <p class="article-sign">Lars — Brasserie du Château de Durbuy</p>
-        </article><div class="safety" lang="de">Alkoholmissbrauch schadet der Gesundheit</div>
-        <article class="journal-article" lang="de">
-          <p class="article-date">— 30. Juli 2026 —</p>
+        </article>
+        <article class="journal-article" lang="de" id="note-2026-07-30">
+          <p class="article-date"><time datetime="2026-07-30">— 30. Juli 2026 —</time></p>
           <h2 class="article-title"><a href="./biere-des-schlosses-lanciert-2026-07-30/">Vier Etiketten, ein neues Bier</a></h2>
-          <p class="article-lede">Die Veränderung zeigt sich zuerst auf den Flaschen. Von den vier vorgestellten Bieren ist nur Blonde du Château neu.</p>
-
-          <div class="article-body">
-            <p>Am 30. Juli wurden im Château de Durbuy vier Flaschen nebeneinander vorgestellt. Gemeinsam konnten sie den Eindruck einer vollständig neuen Reihe erwecken. Das ist nicht der Fall.</p>
-            <p>Bohemian Pilsner wurde bereits gebraut. Das IPA trug zuvor den Namen Sorachi Ace. Auch Amber Ale ist vertraut: Es ist dasselbe Bier wie Marckloff, unter einem anderen Etikett. Nur Blonde du Château mit 6,4 % alc. ist ein neues Bier.</p>
-            <p>Die neuen Etiketten verleihen den vier Flaschen eine erkennbare Familienähnlichkeit und führen jedes Bier zum Château de Durbuy zurück, wo es gebraut wird. Ein Etikett soll zeigen, woher eine Flasche kommt, ohne sich in den Vordergrund zu drängen.</p>
-            <p>Wir haben uns entschieden, das Marckloff-Etikett für jene beizubehalten, die diesem Namen verbunden sind. Unter den vier gemeinsam vorgestellten Flaschen erscheint dasselbe Bier als Amber Ale. Ein Bier, zwei Etiketten, jedes mit seinem eigenen Platz.</p>
-            <p>Ich persönlich war aufrichtig stolz zu sehen, wie viele Menschen meine Begeisterung für die Biere des Schlosses teilten. Ein großer Teil der Arbeit geschieht im Verborgenen, lange bevor vier Flaschen nebeneinander stehen. An diesem Tag wurde sie sichtbar.</p>
-            <p>Le Soir beschrieb die Vorstellung als eine neue Reihe. Vier Flaschen nebeneinander konnten diesen Eindruck erwecken. Die Wirklichkeit ist einfacher: Drei Biere setzen ihre Geschichte unter neuen Etiketten fort; nur Blonde du Château ist neu.</p>
-            <p class="article-source"><a href="https://www.lesoir.be/762335/article/2026-07-30/une-nouvelle-gamme-de-bieres-lancee-au-chateau-de-durbuy" rel="noopener">Den Artikel in Le Soir lesen</a></p>
-          </div>
-          <p class="article-tags"><span>Brasserie du Château de Durbuy</span><span>Mikrobrauerei in Durbuy</span><span>Biere des Château de Durbuy</span></p>
-          <p class="article-sign">Lars — Brasserie du Château de Durbuy</p>
-        </article><div class="safety" lang="de">Alkoholmissbrauch schadet der Gesundheit</div>
-        <article class="journal-article" lang="de">
-          <p class="article-date">— 2. Juli 2026 —</p>
+          <p class="article-lede">Wie die neuen Etiketten entstanden und was sich in der Brauerei geändert hat.</p>
+          <p class="article-source"><a href="https://www.lesoir.be/762335/article/2026-07-30/une-nouvelle-gamme-de-bieres-lancee-au-chateau-de-durbuy" rel="noopener">Den Artikel in Le Soir lesen</a></p>
+        </article>
+        <article class="journal-article" lang="de" id="note-2026-07-02">
+          <p class="article-date"><time datetime="2026-07-02">— 2. Juli 2026 —</time></p>
           <h2 class="article-title"><a href="./nicht-alles-passt-in-einen-warnhinweis-2026-07-02/">Nicht alles passt in einen Warnhinweis</a></h2>
           <p class="article-lede">Zwischen Genuss und Übermaß trägt ein Warnhinweis nicht alles, was ein Handwerk wissen muss.</p>
-
-          <div class="article-body">
-            <p>„Alkohol schadet der Gesundheit.“ Dieser eine Satz ist mir im Gedächtnis geblieben. Nach dem Vorschlag der belgischen Regierung soll er in der Werbung für alkoholische Getränke stehen. Lesbar, kontrastreich und groß genug, um nicht irgendwo im Rand zu verschwinden.</p>
-            <p>Natürlich betrifft das auch eine Brauerei. Nicht nur Plakate oder Kommunikation, sondern das Handwerk selbst. Es betrifft das Glas, das Café, den Terrassentisch und die Art, wie Menschen gemeinsam etwas trinken.</p>
-            <p>Damit sollte man nicht leichtfertig umgehen. Alkoholmissbrauch gibt es. Er zerstört Leben. Ein Brauer, der das leugnet, versteht sein eigenes Handwerk nicht. Aber ein Glas Bier, das mit Sorgfalt gebraut wird, verlangt auch Sorgfalt, wenn es getrunken wird.</p>
-            <p>Belgien kennt diese Spannung seit Langem. 1919 kam das Vandervelde-Gesetz. Es richtete sich vor allem gegen Spirituosen, Genever, öffentliche Trunkenheit, Armut und Familien, die unter Alkohol litten. Bier stand damals in einer anderen Kategorie: ein vergorenes Getränk, verbunden mit Cafés, Mahlzeiten, Dörfern, Arbeit und Ruhe. Nicht harmlos, aber auch nicht dasselbe.</p>
-            <p>Heute scheint diese Nuance kleiner zu werden. Die ältere Formulierung sprach noch von Handwerk und Verstand. Danach kam der Missbrauch. Nun geht es vor allem um Gefahr und Gesundheit.</p>
-            <p>In der Dépendance des Château de Durbuy fühlt sich das nah an. Wir brauen ohne Ausrede, aber auch ohne Achtlosigkeit. Wir brauen Bier, das seinen Platz kennt: am Tisch, in Gesellschaft, mit Maß.</p>
-            <p>Vielleicht ist es genau das, was eine kleine Brauerei weiterhin verteidigen kann. Nicht das Recht, sorglos zu trinken, sondern das Recht, Unterschiede zu machen. Zwischen Genuss und Übermaß. Zwischen Warnen und Verängstigen. Zwischen Alkohol als Problem und Bier als Kultur.</p>
-            <p>Ein Bier, das mit Aufmerksamkeit, Präzision und Handwerk gebraut wird, ist auch eine Würdigung des Ortes, aus dem es kommt. Der Warnhinweis kann auf dem Papier stehen. Das Bewusstsein muss im Handwerk liegen.</p>
-            <p>Genießen Sie Ihr Getränk, ob es von uns stammt oder von jemand anderem. Aber immer mit Maß.</p>
-
-          </div>
-          <p class="article-tags"><span>Brauerei in Durbuy</span><span>Belgische Bierkultur</span><span>Alkoholwerbung</span></p>
-          <p class="article-sign">Lars — Brasserie du Château de Durbuy</p>
-        </article><div class="safety" lang="de">Alkoholmissbrauch schadet der Gesundheit</div>
-        <article class="journal-article" lang="de">
-          <p class="article-date">— 3. Juni 2026 —</p>
+        </article>
+        <article class="journal-article" lang="de" id="note-2026-06-03">
+          <p class="article-date"><time datetime="2026-06-03">— 3. Juni 2026 —</time></p>
           <h2 class="article-title"><a href="./der-hopfen-und-wir-2026-06-03/">Der Hopfen und wir</a></h2>
           <p class="article-lede">Was eine alte Pflanze in einem Bier noch verändert.</p>
-
-          <div class="article-body">
-            <p>Wenn ich einen Sack Hopfen öffne, gibt es immer einen Augenblick der Stille.</p>
-            <p>Heute kommt er als Pellets. Wir wählen ihn wegen seiner Bitterkeit, seiner Öle, seines Duftes. Zu Beginn des Kochens gibt er Bitterkeit; später, manchmal kalt, bewahrt er das Aroma. Er ist ein technischer Bestandteil, aber empfindlich. Richtig gesetzt, gibt er dem Glas Länge.</p>
-            <p>In Durbuy ist Hopfen nicht nur ein Rohstoff. Alte Notizen sprechen von der Haie Himbe, die bis zum Ende des 19. Jahrhunderts als Hopfengarten gedient haben soll. 1659 wurde ein Grundstück jenseits der Mühle den Récollets geschenkt, um lupularia zu werden, ein Hopfengarten. Die Récollectines erscheinen durch ihre Mauern, ihr Kloster, ihre Gärten.</p>
-            <p>Von Philippe Marckloff, um 1560, kennen wir weder das Rezept noch den Hopfen. Doch ein hier gebrautes Bier kannte wohl schon diese Bitterkeit, diese Art, das Getreide zu halten.</p>
-            <p>Die Verbindung bleibt bescheiden. Wir brauen nicht wie er. Wir brauen in den alten Stallungen des Château de Durbuy, mit technischen Datenblättern, nummerierten Chargen und heutigen Gesten. Doch der Hopfen kehrt zurück in der Hand, im Tank, im warmen Geruch der Würze. Er beweist keine vollkommene Kontinuität. Er gibt etwas Besseres: eine Spur.</p>
-
-          </div>
-          <p class="article-tags"><span>Hopfen in Durbuy</span><span>Braugeschichte in Durbuy</span><span>Philippe Marckloff</span></p>
-          <p class="article-sign">Lars — Brasserie du Château de Durbuy</p>
         </article>
-        <article class="journal-article" lang="de">
-          <p class="article-date">— 26. Mai 2026 —</p>
+        <article class="journal-article" lang="de" id="note-2026-05-26">
+          <p class="article-date"><time datetime="2026-05-26">— 26. Mai 2026 —</time></p>
           <h2 class="article-title"><a href="./wenn-das-getreide-knapp-wird-2026-05-26/">Wenn das Getreide knapp wird</a></h2>
           <p class="article-lede">Bei der Vorbereitung des nächsten Suds kann ein kleiner Mangel an eine härtere Vergangenheit rühren.</p>
-
-          <div class="article-body">
-            <p>Ich bestelle Getreide, Malze und Hopfen für den nächsten Sud. Nichts Aufsehenerregendes: Mengen prüfen, Säcke einplanen, eine Sorte wiederfinden. Und manchmal fehlt etwas.</p>
-            <p>Heute ist ein nicht lieferbarer Hopfen nur ein begrenztes Ärgernis. Man wartet, passt an, verschiebt den Plan. Der Sud fällt deshalb nicht aus. Doch dieser kleine Mangel führt zurück in eine Zeit, in der Getreide nie bloß Rohstoff zum Brauen war.</p>
-            <p>Alte Berichte aus Durbuy erwähnen bereits Hopfengärten rund um die Stadt. Diese Spur bleibt mit Vorsicht zu behandeln, doch sie berührt etwas Wesentliches: Bier war hier nie vom Boden, von den Gärten und von der Ernte getrennt.</p>
-            <p>Zu Beginn des 18. Jahrhunderts wurde das Brauen in Jahren schlechter Ernten bisweilen verboten oder eingeschränkt, damit das Getreide der Ernährung vorbehalten blieb. Eine lokale Geschichte Durbuy, die Ordonnanzen der Propstei anführt, berichtet, dass 1709 nach einer schweren Getreidekrise das Brauen im Gericht von Barvaux untersagt wurde.</p>
-            <p>Man sollte ermessen, was das damals bedeutete. Bier war nicht nur ein Getränk des Vergnügens. Es gehörte zum gewöhnlichen Rhythmus der Häuser, der Gasthäuser, der Arbeit und der Mahlzeiten. Es auch nur vorübergehend zu entziehen, berührte eine tägliche Gewohnheit und einen wirklichen Teil der Ernährung.</p>
-            <p>Getreide musste zuerst Brot werden, Brei, Saatgut, Vorrat. In harten Jahren kam die Brauerei nach der Subsistenz. Der Brauvorgang, den man sich manchmal frei und heiter vorstellt, hing in Wahrheit von einem empfindlichen Gleichgewicht ab: vom Boden, vom Markt, von der Ernte und von den Entscheidungen, die getroffen werden, wenn alles knapp wird.</p>
-            <p>Wenn ich heute also nach einem fehlenden Hopfen suche, weiß ich, dass der Vergleich rasch an seine Grenze kommt. Für uns sind die Folgen klein. Doch die Verzögerung erinnert an etwas Einfaches: Ein Bier beginnt lange vor dem Kessel. Es beginnt mit dem, was die Jahreszeit übrig gelassen hat.</p>
-
-          </div>
-          <p class="article-tags"><span>Brauerei in Durbuy</span><span>Braugeschichte in Durbuy</span><span>Bier aus Durbuy</span></p>
-          <p class="article-sign">Lars — Brasserie du Château de Durbuy</p>
         </article>
-        <article class="journal-article" lang="de">
-          <p class="article-date">— 20. Mai 2026 —</p>
+        <article class="journal-article" lang="de" id="note-2026-05-20">
+          <p class="article-date"><time datetime="2026-05-20">— 20. Mai 2026 —</time></p>
           <h2 class="article-title"><a href="./bevor-das-etikett-endgueltig-ist-2026-05-20/">Bevor das Etikett endgültig ist</a></h2>
           <p class="article-lede">Ein Etikett gibt man nicht allein am Bildschirm frei.</p>
-
-          <div class="article-body">
-            <p>In den vergangenen Tagen galt die Arbeit einem zurückhaltenden, aber entscheidenden Gegenstand: dem Etikett. Bevor ein Bier vorgestellt, überreicht oder einfach auf einen Tisch gestellt wird, muss dieses kleine Stück Papier sein richtiges Maß finden.</p>
-            <p>Ein erster physischer Andruck hat mehrere Fragen geklärt. Das gewählte Papier stimmte nicht. Das Format wirkte zu schmal. Am Bildschirm schienen manche Verhältnisse möglich; in der Hand, auf der Flasche, verlangten sie etwas anderes.</p>
-            <p>Die Richtung wird deshalb mit mehr Breite neu aufgenommen, ohne ihren Geist zu verändern. Es geht nicht darum, zu vergrößern, um mehr zu zeigen, sondern darum, der Mitte des Etiketts Luft zu geben: dem Schloss, dem Namen, der Gegenwart des Ortes. Die Pflichtangaben müssen klar bleiben, lesbar und sauber gesetzt.</p>
-            <p>Diese Arbeit ist leiser als eine Ankündigung. Notwendig ist sie trotzdem. Eine Brauerei auf dem Anwesen kann sich kein ungefähres Erscheinungsbild leisten. Papier, Ränder, Schnitt, Lesbarkeit, Farbe: Alles gehört zu derselben Sorgfalt.</p>
-            <p>Die Dateien werden wieder geöffnet, geprüft, korrigiert. Vor der endgültigen Freigabe muss noch ein neuer physischer Andruck beurteilt werden. Es ist ein langsamer Schritt, aber der richtige. Hier ist es besser, ein Etikett zu verzögern, als einen Fehler zu früh festzuschreiben.</p>
-
-          </div>
-          <p class="article-tags"><span>Brasserie du Château de Durbuy</span><span>Mikrobrauerei in Durbuy</span><span>Bieretikett</span></p>
-          <p class="article-sign">Lars — Brasserie du Château de Durbuy</p>
         </article>
-        <article class="journal-article" lang="de">
-          <p class="article-date">— 19. Mai 2026 —</p>
+        <article class="journal-article" lang="de" id="note-2026-05-19">
+          <p class="article-date"><time datetime="2026-05-19">— 19. Mai 2026 —</time></p>
           <h2 class="article-title"><a href="./marckloff-und-wir-2026-05-19/">Marckloff und wir</a></h2>
           <p class="article-lede">Was ein alter Name noch weitergeben kann, ohne alles zu erzählen.</p>
-
-          <div class="article-body">
-            <p>Neulich wurde mir eine Frage gestellt: Was bleibt von einem Menschen, über den wir fast nichts wissen?</p>
-            <p>Philippe Marckloff braute um 1560 in Durbuy. Er lebte in der Ferme au Chêne, am Eingang der Stadt. Die Überlieferung ist schmal: ein Name, ein Datum, ein Ort. Kein Porträt, keine Rezepte, kein Zeugnis. Nur der Nachweis, dass er existiert hat.</p>
-            <p>Gerade diese Knappheit macht ihn mir nah. Er hat hier gebraut, in demselben Tal, unter demselben Licht. Vier Jahrhunderte später fülle ich Tanks in diesem Tal. Das Bier wechselt Namen, Form und Jahrhundert. Die Geste bewahrt etwas von demselben Faden.</p>
-            <p>Es geht nicht darum zu behaupten, wir brauten wie er. Das wissen wir nicht. Aber wir brauen hier. Vielleicht genügt das.</p>
-
-          </div>
-          <p class="article-tags"><span>Braugeschichte in Durbuy</span><span>Brauerei in Durbuy</span><span>Philippe Marckloff</span></p>
-          <p class="article-sign">Lars — Brasserie du Château de Durbuy</p>
         </article>
-        <article class="journal-article" lang="de">
-          <p class="article-date">— 18. Mai 2026 —</p>
+        <article class="journal-article" lang="de" id="note-2026-05-18">
+          <p class="article-date"><time datetime="2026-05-18">— 18. Mai 2026 —</time></p>
           <h2 class="article-title"><a href="./die-frueheren-stallungen-2026-05-18/">Die früheren Stallungen</a></h2>
           <p class="article-lede">Die Brauerei ist in einem Gebäude untergebracht, das nie für den Klang der Tanks gedacht war.</p>
-
-          <div class="article-body">
-            <p>Die früheren Stallungen des Château de Durbuy sind keine Kulisse. Es sind Arbeitsmauern aus Stein, gebaut, um zu tragen, zu schützen und den Gang der Tage aufzunehmen.</p>
-            <p>Die Brauerei hat dort ihren Platz gefunden, ohne auszulöschen, was das Gebäude vor ihr war. Man spürt noch die Logik der Nebengebäude: die Nähe zum Schloss, den Stein, die maßvollen Öffnungen, den unmittelbaren Bezug zur Arbeit.</p>
-            <p>Ich mag den Gedanken an einen Ort, der seine Nutzung ändert, ohne seine tiefere Funktion zu verlieren. Früher standen hier die Pferde des Anwesens. Heute werden Gärungen, Temperaturen und Sude beobachtet, mit derselben stillen Regelmäßigkeit.</p>
-            <p>Es ist nicht das Schloss selbst, das braut. Es ist einer seiner alten Räume des praktischen Lebens. Für eine Brauerei ist das vielleicht genau der richtige Ort.</p>
-
-          </div>
-          <p class="article-tags"><span>Frühere Stallungen des Château de Durbuy</span><span>Mikrobrauerei in Durbuy</span><span>Château de Durbuy</span></p>
-          <p class="article-sign">Lars — Brasserie du Château de Durbuy</p>
         </article>
-        <article class="journal-article" lang="de">
-          <p class="article-date">— 17. Mai 2026 —</p>
+        <article class="journal-article" lang="de" id="note-2026-05-17">
+          <p class="article-date"><time datetime="2026-05-17">— 17. Mai 2026 —</time></p>
           <h2 class="article-title"><a href="./ein-bier-von-hier-2026-05-17/">Ein Bier von hier</a></h2>
           <p class="article-lede">In Durbuy sollte das Wort „lokal“ einfach bleiben.</p>
-
-          <div class="article-body">
-            <p>Großen Worten begegne ich mit einer gewissen Vorsicht. Ein lokales Bier muss nicht mit jedem Schluck eine ganze Region erzählen. Zuerst muss es hier gemacht sein, mit Sorgfalt, im wirklichen Rhythmus des Ortes.</p>
-            <p>In Durbuy hat dieser Rhythmus seinen eigenen Charakter. Die Stadt ist dicht, steinern, zwischen Fels und Ourthe zusammengerückt. Man arbeitet nahe an den Mauern, nahe am Wasser, in einem Licht, das sich mit den Jahreszeiten rasch verändert.</p>
-            <p>Hier zu brauen heißt nicht, ein Andenken herzustellen. Es heißt, ein Maß anzunehmen: kleine Chargen, genau begleitete Handgriffe, eine tägliche Präsenz in den alten Nebengebäuden des Anwesens.</p>
-            <p>Der Rest kommt später. Der Name des Schlosses, die Stadt, die Geschichte. Sie ersetzen die Arbeit nicht; sie nehmen sie in die Pflicht.</p>
-
-          </div>
-          <p class="article-tags"><span>Lokales Bier in Durbuy</span><span>Brauerei in Durbuy</span><span>Brasserie du Château de Durbuy</span></p>
-          <p class="article-sign">Lars — Brasserie du Château de Durbuy</p>
-        </article><div class="safety" lang="de">Alkoholmissbrauch schadet der Gesundheit</div>
+        </article>
 <!-- generated-journal-feed:end -->
   </main>
 
+  <div class="safety" lang="de">Alkoholmissbrauch schadet der Gesundheit</div>
   <footer class="footer">
     <p class="footer-mark">Brasserie du Château de Durbuy</p>
     <p>6940 Durbuy · Belgien</p>
@@ -908,7 +969,7 @@ body.nav-cream #nav.scrolled {background-color:rgba(242,235,221,.96)}
     </div>
   </footer>
 
-<div class="legal-end"><div class="entity">La Brasserie du Château de Durbuy SRL · 0553.910.976</div><div class="info-links"><a href="/de/impressum/">Impressum</a><a href="/de/datenschutz/">Datenschutzerklärung</a><a href="/de/besuchsbedingungen/">Besuchsbedingungen</a></div></div><div class="safety" lang="de">Alkoholmissbrauch schadet der Gesundheit</div></div><script>(() => {
+<div class="legal-end"><div class="entity">La Brasserie du Château de Durbuy SRL · 0553.910.976</div><div class="info-links"><a href="/de/impressum/">Impressum</a><a href="/de/datenschutz/">Datenschutzerklärung</a><a href="/de/besuchsbedingungen/">Besuchsbedingungen</a></div></div></div><script>(() => {
   const panel = document.getElementById('age-entry');
   const content = document.getElementById('review-content');
   const enter = document.getElementById('age-enter');
@@ -960,7 +1021,7 @@ body.nav-cream #nav.scrolled {background-color:rgba(242,235,221,.96)}
       first.focus();
     }
   });
-  function reveal() {
+  function reveal(keyboard = false) {
     preserveFragment();
     panel.hidden = true;
     content.inert = false;
@@ -972,6 +1033,11 @@ body.nav-cream #nav.scrolled {background-color:rgba(242,235,221,.96)}
       content.querySelector('h1') || content.querySelector('main');
     if (target) {
       if (!target.matches('a,button,input,textarea,select,[tabindex]')) target.tabIndex = -1;
+      // A pointer arrival should not frame the whole display heading.
+      if (!fragment && target.matches('h1')) {
+        target.toggleAttribute('data-auto-heading', !keyboard);
+        target.addEventListener('blur', () => target.removeAttribute('data-auto-heading'), {once:true});
+      }
       target.focus({preventScroll:true});
     }
     if (!close && fragment) fragment.scrollIntoView({behavior:'instant'});
@@ -982,7 +1048,7 @@ body.nav-cream #nav.scrolled {background-color:rgba(242,235,221,.96)}
     if (!event.isTrusted || panel.hidden) return;
     try { window.sessionStorage.setItem(ageKey, 'yes'); }
     catch { /* The visitor can still enter this document. */ }
-    reveal();
+    reveal(event.detail === 0);
   });
   enter.hidden = false;
   function checkEntry() {
@@ -999,6 +1065,17 @@ body.nav-cream #nav.scrolled {background-color:rgba(242,235,221,.96)}
   // Cover the page before a cache snapshot and recheck on restoration.
   window.addEventListener('pagehide', event => { if (event.persisted) lock(); });
   window.addEventListener('pageshow', event => { if (event.persisted) checkEntry(); });
+})();
+
+(() => {
+  const menu = document.querySelector('#nav > details.mobile-nav');
+  menu.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || event.defaultPrevented || event.isComposing || !menu.open) return;
+    if (!event.target.matches('summary.menu-toggle, a[href]') || event.target.closest('details') !== menu) return;
+    event.preventDefault();
+    menu.open = false;
+    menu.querySelector('summary.menu-toggle').focus();
+  });
 })();
 </script></body>
 </html>

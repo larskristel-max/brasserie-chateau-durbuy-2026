@@ -47,7 +47,7 @@ function fixture(t) {
     put(name, 'fixture input');
   }
 
-  for (const name of ["generate.py", "share.py", "visitor.py", "promotion.json", "arrival.json", "terms.json", "notices.json", "alcohol.json", "entry.js", "price-copy.json", "review.css", "templates/index.html", "templates/journal/index.html", "templates/fiche-officielle/index.html", "templates/visiter-la-brasserie/index.html", "templates/nl/brouwerij-bezoeken/index.html", "templates/en/visit-the-brewery/index.html", "templates/de/brauerei-besuchen/index.html"]) {
+  for (const name of ["generate.py", "share.py", "visitor.py", "promotion.json", "arrival.json", "terms.json", "notices.json", "alcohol.json", "entry.js", "price-copy.json", "review.css", "ux_home.css", "ux_home.py", "ux_journal.css", "ux_journal.py", "ux_shops.css", "ux_shops.py", "ux_type.css", "ux_type.py", "enquiry-language.js", "journal-menu.js", "ux_visit.css", "ux_visit.py", "templates/index.html", "templates/journal/index.html", "templates/fiche-officielle/index.html", "templates/visiter-la-brasserie/index.html", "templates/nl/brouwerij-bezoeken/index.html", "templates/en/visit-the-brewery/index.html", "templates/de/brauerei-besuchen/index.html"]) {
     const key = 'scripts/visitor/' + name;
     put(key, readFileSync(join(root, key)));
   }
@@ -106,7 +106,8 @@ test('new published translations require manifest review and regenerate static i
     const index = read(path + 'index.html');
     assert.ok(index.includes(`href="./${slug}/">${title}</a>`));
     assert.deepEqual([...index.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]),
-      [readFileSync(join(root, 'scripts/visitor/entry.js'), 'utf8')]);
+      [readFileSync(join(root, 'scripts/visitor/entry.js'), 'utf8') +
+       readFileSync(join(root, 'scripts/visitor/journal-menu.js'), 'utf8')]);
     assert.equal(JSON.parse(read(path + 'published-articles-2026-05-27.json')).articles[0].title, title);
     const html = read(path + slug + '/index.html');
     assert.ok(html.includes('<h1>' + title + '</h1>'));
