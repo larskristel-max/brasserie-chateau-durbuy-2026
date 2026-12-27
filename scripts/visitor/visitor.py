@@ -110,23 +110,37 @@ def neutral_style():
 
 def document(l,k,private=True,enquiry_home=None):
  n=notices[l];title=[n['legalTitle'],n['privacyTitle'],terms[l]['title']][k]
- sections=[n['legal'],n['privacy'],terms[l]['sections']][k]
+ contract=terms[l]
+ sections=[n['legal'],n['privacy'],list(contract['sections'].values())][k]
  rows=script=''
+ if k==2:
+  rows='<p><small>'+esc(contract['version']+' · '+contract['date'])+'</small></p>'
+  rows+=''.join('<p>'+esc(text)+'</p>' for text in contract['intro'])
  for index,(heading,*paras) in enumerate(sections):
+  anchor=''
+  if k==2:
+   key=list(contract['sections'])[index]
+   anchor=f' id="{key}"'
   body=''.join('<p>'+re.sub('⟦[^⟧]*⟧',lambda m:'<mark>'+m[0]+'</mark>',esc(p))+'</p>' for p in paras)
+  if k==2 and key=='changes':
+   price=esc(contract['sections']['price'][0])
+   # Keep the short linked heading together. The normal overflow rule can
+   # still wrap it when the whole phrase exceeds the available width.
+   body=once(body,price,'<a class="inline-contact" href="#price">'+price.replace(' ','\u00a0')+'</a>')
   if not private:
    email='info@brasseriechateaudurbuy.be'
    body=body.replace(email,'<a class="inline-contact" href="mailto:'+email+'">'+email+'</a>')
   if k==0 and index==1:
    panel,script=neutral_enquiry(l,enquiry_home,private)
    body+=panel
-  rows+='<section><h2>'+esc(heading)+'</h2>'+body+'</section>'
+  rows+='<section'+anchor+'><h2>'+esc(heading)+'</h2>'+body+'</section>'
  banner=f'<p class="draft">{labels[l][2]}</p>' if private else ''
  base='https://brasseriechateaudurbuy.be'
  head='<link rel="canonical" href="'+base+info(l,k)+'" />'
  head+=''.join('<link rel="alternate" hreflang="'+(j if j=='en' else j+'-BE')+'" href="'+base+info(j,k)+'" />' for j in languages)
  head+='<link rel="alternate" hreflang="x-default" href="'+base+info('fr',k)+'" />'
- head+='<meta name="description" content="'+html.escape(sections[0][1].split(' · ')[0],quote=True)+'" />'
+ description=contract['intro'][0] if k==2 else sections[0][1].split(' · ')[0]
+ head+='<meta name="description" content="'+html.escape(description,quote=True)+'" />'
  return f'''<!doctype html><html lang="{l}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{esc(title if private else title.split(" · ")[0])} · Brasserie du Château de Durbuy</title>{head}{neutral_style() if k==0 else ""}</head>
  <body class="information"><div class="info-shell"><header class="info-top">
  <a class="estate-name" href="{home[l]}"><img src="/src/assets/logo-crest.png" width="48" height="48" alt="">Brasserie du Château de Durbuy</a>
@@ -188,20 +202,34 @@ def transform(s,l,path):
   s=once(s,'  <script>\n',end(l)+warn(l)+'\n  <script>\n')
  elif path in visits:
   sections=terms[l]['sections']
-  s=replace_paragraph(s,'included',1,sections[1][2])
-  s=replace_paragraph(s,'facilities',1,sections[2][2]+' '+sections[0][-1])
+  s=replace_paragraph(s,'included',1,sections['children'][2])
+  s=replace_paragraph(s,'facilities',1,sections['access'][3]+' '+sections['children'][1])
   rates={'fr':'25 € par personne dès 2 ans, TVA comprise','nl':'€ 25 per persoon vanaf 2 jaar, incl. btw','en':'€25 per person aged 2 or over, incl. VAT','de':'25 € pro Person ab 2 Jahren inkl. MwSt.'}
   s,count=re.subn(r'(<p class="terms"><span>[^<]+</span> <span>[^<]+</span> <span>)[^<]+',lambda m:m[1]+esc(rates[l]),s)
   assert count==1
-  s=replace_paragraph(s,'request',0,sections[0][3])
-  s=replace_paragraph(s,'request',1,' '.join(sections[4][1:]))
+  s=replace_paragraph(s,'request',0,sections['price'][1])
+  charges={
+   'en':'There are no extra charges for the tour.',
+   'fr':'Aucun supplément ne s’ajoute au prix de la visite guidée.',
+   'nl':'Voor de rondleiding zijn er geen extra kosten.',
+   'de':'Für die Führung fallen keine weiteren Kosten an.',
+  }
+  s=replace_paragraph(s,'request',1,sections['price'][2]+' '+charges[l])
   acceptance={
    'fr':'Pour accepter notre offre et ses conditions, payez à l’avance par virement bancaire ou autorisez un tiers à le faire pour vous.',
    'nl':'U aanvaardt ons aanbod en de voorwaarden door vooraf per overschrijving te betalen of iemand anders te machtigen om dat voor u te doen.',
    'en':'To accept our offer and its terms, pay in advance by bank transfer or authorise someone to pay on your behalf.',
    'de':'Sie nehmen unser Angebot und die Bedingungen an, indem Sie vorab per Überweisung zahlen oder jemanden dazu ermächtigen, für Sie zu zahlen.',
   }
-  s=replace_paragraph(s,'request',2,' '.join([sections[3][1],acceptance[l],sections[5][4]]))
+  s=replace_paragraph(s,'request',2,sections['request'][1])
+  payment={
+   'fr':'Votre réservation devient définitive dès réception du montant total dans le délai indiqué. Attendez la confirmation par e-mail avant de venir.',
+   'nl':'Uw reservering is definitief zodra het volledige bedrag op tijd op onze rekening staat. Wacht op de bevestiging per e-mail voor u vertrekt.',
+   'en':'Your booking becomes binding when we receive full payment by the deadline. Please wait for our confirmation email before travelling.',
+   'de':'Ihre Buchung ist verbindlich, sobald der vollständige Betrag fristgerecht auf unserem Konto eingegangen ist. Bitte warten Sie vor der Abfahrt auf unsere Bestätigung per E-Mail.',
+  }
+  request='<p>'+esc(sections['request'][1])+'</p>'
+  s=once(s,request,request+'\n          <p>'+esc(sections['request'][2])+'</p>\n          <p>'+esc(acceptance[l]+' '+payment[l])+'</p>')
   s=replace_paragraph(s,'arrival',0,load('arrival')[l])
   s=once(s,'<a class="mail"',collection(l,True)+'<a class="mail"')
   s=re.sub(r'(<footer>.*?</a>)<p>[^<]+</p>',r'\1',s)
