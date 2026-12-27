@@ -30,8 +30,7 @@
   gap: .45rem;
   grid-template-columns: minmax(0,1fr);
 }
-#visite .tour-price p:first-child { font: 500 clamp(1.6rem,2.4vw,2rem)/1.13 var(--serif); }
-#visite .tour-price p:last-child { color: var(--copper-ink); font-weight: 500; }
+#visite .tour-price p:first-child { font: 500 clamp(1.6rem,2.4vw,2rem)/1.13 var(--serif); text-wrap: balance; }
 #visite .visit-plan {
   display: inline-flex;
   align-items: center;
@@ -58,19 +57,23 @@
   #visite .visite-image picture { display: block; height: 100%; }
 }
 
-/* Follow the enquiry with a short explanation and arrival details. */
+/* Keep the enquiry and the conditions for an offer together, above the draft. */
+.hero-copy .tour-intro { margin-bottom: .65rem; }
 .hero-copy .terms span { font-size: 1rem; min-width: 0; }
+.hero-copy h1, .hero-copy .terms span:first-child { text-wrap: balance; hyphens: auto; }
+.hero-copy h1:lang(en), #visite .visite-copy h2:lang(en) { hyphens: manual; }
 .hero-copy .terms span:first-child {
   flex-basis: 100%;
   color: var(--accent);
   font: 500 clamp(1.6rem,2.4vw,2rem)/1.15 var(--serif);
   margin-bottom: .4rem;
 }
-.hero-copy .terms span:first-child::after { content: none; }
+.hero-copy .terms span:not(:last-child)::after { content: none; }
+.hero-copy .terms { column-gap: 1.2rem; }
 .tour-request { align-items: start; }
 .tour-request > section { min-width: 0; overflow-wrap: anywhere; }
-.tour-request #request { line-height: 1.48; }
-#request :is(h2,p) { margin-block: 0 .65rem; }
+.tour-request #request { line-height: 1.46; }
+#request :is(h2,p) { margin-block: 0 .55rem; }
 #request .tour-quote, #request-access { font-weight: 500; }
 #request .collection {
   margin-block: .55rem;

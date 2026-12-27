@@ -540,6 +540,25 @@ body:not([data-check]):has(#nav .mobile-nav[open]) {overflow:auto}
 }
 #enquiry, #enquiry-trade { scroll-margin-block-start: 7rem; }
 
+/* Static arrivals receive a short marker instead of a frame around a whole chapter.
+   Explicit keyboard entry at the gate and interactive controls keep their rings. */
+#review-content :is(section,article,main,p,div)[tabindex="-1"]:focus {
+  outline: none;
+}
+#review-content :is(section,article,main,p,div)[tabindex="-1"]:focus-visible,
+#review-content h1[data-auto-heading]:focus-visible {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: left top;
+  background-size: 2rem 3px;
+}
+#age-entry .safety:lang(de), #review-content .safety:lang(de) {
+  padding-inline: .2em;
+  text-wrap: balance;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+}
+
 #age-entry .neutral-link{display:inline-flex;align-items:center;min-height:44px;font-size:.94rem;color:inherit;text-underline-offset:.2em}</style></head>
 <body data-check><div id="age-entry" role="dialog" aria-modal="true" tabindex="-1" aria-labelledby="age-title" aria-describedby="age-note"><div class="entry-wrap">
  <div class="locales"><a lang="fr" hreflang="fr" href="/journal/il-pleut-de-nouveau-2026-08-18/">FR</a><a lang="nl" hreflang="nl" href="/nl/journal/het-regent-weer-2026-08-18/">NL</a><a lang="en" hreflang="en" href="/en/journal/its-raining-again-2026-08-18/">EN</a><span aria-current="page">DE</span></div>

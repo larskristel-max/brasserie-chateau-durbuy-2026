@@ -85,7 +85,10 @@ test('published pages and static files use exactly the shared release manifest',
   const fetch = stub(t);
   const files = publicReleasePaths();
   assert.equal(new Set(pages).size, 61);
-  assert.equal(files.length, 112);
+  assert.equal(files.length, 124);
+  for (const beer of ['blonde', 'amber', 'bohemian', 'ipa']) {
+    for (const size of [112,192,288]) assert(files.includes(`src/assets/beer-label-${beer}-${size}w.webp`));
+  }
   for (const visit of visits) assert.ok(pages.includes(visit));
   assert.ok(files.includes('src/assets/visit.css'));
   assert.equal(new Set(files).size, files.length);

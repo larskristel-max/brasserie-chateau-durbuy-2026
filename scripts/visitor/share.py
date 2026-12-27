@@ -9,7 +9,7 @@ COPY = {
     'fr': {
         'visit_path': '/visiter-la-brasserie/',
         'home': 'Au cœur de Durbuy, la Brasserie du Château de Durbuy brasse ses bières dans l’enceinte du château. Visites guidées sur rendez-vous.',
-        'visit': 'Visite guidée de la brasserie à Durbuy sur rendez-vous. Durée de 1 h 30 à 2 h. Tarif de 25 € par personne dès 2 ans, minimum 250 € par visite.',
+        'visit': 'Visite guidée privée de la brasserie à Durbuy sur rendez-vous. De 1 à 10 participants payants, 250 € au total, TVA comprise.',
         'journal': 'Le carnet de la Brasserie du Château de Durbuy retrace l’histoire brassicole de la ville et la vie du domaine au fil des saisons.',
         'launch': 'Le 30 juillet 2026, la brasserie a présenté quatre étiquettes au Château de Durbuy. Le brasseur explique ce qui change et ce qui reste.',
         'launch_title': 'Quatre étiquettes au Château de Durbuy',
@@ -18,7 +18,7 @@ COPY = {
     'nl': {
         'visit_path': '/nl/brouwerij-bezoeken/',
         'home': 'In het hart van Durbuy brouwt Brasserie du Château de Durbuy haar bier binnen de kasteelmuren. Rondleidingen zijn mogelijk op afspraak.',
-        'visit': 'Rondleiding in de brouwerij in Durbuy op afspraak. Het bezoek duurt 1,5 tot 2 uur en kost € 25 per persoon vanaf 2 jaar, met een minimum van € 250 per bezoek.',
+        'visit': 'Privérondleiding in de brouwerij in Durbuy op afspraak. Voor 1 tot 10 betalende bezoekers betaalt u in totaal € 250 inclusief btw.',
         'journal': 'Het journaal van Brasserie du Château de Durbuy vertelt over de brouwgeschiedenis van Durbuy en de seizoenen op het kasteeldomein.',
         'launch': 'Op 30 juli 2026 stelde de brouwerij vier etiketten voor in het Château de Durbuy. De brouwer legt uit wat er verandert en wat hetzelfde blijft.',
         'launch_title': 'Vier etiketten in het Château de Durbuy',
@@ -27,7 +27,7 @@ COPY = {
     'en': {
         'visit_path': '/en/visit-the-brewery/',
         'home': 'Brasserie du Château de Durbuy brews its beer within the château walls in the heart of Durbuy. Guided tours are available by appointment.',
-        'visit': 'Guided brewery tours in Durbuy are by appointment. A tour lasts 1½–2 hours and costs €25 per person aged 2 or over, with a minimum of €250 per visit.',
+        'visit': 'Private guided brewery tour in Durbuy by appointment. €250 total for 1–10 paying visitors, including VAT.',
         'journal': 'The journal of Brasserie du Château de Durbuy traces the town’s brewing history and the changing seasons on the château estate.',
         'launch': 'The brewery presented four labels at the Château de Durbuy on 30 July 2026. The brewer explains what changed and what stayed the same.',
         'launch_title': 'Four labels at the Château de Durbuy',
@@ -36,7 +36,7 @@ COPY = {
     'de': {
         'visit_path': '/de/brauerei-besuchen/',
         'home': 'Im Herzen von Durbuy braut die Brasserie du Château de Durbuy ihr Bier innerhalb der Schlossmauern. Führungen sind nach Vereinbarung möglich.',
-        'visit': 'Brauereiführung in Durbuy nach Vereinbarung. Die Führung dauert 1,5 bis 2 Stunden und kostet 25 € pro Person ab 2 Jahren, mindestens 250 € pro Besuch.',
+        'visit': 'Private Brauereiführung in Durbuy nach Vereinbarung. Für 1 bis 10 zahlende Gäste insgesamt 250 € inkl. MwSt.',
         'journal': 'Das Journal der Brasserie du Château de Durbuy erzählt von der Braugeschichte der Stadt und den Jahreszeiten auf dem Schlossgelände.',
         'launch': 'Am 30. Juli 2026 stellte die Brauerei im Château de Durbuy vier Etiketten vor. Der Brauer erklärt, was sich geändert hat und was geblieben ist.',
         'launch_title': 'Vier Etiketten im Château de Durbuy',

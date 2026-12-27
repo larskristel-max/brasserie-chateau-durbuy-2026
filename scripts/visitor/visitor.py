@@ -60,6 +60,9 @@ def neutral_enquiry(l, source, private):
  form=once(form,'id="orderRequestForm"','id="orderRequestForm" aria-labelledby="enquiry-title"')
  script=between("      const orderPanel = document.getElementById('orderRequestPanel');",'      function setOrderOpen(')
  script+=between("      orderType.addEventListener('change', updateOrderVat);",'      // ------------------------ Language switcher')
+ # Standalone contact has no fixed navigation to refresh after focusing an error.
+ script=script.replace('            updateNav();\n','')
+ assert 'updateNav(' not in script
  dictionary=source.split('      const translations = {',1)[1]
  language=dictionary.split('        '+l+': {',1)[1].split('\n        }',1)[0]
  entries=[line for line in language.splitlines() if line.startswith("          'order.")]
